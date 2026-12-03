@@ -32,6 +32,7 @@ describe('WebhooksApi', () => {
           target: 'target',
           triggers: [
             'MESSAGE_DELIVERY',
+            'MESSAGE_OBSERVED',
           ],
           client_credentials: {
             client_id: 'client_id',
@@ -59,6 +60,7 @@ describe('WebhooksApi', () => {
         target_type: 'DISMISS',
         triggers: [
           'MESSAGE_DELIVERY',
+          'MESSAGE_OBSERVED',
         ],
       };
 

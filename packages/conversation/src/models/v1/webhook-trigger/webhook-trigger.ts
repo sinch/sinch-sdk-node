@@ -19,6 +19,7 @@
  * - `CONVERSATION_DELETE`: Subscribe to get an event when a conversation is deleted.
  * - `CONTACT_IDENTITIES_DUPLICATION`: Subscribe to get an event when contact identity duplications are found during message or event processing.
  * - `SMART_CONVERSATIONS`: Subscribe to smart conversations callback
+ * - `MESSAGE_OBSERVED`: Subscribe to messages the business sent to contacts outside Conversation API, for example from the WhatsApp Business App, that Conversation API observed and stored.
  */
 export type WebhookTrigger = 'UNSPECIFIED_TRIGGER'
   | 'MESSAGE_DELIVERY'
@@ -41,4 +42,5 @@ export type WebhookTrigger = 'UNSPECIFIED_TRIGGER'
   | 'OPT_OUT'
   | 'CHANNEL_EVENT'
   | 'CAPABILITY'
-  | 'RECORD_NOTIFICATION';
+  | 'RECORD_NOTIFICATION'
+  | 'MESSAGE_OBSERVED';
