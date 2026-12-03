@@ -14,6 +14,7 @@ import {
   MessageDeliveryReceiptEvent,
   MessageInboundEvent,
   MessageInboundSmartConversationRedactionEvent,
+  MessageObservedEvent,
   MessageSubmitEvent,
   OptInEvent,
   OptOutEvent,
@@ -63,6 +64,7 @@ export class ConversationCallbackWebhooks implements CallbackProcessor<Conversat
    * 'message' <==> MESSAGE_INBOUND
    * 'message_redaction' <==> MESSAGE_INBOUND_SMART_CONVERSATION_REDACTION
    * 'message_submit_notification' <==> MESSAGE_SUBMIT
+   * 'message_observed_notification' <==> MESSAGE_OBSERVED
    * 'message_delivery_report' <==> MESSAGE_DELIVERY
    * 'event' <==> EVENT_INBOUND
    * 'event_delivery_report' <==> EVENT_DELIVERY
@@ -104,6 +106,11 @@ export class ConversationCallbackWebhooks implements CallbackProcessor<Conversat
         ...eventBody,
         trigger: 'MESSAGE_SUBMIT',
       } as MessageSubmitEvent;
+    } else if ('message_observed_notification' in eventBody) {
+      return {
+        ...eventBody,
+        trigger: 'MESSAGE_OBSERVED',
+      } as MessageObservedEvent;
     } else if ('message_delivery_report' in eventBody) {
       return {
         ...eventBody,

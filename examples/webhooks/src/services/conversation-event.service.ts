@@ -86,6 +86,12 @@ export class ConversationEventService {
         const channelIdentityFrom = messageSubmitNotification.channel_identity!;
         console.log(`The following message has been submitted on the channel '${channelIdentityFrom.channel}' (identity: ${channelIdentityFrom.identity}) to the contact ID '${messageSubmitNotification.contact_id}':\n${JSON.stringify(submittedMessage, null, 2)}`);
         break;
+      case 'MESSAGE_OBSERVED':
+        console.log('\n## MESSAGE_OBSERVED');
+        const messageObservedNotification = event.message_observed_notification!;
+        const observedMessage = messageObservedNotification.message!;
+        console.log(`A message sent outside Conversation API (origin: '${messageObservedNotification.origin}') was observed and stored. Message ID '${observedMessage.id}' to contact ID '${observedMessage.contact_id}'.`);
+        break;
       case 'SMART_CONVERSATIONS':
         console.log('\n## SMART_CONVERSATIONS');
         const analysisResult = event.smart_conversation_notification!.analysis_results!;

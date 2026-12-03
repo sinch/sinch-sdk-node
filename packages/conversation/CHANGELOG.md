@@ -16,6 +16,9 @@ All notable changes to the **Sinch Node Conversation SDK** are documented in thi
 
 ---
 
+## Version 1.10.0 (Unreleased)
+- **[feature]** Webhooks: support the `MESSAGE_OBSERVED` trigger and parse `message_observed_notification` callbacks in `ConversationCallbackWebhooks.parseEvent()`
+
 ## Version 1.9.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.9.0`
 

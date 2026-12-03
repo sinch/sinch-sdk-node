@@ -1,6 +1,7 @@
 import { MessageInboundEvent } from '../message-inbound-event';
 import { MessageInboundSmartConversationRedactionEvent } from '../message-inbound-smart-conversation-redaction-event';
 import { MessageSubmitEvent } from '../message-submit-event';
+import { MessageObservedEvent } from '../message-observed-event';
 import { MessageDeliveryReceiptEvent } from '../message-delivery-receipt-event';
 import { EventInbound } from '../event-inbound';
 import { EventDelivery } from '../event-delivery';
@@ -24,6 +25,7 @@ export type ConversationWebhookEvent =
   MessageInboundEvent
   | MessageInboundSmartConversationRedactionEvent
   | MessageSubmitEvent
+  | MessageObservedEvent
   | MessageDeliveryReceiptEvent
   | EventInbound
   | EventDelivery
