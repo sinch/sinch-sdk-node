@@ -16,6 +16,9 @@ All notable changes to the **Sinch Node Conversation SDK** are documented in thi
 
 ---
 
+## Version 1.10.0 (Unreleased)
+- **[feature]** Callbacks: optional `channel_metadata` object on Conversation callback events
+
 ## Version 1.9.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.9.0`
 
