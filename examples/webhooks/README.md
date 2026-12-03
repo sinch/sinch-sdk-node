@@ -50,6 +50,7 @@ Note the URL on the last line, ending with `.ngrok-free.app`: this is the public
 Conversation callbacks will be triggered when one of the following events happen on a conversation app and when you have activated the corresponding trigger:
  - `MESSAGE_INBOUND`
  - `MESSAGE_SUBMIT`
+ - `MESSAGE_OBSERVED`
  - `MESSAGE_DELIVERY`
  - `MESSAGE_INBOUND_SMART_CONVERSATION_REDACTION`
  - `SMART_CONVERSATIONS`
