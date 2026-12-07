@@ -235,6 +235,8 @@ export class FaxesApi extends FaxDomainApi {
    * #### contentUrl
    *    Any URL on the Internet (including ones with basic authentication), and we'll pull it down and make it a fax. This might be useful to you if you're using a web framework for templates and creating fax files.
    *    Please note: If you are passing fax a secure URL (starting with 'https://'), make sure that your SSL certificate (including your intermediate cert, if you have one) is installed properly, valid, and up-to-date.
+   * #### Number blocking
+   *    If the `to` number is blocked by a number blocking rule of the project, the API answers with a `422` error (for example: `The number you set as to +14155551234 is blocked`), surfaced as an `ApiHttpError`.
    * @param { SendFaxRequestData } data - The data to provide to the API call.
    */
   public async send(data: SendFaxRequestData): Promise<Fax[]> {
