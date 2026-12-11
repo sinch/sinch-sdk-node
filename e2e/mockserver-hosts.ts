@@ -1,14 +1,15 @@
 /**
  * Temporary e2e mockserver hostnames (DEVEXP-1593).
- * Defaults to the hosted mockserver. Override with SINCH_MOCKSERVER_BASE if needed.
+ * Defaults to the mockserver on the E&M staging cluster. Override with
+ * SINCH_MOCKSERVER_BASE if needed.
  *
- * The hosted server prefixes every expectation with /<domain>. Verification SDK
+ * The mockserver prefixes every expectation with /<domain>. Verification SDK
  * paths already start with /verification/v1, so the client hostname must be
- * ${base}/verification (public URL /verification/verification/v1/...). The site
- * root 301-loops. Webhook fixtures are fetched at
+ * ${base}/verification (public URL /verification/verification/v1/...). Webhook
+ * fixtures are fetched at
  * ${base}/verification/webhooks/verification/...
  */
-const DEFAULT_BASE = 'https://sinch-sdk-mockserver.sliplane.app';
+const DEFAULT_BASE = 'https://mock.eu1tst.sdk-mockserver.staging.sinch.com';
 
 const base = (process.env.SINCH_MOCKSERVER_BASE || DEFAULT_BASE).replace(/\/$/, '');
 
