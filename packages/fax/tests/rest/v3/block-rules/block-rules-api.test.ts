@@ -117,7 +117,7 @@ describe('BlockRulesApi', () => {
     it('should make a PATCH request to update a number blocking rule', async () => {
       const requestData: Fax.PatchFaxBlockRuleRequestData = {
         id: rule.id!,
-        patchFaxBlockRuleRequestBody: { enabled: false },
+        patchFaxBlockRuleRequestBody: { enabled: false, notes: null },
       };
       const expectedResponse: Fax.FaxBlockRuleResponse = {
         faxBlockRule: { ...rule, enabled: false },

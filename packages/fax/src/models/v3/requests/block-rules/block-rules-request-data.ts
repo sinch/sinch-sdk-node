@@ -1,5 +1,5 @@
 import { FaxBlockRuleDirection } from '../../enums';
-import { CreateFaxBlockRuleRequest, FaxBlockRule } from '../../fax-block-rule';
+import { CreateFaxBlockRuleRequest, UpdateFaxBlockRuleRequest } from '../../fax-block-rule';
 
 export interface ListFaxBlockRulesRequestData {
   /** The page to fetch. If not specified, the first page is returned. */
@@ -33,15 +33,15 @@ export interface GetFaxBlockRuleRequestData {
 export interface UpdateFaxBlockRuleRequestData {
   /** The ID of the number blocking rule. */
   id: string;
-  /** Fields to change. Only the fields you send are updated. */
-  updateFaxBlockRuleRequestBody?: FaxBlockRule;
+  /** Fields to change. Only the fields you send are updated. `null` clears a field. */
+  updateFaxBlockRuleRequestBody?: UpdateFaxBlockRuleRequest;
 }
 
 export interface PatchFaxBlockRuleRequestData {
   /** The ID of the number blocking rule. */
   id: string;
-  /** Fields to change. Only the fields you send are updated. */
-  patchFaxBlockRuleRequestBody?: FaxBlockRule;
+  /** Fields to change. Only the fields you send are updated. `null` clears a field. */
+  patchFaxBlockRuleRequestBody?: UpdateFaxBlockRuleRequest;
 }
 
 export interface DeleteFaxBlockRuleRequestData {

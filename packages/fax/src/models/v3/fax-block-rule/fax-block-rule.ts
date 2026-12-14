@@ -38,6 +38,26 @@ export interface FaxBlockRule {
 }
 
 /**
+ * Body for updating a number blocking rule. Only the fields you send are changed.
+ * `null` clears that field. Read-only fields (`id`, `projectId`, `direction`,
+ * `createdAt`, `updatedAt`) are not part of this body.
+ */
+export interface UpdateFaxBlockRuleRequest {
+  /** Sinch fax number that limits the rule. `null` clears it so the rule applies to every number. */
+  faxNumber?: string | null;
+  /** The number or prefix to block. `null` clears it. */
+  numberPattern?: string | null;
+  /** Block faxes received from the number. `null` clears it. */
+  inbound?: boolean | null;
+  /** Block faxes sent to the number. `null` clears it. */
+  outbound?: boolean | null;
+  /** The rule only blocks faxes while this is `true`. `null` clears it. */
+  enabled?: boolean | null;
+  /** Your own notes about the rule. `null` clears them. */
+  notes?: string | null;
+}
+
+/**
  * Body for creating a number blocking rule. `numberPattern` is required.
  */
 export interface CreateFaxBlockRuleRequest {
