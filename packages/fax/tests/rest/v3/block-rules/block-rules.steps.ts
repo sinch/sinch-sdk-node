@@ -147,5 +147,5 @@ When('I send a request to remove a Fax Block Rule', async () => {
 });
 
 Then('the delete Fax Block Rule response contains no data', () => {
-  assert.equal(deleteBlockRuleResponse, undefined);
+  assert.deepEqual(deleteBlockRuleResponse, {});
 });
