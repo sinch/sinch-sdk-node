@@ -99,6 +99,70 @@ describe('VerificationStatusApi', () => {
     });
   });
 
+  describe ('verificationStatusByIdentity with an email identity', () => {
+    it('should return an Email verification status', async () => {
+      // Given
+      const requestData: Verification.VerificationStatusByIdentityRequestData = {
+        endpoint: 'user@example.com',
+        method: 'email',
+        identityType: 'email',
+      };
+      const expectedResponse: Verification.EmailVerificationStatusResponse = {
+        id: '018bec2b-d123-b7b3-833e-4b177e3420df',
+        method: 'email',
+        status: 'FAIL',
+        reason: 'Email message delivery failed',
+        price: {
+          verificationPrice: {
+            currencyId: 'EUR',
+            amount: 0.01,
+          },
+        },
+        identity: {
+          type: 'email',
+          endpoint: 'user@example.com',
+        },
+        verificationTimestamp: new Date('2026-12-07T10:20:55.0667771'),
+      };
+
+      // When
+      fixture.getByIdentity.mockResolvedValue(expectedResponse);
+      verificationStatusApi.getByIdentity = fixture.getByIdentity;
+      const response = await verificationStatusApi.getByIdentity(requestData);
+
+      // Then
+      expect(response).toEqual(expectedResponse);
+      expect(fixture.getByIdentity).toHaveBeenCalledWith(requestData);
+    });
+
+    it('should use the identity type in the request path', async () => {
+      // Given
+      const statusApi = new VerificationStatusApi(new LazyVerificationApiClient(resolveClientParameters({
+        applicationKey: 'app-key',
+        applicationSecret: 'app-secret',
+      })));
+      const processCallSpy = jest.spyOn(statusApi.client, 'processCall')
+        .mockResolvedValue({} as never);
+
+      // When
+      await statusApi.getByIdentity({
+        endpoint: 'user@example.com',
+        method: 'email',
+        identityType: 'email',
+      });
+      await statusApi.getByIdentity({
+        endpoint: '+33444555666',
+        method: 'sms',
+      });
+
+      // Then
+      expect(processCallSpy.mock.calls[0][0].url)
+        .toContain('/verification/v1/verifications/email/email/user@example.com');
+      expect(processCallSpy.mock.calls[1][0].url)
+        .toContain('/verification/v1/verifications/sms/number/+33444555666');
+    });
+  });
+
   describe ('verificationStatusByReference', () => {
     it('should make a GET request to query the verification result by sending the verification reference', async () => {
       // Given
