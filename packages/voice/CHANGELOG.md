@@ -16,6 +16,9 @@ All notable changes to the **Sinch Node Voice SDK** are documented in this file.
 
 ---
 
+## Version 1.10.0 (Unreleased)
+- **[feature]** Voice v2 `Call` exposes optional `callHeaders` (custom SIP headers of inbound SIP calls)
+
 ## Version 1.9.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.9.0`
 - **[doc]** Replace the community.sinch.com links in the code documentation with their support.sinch.com equivalents

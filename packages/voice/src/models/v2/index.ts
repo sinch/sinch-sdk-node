@@ -12,6 +12,7 @@ export * from './recording-destination-type';
 export * from './sip-call-headers-inner';
 export * from './phone';
 export * from './call-headers-inner';
+export * from './received-call-headers-inner';
 export * from './sip-from';
 export * from './phone-details';
 export * from './stream-options';
