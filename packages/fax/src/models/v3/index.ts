@@ -5,6 +5,7 @@ export * from './date-range-filter';
 export * from './email';
 export * from './errors';
 export * from './fax';
+export * from './fax-block-rule';
 export * from './fax-base64-file';
 export * from './fax-content-url';
 export * from './fax-money';
