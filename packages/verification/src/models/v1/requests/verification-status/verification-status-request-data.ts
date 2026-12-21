@@ -10,7 +10,7 @@ export interface VerificationStatusByIdentityRequestData {
   /** The method of the verification. */
   // TODO v2.0 - Remove 'callout' and 'flashCall' options
   'method': 'sms' | 'callout' | 'phonecall' | 'flashCall' | 'flashcall' | 'whatsapp' | 'email' | string;
-  /** The type of the identity. Use `email` for Email verification and `number` for all other methods. Defaults to `number`. */
+  /** The type of the identity. Use `email` for Email verification and `number` for all other methods. Defaults to `email` for the `email` method and to `number` otherwise. */
   'identityType'?: IdentityType | string;
 }
 export interface VerificationStatusByReferenceRequestData {

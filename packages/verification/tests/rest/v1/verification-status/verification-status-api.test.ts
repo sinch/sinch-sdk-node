@@ -154,12 +154,18 @@ describe('VerificationStatusApi', () => {
         endpoint: '+33444555666',
         method: 'sms',
       });
+      await statusApi.getByIdentity({
+        endpoint: 'user@example.com',
+        method: 'email',
+      });
 
       // Then
       expect(processCallSpy.mock.calls[0][0].url)
         .toContain('/verification/v1/verifications/email/email/user@example.com');
       expect(processCallSpy.mock.calls[1][0].url)
         .toContain('/verification/v1/verifications/sms/number/+33444555666');
+      expect(processCallSpy.mock.calls[2][0].url)
+        .toContain('/verification/v1/verifications/email/email/user@example.com');
     });
   });
 
