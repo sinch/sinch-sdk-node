@@ -16,6 +16,9 @@ All notable changes to the **Sinch Node Verification SDK** are documented in thi
 
 ---
 
+## Version 1.10.0 (Unreleased)
+- **[feature]** `StartFlashCallVerificationResponse.flashCall` exposes the Android Incoming Call Retriever range fields
+
 ## Version 1.9.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.9.0`
 - **[doc]** Replace the community.sinch.com links in the code documentation with their support.sinch.com equivalents
