@@ -6,7 +6,7 @@ import { CallBehaviors } from '../call-behaviors';
 export interface ServiceResponse {
   /** The ID of the service used. */
   serviceId: string;
-  /** The secret of the service used. */
+  /** The secret that signs the webhook requests sent for this service. See *Request signing* on the Call webhook operation. Keep it confidential. */
   serviceSecret: string;
   /** The `Id` of the project associated with the call. */
   projectId: string;
@@ -18,7 +18,7 @@ export interface ServiceResponse {
    * Omitted if no updates were performed on this service.
    */
   updateTime?: Date;
-  /** Voice service name. No leading or trailing whitespaces allowed. */
+  /** Voice service name, unique within the project. No leading or trailing whitespace allowed. Creating or renaming a service to a name that's already used returns `409`. */
   name: string;
   /** Description of the service */
   description?: string;

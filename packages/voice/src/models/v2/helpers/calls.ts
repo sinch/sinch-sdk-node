@@ -6,8 +6,25 @@ import { CallEvents } from '../svaml-commands/dial-command/call-events';
 import { DialCommand } from '../svaml-commands/dial-command';
 import { HangupCommand } from '../svaml-commands/hangup-command';
 import { PauseCommand } from '../svaml-commands/pause-command';
+import { SendDtmfCommand } from '../svaml-commands/send-dtmf-command';
 import { BaseDestination } from './destination-helper';
 import { appendCommands, CommandInput, resolveCommands } from './command-input';
+
+export interface BridgeCallParameters {
+  /**
+   * Name of the call leg to add to the bridge, as set by `callName` in the `dial` command.
+   * Omit it to add the current call leg. Maps to `callName`.
+   */
+  callName?: string;
+}
+
+export interface SendDtmfParameters {
+  /**
+   * Name of the call leg to send the tones to, as set by `callName` in the `dial` command.
+   * Omit it to send the tones to the current call leg. Maps to `callName`.
+   */
+  callName?: string;
+}
 
 export interface HangupParameters {
   /** Name of the call leg to end. Maps to `callName`. */
@@ -54,11 +71,26 @@ function answerCommand(): AnswerCommand {
   return { command: 'answer' };
 }
 
-function bridgeCallCommand(name: string): BridgeCallCommand {
-  return {
+function bridgeCallCommand(name: string, parameters?: BridgeCallParameters): BridgeCallCommand {
+  const command: BridgeCallCommand = {
     command: 'bridgeCall',
     bridgeName: name,
   };
+  if (parameters?.callName !== undefined) {
+    command.callName = parameters.callName;
+  }
+  return command;
+}
+
+function sendDtmfCommand(sequence: string, parameters?: SendDtmfParameters): SendDtmfCommand {
+  const command: SendDtmfCommand = {
+    command: 'sendDtmf',
+    sequence,
+  };
+  if (parameters?.callName !== undefined) {
+    command.callName = parameters.callName;
+  }
+  return command;
 }
 
 function pauseCommand(durationMilliseconds: number): PauseCommand {
@@ -222,9 +254,12 @@ export const Calls = {
     return answerCommand();
   },
 
-  /** Joins a bridge. `name` is written to `bridgeName`. */
-  bridgeCall(name: string): BridgeCallCommand {
-    return bridgeCallCommand(name);
+  /**
+   * Joins a bridge. `name` is written to `bridgeName`.
+   * Set `callName` to add another call leg of the session instead of the current one.
+   */
+  bridgeCall(name: string, parameters?: BridgeCallParameters): BridgeCallCommand {
+    return bridgeCallCommand(name, parameters);
   },
 
   /**
@@ -246,5 +281,14 @@ export const Calls = {
   /** Pauses the sequence. `durationMilliseconds` is required by the command. */
   pause(durationMilliseconds: number): PauseCommand {
     return pauseCommand(durationMilliseconds);
+  },
+
+  /**
+   * Sends DTMF tones on a call leg.
+   * `sequence` holds the digits `0`-`9`, `*` and `#`. Each `w` adds a 500 ms delay before the next tone.
+   * Set `callName` to send the tones to another call leg of the session instead of the current one.
+   */
+  sendDtmf(sequence: string, parameters?: SendDtmfParameters): SendDtmfCommand {
+    return sendDtmfCommand(sequence, parameters);
   },
 };

@@ -1,6 +1,40 @@
 import * as dotenv from 'dotenv';
 import { SinchClient, Voice } from '@sinch/sdk-core';
 
+/**
+ * Builds the recording destination, inferring the storage from the URL scheme.
+ * @param {string} url - The bucket path where recordings are uploaded.
+ * @param {string} credentials - The storage credentials.
+ * @return {import('@sinch/sdk-core').Voice.v2.RecordingDestination}
+ */
+function buildStorageDestination(url, credentials) {
+  if (url.startsWith('s3://')) {
+    const [accessKey, secretKey, region] = credentials.split(':');
+    return {
+      aws: {
+        url,
+        region,
+        credentials: { type: 'ACCESS_KEY_PAIR', accessKeyPair: { accessKey, secretKey } },
+      },
+    };
+  }
+  if (url.startsWith('gs://')) {
+    const [accessKey, secretKey] = credentials.split(':');
+    return {
+      gcp: {
+        url,
+        credentials: { type: 'ACCESS_KEY_PAIR', accessKeyPair: { accessKey, secretKey } },
+      },
+    };
+  }
+  return {
+    azure: {
+      url,
+      credentials: { type: 'ACCOUNT_KEY', accountKey: { secretKey: credentials } },
+    },
+  };
+}
+
 async function main() {
   dotenv.config();
 
@@ -14,16 +48,8 @@ async function main() {
   const storageCredentials
     = process.env.STORAGE_CREDENTIALS || 'MY_STORAGE_CREDENTIALS';
 
-  // Infer the storage provider from the destination URL scheme
-  /** @type {'AWS' | 'GCP' | 'AZURE'} */
-  let storageDestination;
-  if (storageDestinationUrl.startsWith('s3://')) {
-    storageDestination = 'AWS';
-  } else if (storageDestinationUrl.startsWith('gs://')) {
-    storageDestination = 'GCP';
-  } else {
-    storageDestination = 'AZURE';
-  }
+  // The storage provider is inferred from the destination URL scheme
+  const storageDestination = buildStorageDestination(storageDestinationUrl, storageCredentials);
 
   const sinchClient = new SinchClient({
     projectId,
@@ -50,8 +76,6 @@ async function main() {
                 .name('main-recording')
                 .options({
                   destination: storageDestination,
-                  url: storageDestinationUrl,
-                  credentials: storageCredentials,
                   format: 'MP3',
                   recordingType: 'COMBINED',
                   transcriptionOptions: { isEnabled: true, locale: 'en-US' },
@@ -68,7 +92,7 @@ async function main() {
     .build();
 
   console.log(
-    `Calling ${destinationNumber} with recording enabled (${storageDestination}) ...`,
+    `Calling ${destinationNumber} with recording enabled (${storageDestinationUrl}) ...`,
   );
 
   const response = await sinchClient.voice.v2.calls.start({

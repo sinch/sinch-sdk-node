@@ -16,8 +16,10 @@ import { Call } from '../call';
  * - `call.amd.human`: Triggered when answering machine detection determines that a human answered the call.
  * - `call.amd.machine`: Triggered when answering machine detection determines that a machine answered the call.
  * - `call.amd.beep`: Triggered when answering machine detection detects a voicemail beep.
+ * - `call.amd.no_beep`: Triggered when answering machine detection determines that a machine answered the call, but no voicemail beep is detected.
  * - `call.amd.unknown`: Triggered when answering machine detection cannot determine whether a human, machine, or beep was detected.
- * - `call.message.finished`: Triggered when all messages in a `messages` sequence have finished playing.
+ * - `call.amd.failed`: Triggered when answering machine detection fails and no result can be produced.
+ * - `call.message.finished`: Triggered when playback of a `messages` sequence ends, including when it is interrupted by `stopMessages`.
  * - `call.recording.finished`: Triggered when a recording is successfully stopped. This event does not guarantee that the recorded file has been delivered to the configured destination yet.
  * - `call.recording.failed`: Triggered when recording could not be started.
  * - `call.menu`: Triggered when a menu fails to collect a matching input and no `onFailure` commands are defined for that menu. Input that matches a menu match item does not trigger this event; a `webhook` command within the menu `matches` can be used to send a webhook request for a specific input.
@@ -33,7 +35,9 @@ export type WebhookEvent =
   | 'call.amd.human'
   | 'call.amd.machine'
   | 'call.amd.beep'
+  | 'call.amd.no_beep'
   | 'call.amd.unknown'
+  | 'call.amd.failed'
   | 'call.message.finished'
   | 'call.recording.finished'
   | 'call.recording.failed'

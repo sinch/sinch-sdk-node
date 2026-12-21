@@ -19,12 +19,16 @@ import {
 import { VoiceV2DomainApi } from '../voice-v2-domain-api';
 import { LazyVoiceV2ApiClient } from '../voice-v2-service';
 import { stringifyCommandsBody } from '../command-list';
+import { CallLogsApi } from './logs';
 
 export class CallsApi extends VoiceV2DomainApi {
+
+  public readonly logs: CallLogsApi;
 
   /** @internal */
   constructor(lazyClient: LazyVoiceV2ApiClient) {
     super(lazyClient, 'CallsApi');
+    this.logs = new CallLogsApi(lazyClient);
   }
 
   /**
@@ -32,6 +36,8 @@ export class CallsApi extends VoiceV2DomainApi {
    * Create a new outbound call associated to the project's default service or to the service
    * specified in the `serviceId` query parameter. For a batch of outbound call sessions, use
    * `voice.v2.batches.start` instead.
+   * The calls are placed asynchronously. A `201` means the session exists and its commands have started, not that
+   * any call connected. Follow each call through the service webhook or `voice.v2.calls.get`.
    * @param { CreateCallRequestData } data - The data to provide to the API call.
    */
   public async start(data: CreateCallRequestData): Promise<CallResponse> {
@@ -149,6 +155,9 @@ export class CallsApi extends VoiceV2DomainApi {
    * Patch an ongoing call by call ID
    * Interact with an ongoing call by submitting a set of SVAML commands.
    * Use this to force disconnect, play messages, bridge with another call, or perform other call control actions.
+   * Patching a call that has ended or hasn't started yet fails with a `409` Call Not Active error.
+   * A `404` Not Found error means that the project has no call with this `callId`.
+   * A `402` error is returned when the account has insufficient balance to run the submitted commands.
    * @param { PatchCallByIdRequestData } data - The data to provide to the API call.
    */
   public async interactByCallId(data: PatchCallByIdRequestData): Promise<void> {
@@ -181,6 +190,10 @@ export class CallsApi extends VoiceV2DomainApi {
    * Patch an ongoing call by session ID and call name
    * Interact with an ongoing call identified by its session and call name by submitting a set of SVAML commands.
    * Use this to force disconnect, play messages, bridge with another call, or perform other call control actions.
+   * Patching a call that has ended or hasn't started yet fails with a `409` Call Not Active error.
+   * A `404` Not Found error means that the project has no session with this `sessionId`, or that the session has
+   * no call with this `callName`.
+   * A `402` error is returned when the account has insufficient balance to run the submitted commands.
    * @param { PatchCallBySessionAndNameRequestData } data - The data to provide to the API call.
    */
   public async interactByCallName(data: PatchCallBySessionAndNameRequestData): Promise<void> {

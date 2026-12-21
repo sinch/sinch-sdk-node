@@ -4,7 +4,7 @@ import { CallBehaviors } from '../call-behaviors';
  * Request body for creating a new voice service.
  */
 export interface CreateService {
-  /** Voice service name. No leading or trailing whitespaces allowed. */
+  /** Voice service name, unique within the project. No leading or trailing whitespace allowed. Creating or renaming a service to a name that's already used returns `409`. */
   name: string;
   /** Description of the service */
   description?: string;
