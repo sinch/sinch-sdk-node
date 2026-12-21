@@ -53,6 +53,7 @@ export * from './dispatch-retention-policy';
 export * from './error-detail';
 export * from './fallback-message';
 export * from './generic-event';
+export * from './thread-control-event';
 export * from './get-channel-profile-request';
 export * from './get-channel-profile-response';
 export * from './identified-by';
