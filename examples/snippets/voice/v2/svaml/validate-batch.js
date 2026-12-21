@@ -26,8 +26,9 @@ async function main() {
               .to(Voice.v2.Destination.phone('@toNumber'))
               .from(Voice.v2.Destination.phone(sinchNumber))
               .onAnswer((seq) => seq
-                .text('Hello, this is an automated reminder from Sinch. Goodbye.', 'Emma')
-                .hangup()))
+                .text('Hello, this is an automated reminder from Sinch. Goodbye.', 'Emma', {
+                  onFinish: Voice.v2.Calls.hangup(),
+                })))
             .build(),
           parameters: [
             { toNumber: 'FIRST_DESTINATION_NUMBER' },
