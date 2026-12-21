@@ -14,7 +14,6 @@ import {
   GetFaxBlockRuleRequestData,
   ListFaxBlockRulesRequestData,
   PatchFaxBlockRuleRequestData,
-  UpdateFaxBlockRuleRequestData,
 } from '../../../models';
 import { FaxDomainApi } from '../fax-domain-api';
 import { LazyFaxApiClient } from '../fax-service';
@@ -122,36 +121,6 @@ export class BlockRulesApi extends FaxDomainApi {
       requestOptions,
       apiName: this.apiName,
       operationId: 'GetFaxBlockRule',
-    });
-  }
-
-  /**
-   * Update a number blocking rule
-   * Only the fields you send are changed. Sending `null` on a field clears that field.
-   * @param { UpdateFaxBlockRuleRequestData } data - The data to provide to the API call.
-   */
-  public async update(data: UpdateFaxBlockRuleRequestData): Promise<FaxBlockRuleResponse> {
-    const getParams = this.client.extractQueryParams<UpdateFaxBlockRuleRequestData>(data, [] as never[]);
-    const headers: { [key: string]: string | undefined } = {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-    };
-
-    const body: RequestBody = data.updateFaxBlockRuleRequestBody
-      ? JSON.stringify(data.updateFaxBlockRuleRequestBody)
-      : '{}';
-    const basePathUrl
-      = `${this.client.apiClientOptions.hostname}/v3/projects/${this.client.apiClientOptions.projectId}/fax_block_rules/${data.id}`;
-
-    const requestOptions
-      = await this.client.prepareOptions(basePathUrl, 'PUT', getParams, headers, body || undefined);
-    const url = this.client.prepareUrl(requestOptions.hostname, requestOptions.queryParams);
-
-    return this.client.processCall<FaxBlockRuleResponse>({
-      url,
-      requestOptions,
-      apiName: this.apiName,
-      operationId: 'UpdateFaxBlockRule',
     });
   }
 

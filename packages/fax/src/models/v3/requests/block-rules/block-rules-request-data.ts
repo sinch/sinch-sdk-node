@@ -30,13 +30,6 @@ export interface GetFaxBlockRuleRequestData {
   id: string;
 }
 
-export interface UpdateFaxBlockRuleRequestData {
-  /** The ID of the number blocking rule. */
-  id: string;
-  /** Fields to change. Only the fields you send are updated. `null` clears a field. */
-  updateFaxBlockRuleRequestBody?: UpdateFaxBlockRuleRequest;
-}
-
 export interface PatchFaxBlockRuleRequestData {
   /** The ID of the number blocking rule. */
   id: string;

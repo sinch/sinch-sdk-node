@@ -17,7 +17,7 @@ All notable changes to the **Sinch Node Fax SDK** are documented in this file.
 ---
 
 ## Version 1.10.0 (Unreleased)
-- **[feature]** Number blocking: `fax.blockRules.list`, `create`, `get`, `update`, `patch`, and `delete`
+- **[feature]** Number blocking: `fax.blockRules.list`, `create`, `get`, `patch`, and `delete`
 - **[doc]** `fax.faxes.send()` documents the `422` returned when the `to` number is blocked
 
 ## Version 1.9.0

@@ -110,22 +110,6 @@ Then('the Fax Block Rules iteration result contains the data from {string} pages
   assert.equal(pagesIteration, expectedPagesCount);
 });
 
-When('I send a request to update a Fax Block Rule', async () => {
-  const response = await blockRulesApi.update({
-    id: RULE_ID,
-    updateFaxBlockRuleRequestBody: { enabled: false },
-  });
-  assert.ok(response.faxBlockRule);
-  blockRule = response.faxBlockRule;
-});
-
-Then('the Fax Block Rule is updated', () => {
-  assert.equal(blockRule.id, RULE_ID);
-  assert.equal(blockRule.enabled, false);
-  assert.equal(blockRule.notes, 'Unwanted sender range');
-  assert.deepEqual(blockRule.updatedAt, new Date('2026-10-27T16:20:00Z'));
-});
-
 When('I send a request to patch a Fax Block Rule', async () => {
   const response = await blockRulesApi.patch({
     id: RULE_ID,

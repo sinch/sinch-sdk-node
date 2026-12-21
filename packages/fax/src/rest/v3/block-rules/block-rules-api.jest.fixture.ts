@@ -7,7 +7,6 @@ import {
   GetFaxBlockRuleRequestData,
   ListFaxBlockRulesRequestData,
   PatchFaxBlockRuleRequestData,
-  UpdateFaxBlockRuleRequestData,
 } from '../../../models';
 import { BlockRulesApi } from './block-rules-api';
 
@@ -25,10 +24,6 @@ export class BlockRulesApiFixture implements Partial<Readonly<BlockRulesApi>> {
    * Fixture associated to function get
    */
   public get: jest.Mock<Promise<FaxBlockRuleResponse>, [GetFaxBlockRuleRequestData]> = jest.fn();
-  /**
-   * Fixture associated to function update
-   */
-  public update: jest.Mock<Promise<FaxBlockRuleResponse>, [UpdateFaxBlockRuleRequestData]> = jest.fn();
   /**
    * Fixture associated to function patch
    */

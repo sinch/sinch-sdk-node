@@ -94,25 +94,6 @@ describe('BlockRulesApi', () => {
     });
   });
 
-  describe('updateFaxBlockRule', () => {
-    it('should make a PUT request to update a number blocking rule', async () => {
-      const requestData: Fax.UpdateFaxBlockRuleRequestData = {
-        id: rule.id!,
-        updateFaxBlockRuleRequestBody: { enabled: false },
-      };
-      const expectedResponse: Fax.FaxBlockRuleResponse = {
-        faxBlockRule: { ...rule, enabled: false },
-      };
-
-      fixture.update.mockResolvedValue(expectedResponse);
-      blockRulesApi.update = fixture.update;
-      const response = await blockRulesApi.update(requestData);
-
-      expect(response).toEqual(expectedResponse);
-      expect(fixture.update).toHaveBeenCalledWith(requestData);
-    });
-  });
-
   describe('patchUpdateFaxBlockRule', () => {
     it('should make a PATCH request to update a number blocking rule', async () => {
       const requestData: Fax.PatchFaxBlockRuleRequestData = {

@@ -140,7 +140,6 @@
     "fax:block-rules:list": "node fax/block-rules/list.js",
     "fax:block-rules:create": "node fax/block-rules/create.js",
     "fax:block-rules:get": "node fax/block-rules/get.js",
-    "fax:block-rules:update": "node fax/block-rules/update.js",
     "fax:block-rules:patch": "node fax/block-rules/patch.js",
     "fax:block-rules:delete": "node fax/block-rules/delete.js",
     "number-lookup:lookup": "node number-lookup/lookup.js",
