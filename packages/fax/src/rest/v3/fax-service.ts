@@ -11,6 +11,7 @@ import {
 import { FaxToEmailApi } from './fax-to-email';
 import { FaxesApi } from './faxes';
 import { ServicesApi } from './services';
+import { BlockRulesApi } from './block-rules';
 import { CoverPagesApi } from './cover-pages';
 
 /** @internal */
@@ -32,6 +33,7 @@ export class LazyFaxApiClient extends LazyApiClient {
  *  - faxes
  *  - faxToEmail
  *  - coverPages
+ *  - blockRules
  */
 export class FaxService {
   /** @deprecated Use faxToEmail instead */
@@ -40,6 +42,7 @@ export class FaxService {
   public readonly faxes: FaxesApi;
   public readonly services: ServicesApi;
   public readonly coverPages: CoverPagesApi;
+  public readonly blockRules: BlockRulesApi;
 
   /** @internal */
   public readonly lazyClient: LazyFaxApiClient;
@@ -54,6 +57,7 @@ export class FaxService {
     this.faxes = new FaxesApi(this.lazyClient);
     this.services = new ServicesApi(this.lazyClient);
     this.coverPages = new CoverPagesApi(this.lazyClient);
+    this.blockRules = new BlockRulesApi(this.lazyClient);
   }
 
   public setApiClientConfig(newParams: SinchClientParameters) {

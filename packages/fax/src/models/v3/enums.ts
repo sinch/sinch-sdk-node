@@ -58,3 +58,11 @@ export type Permissions = 'both' | 'send' | 'receive' | string;
  * - csv: Exports the list of faxes as a .csv file.
  */
 export type FaxExportFormat = 'csv' | string;
+
+/**
+ * Which directions a number blocking rule blocks.
+ * - inbound: Blocks only inbound faxes.
+ * - outbound: Blocks only outbound faxes.
+ * - both: Blocks both inbound and outbound faxes.
+ */
+export type FaxBlockRuleDirection = 'inbound' | 'outbound' | 'both' | string;
