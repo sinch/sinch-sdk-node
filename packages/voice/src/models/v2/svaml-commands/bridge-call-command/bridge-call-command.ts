@@ -6,6 +6,11 @@ export interface BridgeCallCommand {
   command: 'bridgeCall';
   /** Name of the bridge to join. If no bridge with this name exists in the session, a new one is created automatically. */
   bridgeName: string;
+  /**
+   * Name of the call leg to add to the bridge, as set by `callName` in the `dial` command.
+   * If omitted, the current call leg is added to the bridge.
+   */
+  callName?: string;
 }
 /** Validation regex for bridgeName */
 export const bridgeNamePattern = /^\S+$/;
