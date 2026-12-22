@@ -1,0 +1,16 @@
+export type {
+  RecordingDestination,
+  RecordingDestinationAws,
+  RecordingDestinationGcp,
+  RecordingDestinationAzure,
+  RecordingDestinationHttps,
+  RecordingAwsDestination,
+  RecordingAwsCredentials,
+  RecordingGcpDestination,
+  RecordingGcpCredentials,
+  RecordingAzureDestination,
+  RecordingAzureCredentials,
+  RecordingHttpsDestination,
+  RecordingAccessKeyPair,
+  RecordingAccountKey,
+} from './recording-destination';

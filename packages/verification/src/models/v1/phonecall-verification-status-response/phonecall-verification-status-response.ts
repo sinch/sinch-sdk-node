@@ -12,7 +12,7 @@ export interface PhoneCallVerificationStatusResponse {
   method?: 'callout';
   /** The status of the verification request. */
   status?: VerificationStatusEnum;
-  /** Displays the reason why a verification has `FAILED`, was `DENIED`, or was `ABORTED`. */
+  /** Displays the reason why a verification has the status `FAIL`, `DENIED`, `ABORTED`, or `ERROR`. */
   reason?: ReasonEnum;
   /** Shows whether the call is complete or not. */
   callComplete?: boolean;

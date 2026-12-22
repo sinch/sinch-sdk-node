@@ -16,6 +16,12 @@ All notable changes to the **Sinch Node Verification SDK** are documented in thi
 
 ---
 
+## Version 1.10.0 (Unreleased)
+- **[feature]** `verificationStatus.getByIdentity` accepts the `email` method and an `identityType`
+- **[feature]** `EmailVerificationStatusResponse` added to the `VerificationStatusResponse` union
+- **[feature]** Webhooks: `email` method and identity type, `EmailRequestEventResponse` model
+- **[feature]** `ReasonEnum` adds the three Email failure reasons, `Identity.type` accepts `email`
+
 ## Version 1.9.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.9.0`
 - **[doc]** Replace the community.sinch.com links in the code documentation with their support.sinch.com equivalents

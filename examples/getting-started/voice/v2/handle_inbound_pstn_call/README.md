@@ -4,7 +4,7 @@ This code is related to [Handle Inbound PSTN Calls](https://developers.sinch.com
 
 It uses the Voice API v2 through the [Sinch Node.js SDK](https://github.com/sinch/sinch-sdk-node):
 
-- [validate.js](validate.js) checks the SVAML you intend to return with `POST /svaml/validate`, using the same rules
+- [validate.js](validate.js) checks the SVAML you intend to return with `POST /svaml/validate/calls`, using the same rules
   as a live call (no phone needed).
 - [server.js](server.js) is a webhook server that, on `call.incoming`, answers the call, plays a greeting, and bridges
   the caller to an agent phone number (`DESTINATION_NUMBER`).

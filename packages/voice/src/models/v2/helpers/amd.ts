@@ -10,8 +10,12 @@ export interface AmdParameters {
   onMachine?: CommandInput;
   /** Commands to run when a beep is detected. */
   onBeep?: CommandInput;
+  /** Commands to run when no beep is detected. */
+  onNoBeep?: CommandInput;
   /** Commands to run when the result is unknown. */
   onUnknown?: CommandInput;
+  /** Commands to run when answering machine detection fails. */
+  onFailure?: CommandInput;
 }
 
 function amdCommand(events: AmdEvents): AmdCommand {
@@ -35,8 +39,14 @@ function eventsFromParameters(parameters?: AmdParameters): AmdEvents {
   if (parameters?.onBeep !== undefined) {
     events.onBeep = resolveCommands(parameters.onBeep);
   }
+  if (parameters?.onNoBeep !== undefined) {
+    events.onNoBeep = resolveCommands(parameters.onNoBeep);
+  }
   if (parameters?.onUnknown !== undefined) {
     events.onUnknown = resolveCommands(parameters.onUnknown);
+  }
+  if (parameters?.onFailure !== undefined) {
+    events.onFailure = resolveCommands(parameters.onFailure);
   }
   return events;
 }
@@ -62,8 +72,18 @@ export class AmdCreator {
     return this;
   }
 
+  onNoBeep(build: CommandInput): this {
+    this.events.onNoBeep = appendCommands(this.events.onNoBeep, build);
+    return this;
+  }
+
   onUnknown(build: CommandInput): this {
     this.events.onUnknown = appendCommands(this.events.onUnknown, build);
+    return this;
+  }
+
+  onFailure(build: CommandInput): this {
+    this.events.onFailure = appendCommands(this.events.onFailure, build);
     return this;
   }
 

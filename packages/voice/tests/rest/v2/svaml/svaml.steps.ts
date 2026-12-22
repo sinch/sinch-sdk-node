@@ -6,6 +6,7 @@ import { mockserverHosts } from '../../../e2e/hosts';
 let svamlApi: VoiceV2SvamlApi;
 let describeResponse: Voice.v2.SvamlDescriptionResponse;
 let validateResponse: Voice.v2.ValidateSvamlResponse;
+let validateBatchResponse: Voice.v2.ValidateSvamlResponse;
 
 const sampleSvaml: Voice.v2.SvamlInput = {
   commands: [
@@ -52,17 +53,67 @@ Given('the Voice-V2 service "Svaml" is available', () => {
   svamlApi = voiceService.v2.svaml;
 });
 
-When('I send a request to validate a SVAML payload', async () => {
-  validateResponse = await svamlApi.validate({
-    validateSvamlRequestBody: {
+When('I send a request to validate a SVAML payload of a call', async () => {
+  validateResponse = await svamlApi.validateCall({
+    validateCallSvamlRequestBody: {
       svaml: sampleSvaml,
     },
   });
 });
 
-Then('the response confirms the SVAML payload is valid', () => {
+Then('the response confirms the SVAML payload of the call is valid', () => {
   assert.equal(validateResponse.isValid, true);
   assert.equal(validateResponse.errors, undefined);
+});
+
+When('I send a request to validate a SVAML payload of a batch', async () => {
+  validateBatchResponse = await svamlApi.validateBatch({
+    validateBatchSvamlRequestBody: {
+      svaml: {
+        commands: [
+          {
+            command: 'dial',
+            callName: 'batch-reminder',
+            from: { type: 'PHONE', phone: { number: '+12015555555' } },
+            to: { type: 'PHONE', phone: { number: '@toNumber' } },
+            dialTimeoutDurationSeconds: 30,
+            maxCallDurationSeconds: 120,
+            events: {
+              onAnswer: [
+                {
+                  command: 'messages',
+                  messages: [
+                    {
+                      type: 'SAY',
+                      say: {
+                        text: 'Hello, this is an automated reminder from Sinch. Goodbye.',
+                        voiceName: 'Emma',
+                      },
+                    },
+                  ],
+                  events: { onFinish: [{ command: 'hangup' }] },
+                },
+              ],
+              onHangup: [{ command: 'hangup' }],
+            },
+          },
+        ],
+        parameters: [
+          { toNumber: '+12017777777' },
+          { toNumber: '+12018888888' },
+        ],
+        batchOptions: {
+          maxCps: 5,
+          ttlSeconds: 600,
+        },
+      },
+    },
+  });
+});
+
+Then('the response confirms the SVAML payload of the batch is valid', () => {
+  assert.equal(validateBatchResponse.isValid, true);
+  assert.equal(validateBatchResponse.errors, undefined);
 });
 
 When('I send a request to describe a SVAML payload', async () => {

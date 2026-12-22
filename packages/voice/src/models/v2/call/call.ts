@@ -5,8 +5,8 @@ import { Money } from '../money';
 /**
  * Indicates the direction of the call.
  *
- * - `INBOUND`: A call initiated towards the Sinch Calling Platform.
- * - `OUTBOUND`: A call initiated from the Sinch Calling Platform.
+ * - `INBOUND`: A call initiated towards Sinch.
+ * - `OUTBOUND`: A call initiated from Sinch.
  */
 export type CallDirection = 'INBOUND' | 'OUTBOUND' | string;
 
@@ -36,15 +36,19 @@ export type OriginationType = 'PHONE' | 'SIP' | 'SERVER' | string;
  * - `INITIATED`: The call is connecting but the recipient has not yet answered. This is a transitional state.
  * - `IN_PROGRESS`: The call has been answered and is in progress. This is a transitional state.
  * - `COMPLETED`: The call was answered and is ended. This is a final state.
- * - `REJECTED`: The call was rejected by the recipient.
- * - `NO_ANSWER`: The call was not answered by the recipient.
- * - `CANCEL`: The call was cancelled.
- * - `BUSY`: The call was not answered because the recipient was busy.
- * - `FAILED`: The call could not be completed.
+ * - `REJECTED`: The call was rejected by the recipient. This is a final state.
+ * - `NOT_ANSWERED`: The call was not answered by the recipient. This is a final state.
+ * - `CANCELLED`: The call was cancelled. This is a final state.
+ * - `BUSY`: The call was not answered because the recipient was busy. This is a final state.
+ * - `FAILED`: The call could not be completed. This is a final state.
+ * - `NO_ANSWER`: **Deprecated**, the API now returns `NOT_ANSWERED`. Kept for backward compatibility.
+ * - `CANCEL`: **Deprecated**, the API now returns `CANCELLED`. Kept for backward compatibility.
  */
 export type CallResult
   = 'QUEUED' | 'INITIATED' | 'IN_PROGRESS' | 'COMPLETED' | 'REJECTED'
-  | 'NO_ANSWER' | 'CANCEL' | 'BUSY' | 'FAILED' | string;
+  | 'NOT_ANSWERED' | 'CANCELLED' | 'BUSY' | 'FAILED'
+  // TODO v2.0 - Remove the deprecated 'NO_ANSWER' and 'CANCEL' values
+  | 'NO_ANSWER' | 'CANCEL' | string;
 
 /**
  * Reason explaining why the call ended in the given `callResult`.
