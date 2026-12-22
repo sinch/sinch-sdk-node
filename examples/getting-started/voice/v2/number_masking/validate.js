@@ -34,8 +34,8 @@ async function main() {
     })
     .build();
 
-  const response = await sinchClient.voice.v2.svaml.validate({
-    validateSvamlRequestBody: {
+  const response = await sinchClient.voice.v2.svaml.validateCall({
+    validateCallSvamlRequestBody: {
       svaml: {
         commands,
         callName: 'caller',

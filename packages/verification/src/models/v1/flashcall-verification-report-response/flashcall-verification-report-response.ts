@@ -9,7 +9,7 @@ export interface FlashCallVerificationReportResponse {
   method?: 'flashcall';
   /** The status of the verification request. */
   status?: VerificationStatusEnum;
-  /** Displays the reason why a verification has `FAILED`, was `DENIED`, or was `ABORTED`. */
+  /** Displays the reason why a verification has the status `FAIL`, `DENIED`, `ABORTED`, or `ERROR`. */
   reason?: ReasonEnum;
   /** @deprecated The reference ID that was optionally passed together with the verification request. */
   reference?: string;

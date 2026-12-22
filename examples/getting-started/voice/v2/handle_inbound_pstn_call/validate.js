@@ -22,8 +22,8 @@ async function main() {
     .text('Welcome to Acme.', 'Emma')
     .build();
 
-  const response = await sinchClient.voice.v2.svaml.validate({
-    validateSvamlRequestBody: {
+  const response = await sinchClient.voice.v2.svaml.validateCall({
+    validateCallSvamlRequestBody: {
       svaml: { commands },
     },
   });

@@ -5,7 +5,7 @@ This code is related to [Mask a Phone Call (Number Masking)](https://developers.
 It connects two parties through your Sinch number so neither sees the other's real phone number, using the Voice API
 v2 through the [Sinch Node.js SDK](https://github.com/sinch/sinch-sdk-node):
 
-- [validate.js](validate.js) checks the masking SVAML that `server.js` returns with `POST /svaml/validate` in `STRICT`
+- [validate.js](validate.js) checks the masking SVAML that `server.js` returns with `POST /svaml/validate/calls` in `STRICT`
   mode, using the same rules as a live call (no phone needed).
 - [server.js](server.js) is a webhook server that, on `call.incoming`, answers Party A, plays a hold greeting, adds
   Party A to a bridge and dials `DESTINATION_NUMBER` (Party B) from the Sinch number.

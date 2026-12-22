@@ -18,6 +18,8 @@ export * from './flashcall-verification-status-response';
 export * from './start-whatsapp-verification-response';
 export * from './whatsapp-verification-report-response';
 export * from './whatsapp-verification-status-response';
+// Models associated to Email verification workflow
+export * from './email-verification-status-response';
 // Models associated to Data verification workflow
 export * from './start-data-verification-response';
 // Wrapper for the various types of Verification Status Response
