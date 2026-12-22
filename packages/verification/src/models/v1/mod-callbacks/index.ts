@@ -6,6 +6,7 @@ export * from './phonecall-request-event-response';
 export * from './flashcall-request-event-response';
 export * from './sms-request-event-response';
 export * from './whatsapp-request-event-response';
+export * from './email-request-event-response';
 export * from './verification-request-event-response';
 // 'Verification Result Event' received from Sinch server (no response data needed)
 export * from './verification-result-event';

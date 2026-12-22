@@ -13,7 +13,7 @@ export interface VerificationResultEvent {
   identity: Identity;
   /** The status of the verification request. */
   status: VerificationStatusEnum;
-  /** Displays the reason why a verification has `FAILED`, was `DENIED`, or was `ABORTED`. */
+  /** Displays the reason why a verification has the status `FAIL`, `DENIED`, `ABORTED`, or `ERROR`. */
   reason?: ReasonEnum;
   /** The reference ID that was optionally passed together with the verification request. */
   reference?: string;
@@ -23,4 +23,4 @@ export interface VerificationResultEvent {
   custom?: string;
 }
 
-export type VerificationResultMethod = 'sms' | 'flashcall' | 'callout' | 'seamless' | 'whatsapp';
+export type VerificationResultMethod = 'sms' | 'flashcall' | 'callout' | 'seamless' | 'whatsapp' | 'email';
