@@ -54,7 +54,7 @@ Then('the response contains the session details', () => {
     },
   });
   assert.equal(call.direction, 'OUTBOUND');
-  assert.equal(call.callResult, 'NO_ANSWER');
+  assert.equal(call.callResult, 'NOT_ANSWERED');
   assert.equal(call.callType, 'PHONE');
   assert.equal(call.originationType, 'SERVER');
   assert.deepEqual(call.startTime, new Date('2026-08-28T12:17:18Z'));

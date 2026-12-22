@@ -17,6 +17,10 @@ All notable changes to the **Sinch Node Verification SDK** are documented in thi
 ---
 
 ## Version 1.10.0 (Unreleased)
+- **[feature]** `verificationStatus.getByIdentity` accepts the `email` method and an `identityType`
+- **[feature]** `EmailVerificationStatusResponse` added to the `VerificationStatusResponse` union
+- **[feature]** Webhooks: `email` method and identity type, `EmailRequestEventResponse` model
+- **[feature]** `ReasonEnum` adds the three Email failure reasons, `Identity.type` accepts `email`
 - **[feature]** `StartFlashCallVerificationResponse.flashCall` exposes the Android Incoming Call Retriever range fields
 
 ## Version 1.9.0
