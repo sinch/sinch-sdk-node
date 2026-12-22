@@ -4,21 +4,47 @@ import { Voice, VoiceV2CallbackWebhooks } from '@sinch/sdk-core';
 
 dotenv.config();
 
+/**
+ * Builds the recording destination, inferring the storage from the URL scheme.
+ * @param {string} url - The bucket path where recordings are uploaded.
+ * @param {string} credentials - The storage credentials.
+ * @return {import('@sinch/sdk-core').Voice.v2.RecordingDestination}
+ */
+function buildStorageDestination(url, credentials) {
+  if (url.startsWith('s3://')) {
+    const [accessKey, secretKey, region] = credentials.split(':');
+    return {
+      aws: {
+        url,
+        region,
+        credentials: { type: 'ACCESS_KEY_PAIR', accessKeyPair: { accessKey, secretKey } },
+      },
+    };
+  }
+  if (url.startsWith('gs://')) {
+    const [accessKey, secretKey] = credentials.split(':');
+    return {
+      gcp: {
+        url,
+        credentials: { type: 'ACCESS_KEY_PAIR', accessKeyPair: { accessKey, secretKey } },
+      },
+    };
+  }
+  return {
+    azure: {
+      url,
+      credentials: { type: 'ACCOUNT_KEY', accountKey: { secretKey: credentials } },
+    },
+  };
+}
+
 const storageDestinationUrl
   = process.env.STORAGE_DESTINATION_URL || 'MY_STORAGE_DESTINATION_URL';
 const storageCredentials
   = process.env.STORAGE_CREDENTIALS || 'MY_STORAGE_CREDENTIALS';
 const port = Number(process.env.PORT || '8081');
 
-/** @type {'AWS' | 'GCP' | 'AZURE'} */
-let storageDestination;
-if (storageDestinationUrl.startsWith('gs://')) {
-  storageDestination = 'GCP';
-} else if (storageDestinationUrl.startsWith('s3://')) {
-  storageDestination = 'AWS';
-} else {
-  storageDestination = 'AZURE';
-}
+const storageDestination = buildStorageDestination(storageDestinationUrl, storageCredentials);
 
 const { Calls, CommandsSequenceCreator } = Voice.v2;
 const callbackWebhooks = new VoiceV2CallbackWebhooks();
@@ -42,8 +68,6 @@ app.post('/webhook', (req, res) => {
             .name('main-recording')
             .options({
               destination: storageDestination,
-              url: storageDestinationUrl,
-              credentials: storageCredentials,
               format: 'MP3',
               recordingType: 'COMBINED',
               transcriptionOptions: { isEnabled: true, locale: 'en-US' },
@@ -72,6 +96,6 @@ app.post('/webhook', (req, res) => {
 
 app.listen(port, () => {
   console.log(`Recording webhook server listening on port ${port}`);
-  console.log(`Storage: ${storageDestination} -> ${storageDestinationUrl}`);
+  console.log(`Storage: ${storageDestinationUrl}`);
   console.log(`(Use ngrok: ngrok http ${port})`);
 });

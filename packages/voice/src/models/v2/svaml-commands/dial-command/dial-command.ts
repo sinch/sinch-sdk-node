@@ -14,7 +14,7 @@ export interface DialCommand {
   from?: CallOrigin;
   /** @see CallDestination */
   to: CallDestination;
-  /** Maximum time in seconds to wait for the call to be answered. If the timeout expires without an answer, the `onTimeout` event is triggered. */
+  /** Maximum time in seconds to wait for the call to be answered. If the timeout expires without an answer, the `onTimeout` event is triggered. Defaults to `45`. */
   dialTimeoutDurationSeconds?: number;
   /** Maximum duration of the call in seconds. The call is terminated automatically when this limit is reached. */
   maxCallDurationSeconds?: number;

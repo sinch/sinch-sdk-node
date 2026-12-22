@@ -5,9 +5,11 @@ import {
   PhoneCallVerificationStatusResponse,
 } from '../phonecall-verification-status-response';
 import { WhatsAppVerificationStatusResponse } from '../whatsapp-verification-status-response';
+import { EmailVerificationStatusResponse } from '../email-verification-status-response';
 
 export type VerificationStatusResponse = SmsVerificationStatusResponse
   | FlashCallVerificationStatusResponse
   | CalloutVerificationStatusResponse
   | PhoneCallVerificationStatusResponse
-  | WhatsAppVerificationStatusResponse;
+  | WhatsAppVerificationStatusResponse
+  | EmailVerificationStatusResponse;

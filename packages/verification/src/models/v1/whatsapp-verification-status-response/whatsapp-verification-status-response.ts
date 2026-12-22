@@ -10,7 +10,7 @@ export interface WhatsAppVerificationStatusResponse {
   method?: 'whatsapp';
   /** The status of the verification request. */
   status?: VerificationStatusEnum;
-  /** Displays the reason why a verification has `FAILED`, was `DENIED`, or was `ABORTED`. */
+  /** Displays the reason why a verification has the status `FAIL`, `DENIED`, `ABORTED`, or `ERROR`. */
   reason?: ReasonEnum;
   /** Used to pass your own reference in the request for tracking purposes. Must be a unique value for each started verification request. The value must be encodable in the URL path segment. This value is passed to all events and returned from the status and report endpoints. The reference can be used to check the [status of verifications](https://developers.sinch.com/docs/verification/api-reference/verification/tag/Verification-status/#tag/Verification-status/operation/VerificationStatusByReference), like with ID or identity. */
   reference?: string;

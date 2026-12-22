@@ -1,4 +1,4 @@
-import { VerificationCallbackWebhooks } from '../../../../src';
+import { Verification, VerificationCallbackWebhooks } from '../../../../src';
 import { SinchClientParameters } from '@sinch/sdk-client';
 import { VerificationSmsDeliveredEvent } from '../../../../src/models';
 
@@ -56,6 +56,32 @@ describe('Verification Callback Webhook', () => {
     };
     const parsedResultFunction = () => callbackWebhooks.parseEvent(payload);
     expect(parsedResultFunction).not.toThrow();
+  });
+
+  it('should NOT thrown an error when parsing an Email \'VerificationRequestEvent\' event', () => {
+    const payload = {
+      event: 'VerificationRequestEvent',
+      id: 'eventId',
+      method: 'email',
+      identity: {
+        type: 'email',
+        endpoint: 'user@example.com',
+      },
+    };
+    const parsedResult = callbackWebhooks.parseEvent(payload) as Verification.VerificationRequestEvent;
+    expect(parsedResult.method).toBe('email');
+    expect(parsedResult.identity.type).toBe('email');
+  });
+
+  it('should accept an Email response to a \'VerificationRequestEvent\' event', () => {
+    const response: Verification.VerificationRequestEventResponse = {
+      action: 'allow',
+      email: {
+        code: '123456',
+        codeType: 'Alphanumeric',
+      },
+    } satisfies Verification.EmailRequestEventResponse;
+    expect(JSON.parse(JSON.stringify(response))).toEqual(response);
   });
 
   it('should NOT thrown an error when parsing the \'VerificationResultEvent\' event', () => {

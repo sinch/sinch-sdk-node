@@ -32,7 +32,9 @@ export class BatchesApi extends VoiceV2DomainApi {
    * with valid commands are queued. Each parameter set that produced invalid commands is recorded as a session in the
    * `FAILED` state, with its parameters and no calls. `FAILED` sessions are counted in the summary's `failed` count
    * and listed in the batch details.
-   * Queued sessions are initiated asynchronously, paced according to `batchOptions`.
+   * Queued sessions are initiated asynchronously, paced according to `batchOptions`. A `201` means the batch was
+   * accepted and its sessions are queued, not that any call was placed. Follow progress with `voice.v2.batches.get`
+   * and `voice.v2.batches.getDetails`.
    * @param { StartBatchRequestData } data - The data to provide to the API call.
    */
   public async start(data: StartBatchRequestData): Promise<BatchResponse> {
@@ -120,7 +122,10 @@ export class BatchesApi extends VoiceV2DomainApi {
 
   /**
    * Stop processing a batch of call sessions
-   * Stop processing a batch of call sessions. This will prevent any queued calls in the batch from being initiated. Calls that are already in progress will not be affected and will continue until completion.
+   * Stop processing a batch of call sessions. Despite the `DELETE` method, the batch isn't deleted: its summary and
+   * details stay available. Sessions that are still queued are never initiated. They become `EXPIRED` and are counted
+   * in the summary's `expired` count, the same way as sessions that reach the batch TTL. The summary has no separate
+   * flag for a stopped batch. Calls that are already in progress aren't affected and continue until they end.
    * Returns HTTP 202 with `{ result: 'STOP_REQUESTED' }` when the cancellation request is accepted; it does not delete the batch or hang up in-progress calls.
    * @param { StopBatchProcessingRequestData } data - The data to provide to the API call.
    */

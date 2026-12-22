@@ -1,11 +1,11 @@
 import { CallBehaviors } from '../call-behaviors';
 
 /**
- * Request body for updating an existing voice service. Only the fields provided will be modified;
- * omitted fields remain unchanged.
+ * Request body for updating an existing voice service. Only properties that are set are updated;
+ * properties that are omitted or set to `null` keep their current values.
  */
 export interface UpdateService {
-  /** Voice service name. No leading or trailing whitespaces allowed. */
+  /** Voice service name, unique within the project. No leading or trailing whitespace allowed. Creating or renaming a service to a name that's already used returns `409`. */
   name?: string;
   /** Description of the service */
   description?: string;

@@ -16,7 +16,7 @@ export interface ListServicesRequestData {
 }
 
 export interface CreateServiceRequestData {
-  /** Client-generated idempotency key to safely retry requests. The server uses this key to recognize retries of the same request. If a request with the same key is received within 10 minutes, the server returns the cached response from the original request. Using a random UUID (v4) is strongly recommended. If omitted, the SDK generates a UUID v4. */
+  /** Client-generated idempotency key to safely retry requests. The server uses this key to recognize retries of the same request. If a request with the same key is received within 10 minutes, the server returns the cached response from the original request. Using a random UUID (v4) is strongly recommended. If the original request is still being processed, the retry returns `409` (`idempotency-conflict`); retry it again later. If omitted, the SDK generates a UUID v4. */
   'Idempotency-Key'?: string;
   /** Request body for creating a new voice service. */
   'createServiceRequestBody': CreateService;
@@ -30,7 +30,7 @@ export interface GetServiceRequestData {
 export interface UpdateServiceRequestData {
   /** The ID of the service. */
   'serviceId': string;
-  /** Client-generated idempotency key to safely retry requests. The server uses this key to recognize retries of the same request. If a request with the same key is received within 10 minutes, the server returns the cached response from the original request. Using a random UUID (v4) is strongly recommended. If omitted, the SDK generates a UUID v4. */
+  /** Client-generated idempotency key to safely retry requests. The server uses this key to recognize retries of the same request. If a request with the same key is received within 10 minutes, the server returns the cached response from the original request. Using a random UUID (v4) is strongly recommended. If the original request is still being processed, the retry returns `409` (`idempotency-conflict`); retry it again later. If omitted, the SDK generates a UUID v4. */
   'Idempotency-Key'?: string;
   /** Request body for updating an existing voice service. */
   'updateServiceRequestBody'?: UpdateService;
