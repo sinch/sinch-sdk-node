@@ -144,6 +144,17 @@ describe('Voice v2 SVAML helper', () => {
       },
     };
 
+    it('should only accept a destination with exactly one storage service', () => {
+      const httpsDestination: Voice.v2.RecordingDestination = { https: { url: 'https://example.com/call.mp3' } };
+      // @ts-expect-error two storage services are set
+      const twoServices: Voice.v2.RecordingDestination = { ...awsDestination, ...httpsDestination };
+      // @ts-expect-error no storage service is set
+      const noService: Voice.v2.RecordingDestination = {};
+
+      expect(Object.keys(twoServices)).toEqual(['aws', 'https']);
+      expect(noService).toEqual({});
+    });
+
     it('should build recording options with a destination object', () => {
       const options = Voice.v2.Recording.options({
         destination: awsDestination,

@@ -1,15 +1,58 @@
 /**
  * The storage a recording or a transcript is delivered to. Exactly one property must be set, and its name selects the storage service.
  */
-export interface RecordingDestination {
+export type RecordingDestination =
+  RecordingDestinationAws
+  | RecordingDestinationGcp
+  | RecordingDestinationAzure
+  | RecordingDestinationHttps;
+
+/**
+ * Delivers the file to an Amazon S3 bucket.
+ */
+export interface RecordingDestinationAws {
   /** @see RecordingAwsDestination */
-  aws?: RecordingAwsDestination;
+  aws: RecordingAwsDestination;
+  // Exclude other storage services
+  gcp?: never;
+  azure?: never;
+  https?: never;
+}
+
+/**
+ * Delivers the file to a Google Cloud Storage bucket.
+ */
+export interface RecordingDestinationGcp {
   /** @see RecordingGcpDestination */
-  gcp?: RecordingGcpDestination;
+  gcp: RecordingGcpDestination;
+  // Exclude other storage services
+  aws?: never;
+  azure?: never;
+  https?: never;
+}
+
+/**
+ * Delivers the file to an Azure Blob Storage container.
+ */
+export interface RecordingDestinationAzure {
   /** @see RecordingAzureDestination */
-  azure?: RecordingAzureDestination;
+  azure: RecordingAzureDestination;
+  // Exclude other storage services
+  aws?: never;
+  gcp?: never;
+  https?: never;
+}
+
+/**
+ * Delivers the file to a pre-signed HTTPS URL.
+ */
+export interface RecordingDestinationHttps {
   /** @see RecordingHttpsDestination */
-  https?: RecordingHttpsDestination;
+  https: RecordingHttpsDestination;
+  // Exclude other storage services
+  aws?: never;
+  gcp?: never;
+  azure?: never;
 }
 
 /**

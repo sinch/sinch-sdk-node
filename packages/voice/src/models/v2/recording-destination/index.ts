@@ -1,5 +1,9 @@
 export type {
   RecordingDestination,
+  RecordingDestinationAws,
+  RecordingDestinationGcp,
+  RecordingDestinationAzure,
+  RecordingDestinationHttps,
   RecordingAwsDestination,
   RecordingAwsCredentials,
   RecordingGcpDestination,
