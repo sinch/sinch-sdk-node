@@ -14,6 +14,7 @@ import {
   composingEvent,
   genericEvent,
   readMessageEvent,
+  threadControlEvent,
 } from '../../../events-mocks';
 
 describe('EventsApi', () => {
@@ -233,6 +234,48 @@ describe('EventsApi', () => {
       ['contact ID', requestDataWithContactId, expectedResponse],
       ['channel identities', requestDataWithChannelIdentity, expectedResponse],
     ])('should make a POST request to send any event to a recipient identified by its %s',
+       
+      async (_identification, requestData, expectedResponse) => {
+        // When
+        fixture.send.mockResolvedValue(expectedResponse);
+        eventsApi.send = fixture.send;
+        const response = await eventsApi.send(requestData);
+
+        // Then
+        expect(response).toEqual(expectedResponse);
+        expect(fixture.send).toHaveBeenCalledWith(requestData);
+      });
+  });
+
+  describe ('send with a thread control event', () => {
+    // Given
+    const sendEventRequest: Omit<Conversation.SendEventRequest<Conversation.Recipient>, 'recipient'> = {
+      app_id: 'app_id',
+      event: {
+        ...threadControlEvent,
+      },
+    };
+    const requestDataWithContactId: Conversation.SendEventRequestData<Conversation.ContactId> = {
+      sendEventRequestBody: {
+        ...sendEventRequest,
+        ...recipientContactId,
+      },
+    };
+    const requestDataWithChannelIdentity: Conversation.SendEventRequestData<Conversation.IdentifiedBy> = {
+      sendEventRequestBody: {
+        ...sendEventRequest,
+        ...recipientChannelIdentities,
+      },
+    };
+    const expectedResponse: Conversation.SendEventResponse = {
+      accepted_time: new Date('2019-08-24T14:15:22Z'),
+      event_id: 'event_id',
+    };
+
+    test.each([
+      ['contact ID', requestDataWithContactId, expectedResponse],
+      ['channel identities', requestDataWithChannelIdentity, expectedResponse],
+    ])('should make a POST request to send a thread control event to a recipient identified by its %s',
        
       async (_identification, requestData, expectedResponse) => {
         // When

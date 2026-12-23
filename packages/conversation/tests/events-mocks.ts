@@ -36,6 +36,14 @@ export const agentLeftEvent: Conversation.AgentLeftEvent = {
   },
 };
 
+export const threadControlEvent: Conversation.ThreadControlEvent = {
+  thread_control_event: {
+    action: 'THREAD_CONTROL_ACTION_PASS',
+    target_role: 'THREAD_CONTROL_ROLE_ESCALATION',
+    metadata: 'Customer asked for a human agent',
+  },
+};
+
 export const genericEvent: Conversation.GenericEvent = {
   generic_event: {
     payload: {

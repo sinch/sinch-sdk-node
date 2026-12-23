@@ -5,6 +5,7 @@ import { CommentReplyEvent } from '../comment-reply-event';
 import { AgentJoinedEvent } from '../agent-joined-event';
 import { AgentLeftEvent } from '../agent-left-event';
 import { GenericEvent } from '../generic-event';
+import { ThreadControlEvent } from '../thread-control-event';
 
 /**
  * Event originating from an app
@@ -16,7 +17,8 @@ export type AppEvent =
   | AppCommentReplyEvent
   | AppAgentJoinedEvent
   | AppAgentLeftEvent
-  | AppGenericEvent;
+  | AppGenericEvent
+  | AppThreadControlEvent;
 
 interface AppComposingEvent extends ComposingEvent {
   // Exclude other event types
@@ -26,6 +28,7 @@ interface AppComposingEvent extends ComposingEvent {
   agent_joined_event?: never;
   agent_left_event?: never;
   generic_event?: never;
+  thread_control_event?: never;
 }
 
 interface AppComposingEndEvent extends ComposingEndEvent {
@@ -35,7 +38,8 @@ interface AppComposingEndEvent extends ComposingEndEvent {
   comment_reply_event?: never;
   agent_joined_event?: never;
   agent_left_event?: never;
-  generic_event?: never
+  generic_event?: never;
+  thread_control_event?: never;
 }
 
 interface AppReadMessageEvent extends ReadMessageEvent {
@@ -46,6 +50,7 @@ interface AppReadMessageEvent extends ReadMessageEvent {
   agent_joined_event?: never;
   agent_left_event?: never;
   generic_event?: never;
+  thread_control_event?: never;
 }
 
 interface AppCommentReplyEvent extends CommentReplyEvent {
@@ -56,6 +61,7 @@ interface AppCommentReplyEvent extends CommentReplyEvent {
   agent_joined_event?: never;
   agent_left_event?: never;
   generic_event?: never;
+  thread_control_event?: never;
 }
 
 interface AppAgentJoinedEvent extends AgentJoinedEvent {
@@ -66,6 +72,7 @@ interface AppAgentJoinedEvent extends AgentJoinedEvent {
   comment_reply_event?: never;
   agent_left_event?: never;
   generic_event?: never;
+  thread_control_event?: never;
 }
 
 interface AppAgentLeftEvent extends AgentLeftEvent {
@@ -76,6 +83,7 @@ interface AppAgentLeftEvent extends AgentLeftEvent {
   comment_reply_event?: never;
   agent_joined_event?: never;
   generic_event?: never;
+  thread_control_event?: never;
 }
 
 interface AppGenericEvent extends GenericEvent {
@@ -86,4 +94,16 @@ interface AppGenericEvent extends GenericEvent {
   comment_reply_event?: never;
   agent_joined_event?: never;
   agent_left_event?: never;
+  thread_control_event?: never;
+}
+
+interface AppThreadControlEvent extends ThreadControlEvent {
+  // Exclude other event types
+  composing_event?: never;
+  composing_end_event?: never;
+  read_message_event?: never;
+  comment_reply_event?: never;
+  agent_joined_event?: never;
+  agent_left_event?: never;
+  generic_event?: never;
 }
