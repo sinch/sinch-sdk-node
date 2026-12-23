@@ -13,6 +13,8 @@ import { CallLogEntryCallFlowPaused } from '../call-log-entry-call-flow-paused';
 import { CallLogEntryRecordingStarted } from '../call-log-entry-recording-started';
 import { CallLogEntryRecordingFinished } from '../call-log-entry-recording-finished';
 import { CallLogEntryRecordingFailed } from '../call-log-entry-recording-failed';
+import { CallLogEntryRecordingStopped } from '../call-log-entry-recording-stopped';
+import { CallLogEntryRecordingNotFound } from '../call-log-entry-recording-not-found';
 import { CallLogEntryRecordingDelivered } from '../call-log-entry-recording-delivered';
 import { CallLogEntryRecordingDeliveryFailed } from '../call-log-entry-recording-delivery-failed';
 import { CallLogEntryRecordingProcessingRetry } from '../call-log-entry-recording-processing-retry';
@@ -47,6 +49,7 @@ import { CallLogEntryDuplicateRecordingName } from '../call-log-entry-duplicate-
 import { CallLogEntryDuplicateCallName } from '../call-log-entry-duplicate-call-name';
 import { CallLogEntryMessageAlreadyStopped } from '../call-log-entry-message-already-stopped';
 import { CallLogEntryAmdNoBeep } from '../call-log-entry-amd-no-beep';
+import { CallLogEntryAmdFailed } from '../call-log-entry-amd-failed';
 import { CallLogEntryVoiceRelayCallConnected } from '../call-log-entry-voice-relay-call-connected';
 import { CallLogEntryVoiceRelayCallDisconnected } from '../call-log-entry-voice-relay-call-disconnected';
 import { CallLogEntryVoiceRelayCallFailed } from '../call-log-entry-voice-relay-call-failed';
@@ -72,6 +75,8 @@ export type CallLogEntry =
   | CallLogEntryRecordingStarted
   | CallLogEntryRecordingFinished
   | CallLogEntryRecordingFailed
+  | CallLogEntryRecordingStopped
+  | CallLogEntryRecordingNotFound
   | CallLogEntryRecordingDelivered
   | CallLogEntryRecordingDeliveryFailed
   | CallLogEntryRecordingProcessingRetry
@@ -106,6 +111,7 @@ export type CallLogEntry =
   | CallLogEntryDuplicateCallName
   | CallLogEntryMessageAlreadyStopped
   | CallLogEntryAmdNoBeep
+  | CallLogEntryAmdFailed
   | CallLogEntryVoiceRelayCallConnected
   | CallLogEntryVoiceRelayCallDisconnected
   | CallLogEntryVoiceRelayCallFailed
