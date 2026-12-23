@@ -1,6 +1,7 @@
 import { CallDestination } from '../call-destination';
 import { CallOrigin } from '../call-origin';
 import { Money } from '../money';
+import { ReceivedCallHeadersInner } from '../received-call-headers-inner';
 
 /**
  * Indicates the direction of the call.
@@ -94,6 +95,14 @@ export interface Call {
   startTime: Date;
   /** The rate charged for this call, expressed as a monetary amount per minute in the specified currency. */
   callRate: Money;
+  /**
+   * Custom SIP headers received with an inbound SIP call: the `X-` headers the caller put on the `INVITE`, in the order they were received. The same key can appear more than once.
+   *
+   * Only custom headers are included. Standard SIP headers, such as `From`, `To` or `Via`, and the `X-` headers added by the Sinch platform are left out. Of the custom headers, only the first 16 whose key and value are each at most 255 characters long are included.
+   *
+   * Present only in webhook events of inbound SIP calls that carried custom headers, not returned for other calls. If no header value was provided in the original request, `value` is an empty string.
+   */
+  callHeaders?: ReceivedCallHeadersInner[];
   /** Absolute URI to this call resource. Use this URL to retrieve the call details. */
   callResourceUrl: string;
   /** The name of the bridge the call belongs to. Omitted for calls not assigned to any bridge. */
