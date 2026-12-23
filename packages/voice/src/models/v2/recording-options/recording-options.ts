@@ -7,8 +7,14 @@ import { TranscriptionOptions } from '../transcription-options';
 /**
  * Recording options for this recording.
  *
- * Exactly one of `destination` and the deprecated `destinationUrl` must be set. `credentials` can only be used
- * together with `destinationUrl`.
+ * Exactly one of `destination` and the deprecated `destinationUrl` must be set. A request that sets both is rejected.
+ *
+ * There are two kinds of credentials, and each goes with one of these properties:
+ * - With `destination`, the credentials are set inside the selected storage, for example
+ *   `recordingOptions.destination.aws.credentials`. The deprecated top-level `recordingOptions.credentials` string
+ *   must not be set.
+ * - With the deprecated `destinationUrl`, the credentials are set in the deprecated top-level
+ *   `recordingOptions.credentials` string.
  */
 export interface RecordingOptions {
   /** @see RecordingFormatType */
@@ -30,7 +36,9 @@ export interface RecordingOptions {
    */
   destinationUrl?: string;
   /**
-   * Credentials to third party storage. Can only be set together with `destinationUrl`.
+   * Credentials to third party storage. Can only be set together with `destinationUrl`, and must not be set together
+   * with `destination`: with `destination`, set the credentials of the selected storage instead, for example
+   * `recordingOptions.destination.aws.credentials`.
    * The format depends on the scheme of `destinationUrl`: `accessKeyId:secretAccessKey:region` for `s3`,
    * `accessKey:secret` for `gs`, and the storage account key for `azure`.
    * @deprecated Use the `credentials` of the selected `destination` storage instead. Will be removed in 2.0.

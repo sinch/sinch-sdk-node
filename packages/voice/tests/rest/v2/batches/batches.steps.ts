@@ -105,6 +105,7 @@ Then('the response contains the batch call summary', () => {
   assert.equal(batchSummary.inProgress, 0);
   assert.equal(batchSummary.completed, 2);
   assert.equal(batchSummary.expired, 0);
+  assert.equal(batchSummary.failed, 0);
   assert.equal(batchSummary.ttlSeconds, 1800);
   assert.equal(batchSummary.requestedCps, 5);
 });

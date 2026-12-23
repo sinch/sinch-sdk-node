@@ -16,6 +16,8 @@
  * - `RECORDING_STARTED`: Recording started.
  * - `RECORDING_FINISHED`: Recording finished.
  * - `RECORDING_FAILED`: Recording failed.
+ * - `RECORDING_STOPPED`: Recording stopped (`stopRecording` SVAML command).
+ * - `RECORDING_NOT_FOUND`: Stop requested for a recording that was never started or has already finished; nothing was stopped.
  * - `RECORDING_DELIVERED`: Recording delivered to its destination.
  * - `RECORDING_DELIVERY_FAILED`: Recording delivery failed.
  * - `RECORDING_PROCESSING_RETRY`: Recording processing retried.
@@ -50,6 +52,7 @@
  * - `DUPLICATE_CALL_NAME`: A call leg reused a `callName` already in use; the `onFailure` commands were executed.
  * - `MESSAGE_ALREADY_STOPPED`: Stop requested for a message that was no longer playing.
  * - `AMD_NO_BEEP`: Answering machine detection finished without detecting a beep.
+ * - `AMD_FAILED`: Answering machine detection could not be started or ended without a result.
  * - `VOICE_RELAY_CALL_CONNECTED`: Call leg connected to the Voice Relay service.
  * - `VOICE_RELAY_CALL_DISCONNECTED`: Call leg disconnected from the Voice Relay service.
  * - `VOICE_RELAY_CALL_FAILED`: Voice Relay connection failed.
@@ -74,6 +77,8 @@ export type CallLogCode =
   | 'RECORDING_STARTED'
   | 'RECORDING_FINISHED'
   | 'RECORDING_FAILED'
+  | 'RECORDING_STOPPED'
+  | 'RECORDING_NOT_FOUND'
   | 'RECORDING_DELIVERED'
   | 'RECORDING_DELIVERY_FAILED'
   | 'RECORDING_PROCESSING_RETRY'
@@ -108,6 +113,7 @@ export type CallLogCode =
   | 'DUPLICATE_CALL_NAME'
   | 'MESSAGE_ALREADY_STOPPED'
   | 'AMD_NO_BEEP'
+  | 'AMD_FAILED'
   | 'VOICE_RELAY_CALL_CONNECTED'
   | 'VOICE_RELAY_CALL_DISCONNECTED'
   | 'VOICE_RELAY_CALL_FAILED'

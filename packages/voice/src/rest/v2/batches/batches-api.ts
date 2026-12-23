@@ -27,6 +27,11 @@ export class BatchesApi extends VoiceV2DomainApi {
    * service specified in the `serviceId` query parameter. The request body contains a single set of SVAML commands
    * describing the call flow, together with one `parameters` entry per call session to queue. Placeholders in the
    * commands (prefixed with `@`) are substituted with the values of the matching `parameters` entry.
+   * Each parameter set is applied to the commands and the resulting commands are validated. If no parameter set
+   * produces valid commands, the request is rejected with `400`. Otherwise the batch is accepted and only the sessions
+   * with valid commands are queued. Each parameter set that produced invalid commands is recorded as a session in the
+   * `FAILED` state, with its parameters and no calls. `FAILED` sessions are counted in the summary's `failed` count
+   * and listed in the batch details.
    * Queued sessions are initiated asynchronously, paced according to `batchOptions`. A `201` means the batch was
    * accepted and its sessions are queued, not that any call was placed. Follow progress with `voice.v2.batches.get`
    * and `voice.v2.batches.getDetails`.
@@ -61,7 +66,7 @@ export class BatchesApi extends VoiceV2DomainApi {
   /**
    * Get a batch summary
    * Retrieve a summary of a batch call operation, including counts of queued, in-progress,
-   * completed, and expired call sessions.
+   * completed, expired and failed call sessions.
    * @param { GetBatchCallSummaryRequestData } data - The data to provide to the API call.
    */
   public async get(data: GetBatchCallSummaryRequestData): Promise<BatchSummary> {
@@ -89,7 +94,7 @@ export class BatchesApi extends VoiceV2DomainApi {
 
   /**
    * Get batch details
-   * Retrieve per-session details for a batch, including the current state of each call session in the batch. Use this endpoint when individual session-level visibility is needed (for example, to inspect which sessions are `QUEUED`, `IN_PROGRESS` or `COMPLETED`). `EXPIRED` sessions are never returned because they were never initiated.
+   * Retrieve per-session details for a batch, including the current state of each call session in the batch. Use this endpoint when individual session-level visibility is needed (for example, to inspect which sessions are `QUEUED`, `IN_PROGRESS`, `COMPLETED`, `EXPIRED` or `FAILED`). Every session in the batch is returned, including `EXPIRED` sessions, which were never initiated because the batch TTL elapsed or the batch was stopped, and `FAILED` sessions, whose parameter set produced invalid commands.
    * @param { GetBatchDetailsRequestData } data - The data to provide to the API call.
    */
   public async getDetails(data: GetBatchDetailsRequestData): Promise<BatchDetails> {

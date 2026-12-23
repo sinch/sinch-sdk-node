@@ -28,6 +28,9 @@ All notable changes to the **Sinch Node Voice SDK** are documented in this file.
 - **[feature]** Voice v2 `CallResult` adds `NOT_ANSWERED` and `CANCELLED`, as returned by the API
 - **[deprecation notice]** Voice v2 `CallResult` `NO_ANSWER`/`CANCEL`: use `NOT_ANSWERED`/`CANCELLED`
 - **[feature]** Voice v2 `Call` exposes optional `callHeaders` (custom SIP headers of inbound SIP calls)
+- **[feature]** Voice v2 `BatchSummary` exposes `failed`, the count of sessions never queued (invalid commands)
+- **[feature]** Voice v2 `SessionState` documents the `FAILED` value
+- **[feature]** Voice v2 `calls.logs.list()`: new `RECORDING_STOPPED`, `RECORDING_NOT_FOUND` and `AMD_FAILED` entries (`CallLogEntryRecordingStopped`, `CallLogEntryRecordingNotFound`, `CallLogEntryAmdFailed`)
 
 ## Version 1.9.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.9.0`

@@ -16,6 +16,6 @@ export interface BatchSessionSummary {
  * Detailed per-session view of a batch. Contains one entry for each call session in the batch, including the session identifier and its current execution state.
  */
 export interface BatchDetails {
-  /** Per-session details for the batch. `EXPIRED` sessions are never returned because they were never initiated. */
+  /** Per-session details for the batch. Every session in the batch is returned, including `EXPIRED` sessions, which were never initiated because the batch TTL elapsed or the batch was stopped, and `FAILED` sessions, whose parameter set produced invalid commands. */
   sessions: BatchSessionSummary[];
 }
