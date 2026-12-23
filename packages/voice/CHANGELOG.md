@@ -27,6 +27,7 @@ All notable changes to the **Sinch Node Voice SDK** are documented in this file.
 - **[deprecation notice]** Voice v2 `RecordingOptions`: the string `destination` (`RecordingDestinationType`: `AWS`/`GCP`/`AZURE`), `destinationUrl` and `credentials` are deprecated and now optional. The API no longer accepts them: pass a `RecordingDestination` object instead. `Recording.options({ destination, url, credentials })` with a string destination still builds the deprecated form
 - **[feature]** Voice v2 `CallResult` adds `NOT_ANSWERED` and `CANCELLED`, as returned by the API
 - **[deprecation notice]** Voice v2 `CallResult` `NO_ANSWER`/`CANCEL`: use `NOT_ANSWERED`/`CANCELLED`
+- **[feature]** Voice v2 `Call` exposes optional `callHeaders` (custom SIP headers of inbound SIP calls)
 
 ## Version 1.9.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.9.0`

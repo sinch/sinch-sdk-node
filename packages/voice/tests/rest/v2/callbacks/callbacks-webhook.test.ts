@@ -121,6 +121,51 @@ describe('Voice v2 Callback Webhooks', () => {
     expect(parsedResult.call.startTime).toStrictEqual(DATE_AS_DATE);
   });
 
+  it('should parse a call.incoming SIP event with custom call headers', () => {
+    const payload = {
+      event: 'call.incoming',
+      call: {
+        callId: '01AN4Z07BY79KA1307SR9X4MV3',
+        projectId: '5c5bf2b1-35ae-4825-ab89-457e07bb60e6',
+        serviceId: SERVICE_ID,
+        sessionId: '01AN4Z07BY79KA1307SR9X4MV2',
+        direction: 'INBOUND',
+        originationType: 'SIP',
+        callType: 'SIP',
+        from: {
+          type: 'SIP',
+          sip: {
+            endpoint: 'sip:+14155552671@sip.example.com',
+          },
+        },
+        to: {
+          type: 'SIP',
+          sip: {
+            endpoint: 'sip:123456@sip.example.com',
+          },
+        },
+        callResult: 'INITIATED',
+        startTime: DATE_AS_STRING,
+        callRate: {
+          currencyCode: 'USD',
+          amount: '0.0024',
+        },
+        callHeaders: [
+          { key: 'X-Correlation-Id', value: '12345' },
+          { key: 'X-Customer-Tier', value: 'gold' },
+        ],
+        callResourceUrl: 'https://voice.api.sinch.com/v2/projects/5c5bf2b1-35ae-4825-ab89-457e07bb60e6/calls/01AN4Z07BY79KA1307SR9X4MV3',
+      },
+    };
+    const parsedResult = callbackWebhooks.parseEvent(payload) as Voice.v2.WebhookRequest;
+    const expectedCallHeaders: Voice.v2.ReceivedCallHeadersInner[] = [
+      { key: 'X-Correlation-Id', value: '12345' },
+      { key: 'X-Customer-Tier', value: 'gold' },
+    ];
+    expect(parsedResult.event).toBe('call.incoming');
+    expect(parsedResult.call.callHeaders).toStrictEqual(expectedCallHeaders);
+  });
+
   it('should parse a call.webhook.* event from a JSON string', () => {
     const payload = JSON.stringify({
       event: 'call.webhook.menu-selection',
