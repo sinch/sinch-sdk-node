@@ -16,7 +16,8 @@ All notable changes to the **Sinch Node Voice SDK** are documented in this file.
 
 ---
 
-## Version 1.10.0 (Unreleased)
+## Version 1.10.0
+- **[dependency]** Update dependency `@sinch/sdk-client` to `1.10.0`
 - **[feature]** Voice v2 `calls.logs.list()`: list the log entries of a call (`CallLogListResponse`, `CallLogEntry` union selected by `code`)
 - **[feature]** Voice v2 `svaml.validateCall()` and `svaml.validateBatch()` (`POST /svaml/validate/calls` and `/svaml/validate/batches`)
 - **[deprecation notice]** Voice v2 `svaml.validate()`: use `svaml.validateCall()`. Since the API deprecated `POST /svaml/validate`, `validate()` now sends the request to `POST /svaml/validate/calls`
