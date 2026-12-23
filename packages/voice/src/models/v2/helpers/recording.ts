@@ -1,3 +1,4 @@
+import { RecordingDestination } from '../recording-destination';
 import { RecordingDestinationType } from '../recording-destination-type';
 import { RecordingFormatType } from '../recording-format-type';
 import { RecordingOptions } from '../recording-options';
@@ -8,15 +9,48 @@ import { StartRecordingCommand } from '../svaml-commands/start-recording-command
 import { StopRecordingCommand } from '../svaml-commands/stop-recording-command';
 import { appendCommands, CommandInput, resolveCommands } from './command-input';
 
-/** Parameters for {@link Recording.options}. `destination`, `url`, and `credentials` are required. */
-export interface RecordingOptionsParameters {
+/**
+ * Parameters for {@link Recording.options} with a destination object.
+ * `destination` is required: set exactly one of `aws`, `gcp`, `azure` or `https`.
+ */
+export interface RecordingDestinationOptionsParameters {
+  /** The storage the recording is delivered to. The credentials are set inside the selected storage. */
+  destination: RecordingDestination;
+  format?: RecordingFormatType;
+  recordingType?: RecordingType;
+  /** Set `transcriptionOptions.destination` to receive the transcript when the recording uses an `https` destination. */
+  transcriptionOptions?: TranscriptionOptions;
+  /** Only for the deprecated string `destination`. */
+  url?: never;
+  /** Only for the deprecated string `destination`. */
+  credentials?: never;
+}
+
+/**
+ * Parameters for {@link Recording.options} with a string destination. `destination`, `url`, and `credentials` are
+ * required.
+ * @deprecated The API no longer accepts a string destination. Use {@link RecordingDestinationOptionsParameters}
+ * instead. Will be removed in 2.0.
+ */
+export interface LegacyRecordingOptionsParameters {
   destination: RecordingDestinationType;
+  /** Written to the deprecated `destinationUrl`. */
   url: string;
+  /** Written to the deprecated `credentials`. */
   credentials: string;
   format?: RecordingFormatType;
   recordingType?: RecordingType;
   transcriptionOptions?: TranscriptionOptions;
 }
+
+/**
+ * Parameters for {@link Recording.options}.
+ * Pass a {@link RecordingDestination} object as `destination`. The string form, with `url` and `credentials`, is
+ * deprecated: the API no longer accepts it.
+ */
+export type RecordingOptionsParameters
+  = RecordingDestinationOptionsParameters
+  | LegacyRecordingOptionsParameters;
 
 /** Optional fields for {@link Recording.start}. */
 export interface StartRecordingParameters {
@@ -29,11 +63,25 @@ export interface StartRecordingParameters {
 }
 
 function recordingOptions(parameters: RecordingOptionsParameters): RecordingOptions {
-  const options: RecordingOptions = {
-    destination: parameters.destination,
-    destinationUrl: parameters.url,
-    credentials: parameters.credentials,
-  };
+  let options: RecordingOptions;
+  if (typeof parameters.destination === 'string') {
+    const legacy = parameters as LegacyRecordingOptionsParameters;
+    if (legacy.url === undefined || legacy.credentials === undefined) {
+      throw new Error('`url` and `credentials` are required when `destination` is a string');
+    }
+    options = {
+      destination: legacy.destination,
+      destinationUrl: legacy.url,
+      credentials: legacy.credentials,
+    };
+  } else {
+    if (parameters.url !== undefined || parameters.credentials !== undefined) {
+      throw new Error('`url` and `credentials` can only be used when `destination` is a string');
+    }
+    options = {
+      destination: parameters.destination,
+    };
+  }
   if (parameters.format !== undefined) {
     options.format = parameters.format;
   }
@@ -79,7 +127,7 @@ function stopRecordingCommand(name: string): StopRecordingCommand {
 
 /**
  * Builds a `startRecording` command.
- * `options` sets destination, storage URL, credentials, and the optional format,
+ * `options` sets the destination and the optional format,
  * recording type, and transcription options in one call.
  */
 export class RecordingCreator {
@@ -95,8 +143,8 @@ export class RecordingCreator {
 
   /**
    * Recording options for third-party storage.
-   * `destination`, `url`, and `credentials` are required.
-   * `url` is written to `destinationUrl`.
+   * Pass a {@link RecordingDestination} object as `destination`. The deprecated string form needs `url` (written to
+   * `destinationUrl`) and `credentials`.
    */
   options(parameters: RecordingOptionsParameters): this {
     this.optionsValue = recordingOptions(parameters);
@@ -132,7 +180,8 @@ export class RecordingCreator {
 export const Recording = {
   /**
    * Recording options for third-party storage.
-   * `url` is written to `destinationUrl`.
+   * Pass a {@link RecordingDestination} object as `destination`. The deprecated string form needs `url` (written to
+   * `destinationUrl`) and `credentials`.
    */
   options(parameters: RecordingOptionsParameters): RecordingOptions {
     return recordingOptions(parameters);

@@ -10,10 +10,12 @@ export interface BatchSummary {
   queued: number;
   /** Number of call sessions that are in progress. */
   inProgress: number;
-  /** Number of call sessions that have completed successfully. */
+  /** Number of call sessions that have ended, whatever the result of their calls. Busy, rejected and failed calls are counted here too. */
   completed: number;
-  /** Number of queued call sessions that were not initiated before the batch TTL (`ttlSeconds`) elapsed and therefore expired. */
+  /** Number of queued call sessions that were never initiated, because the batch TTL (`ttlSeconds`) elapsed or the batch was stopped. */
   expired: number;
+  /** Number of call sessions that were never queued, because their parameter set produced invalid commands. These sessions have no calls. */
+  failed: number;
   /** Requested maximum call initiation rate, in calls per second (CPS), for this batch. Actual CPS may be lower depending on routing, carrier, and platform capacity, as well as account limitations. */
   requestedCps: number;
   /** Timestamp (RFC 3339) when the batch finished processing (all call sessions reached a final state). Omitted if the batch is still in progress or has not completed yet. */

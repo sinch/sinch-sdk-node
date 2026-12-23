@@ -16,6 +16,23 @@ All notable changes to the **Sinch Node Voice SDK** are documented in this file.
 
 ---
 
+## Version 1.10.0
+- **[dependency]** Update dependency `@sinch/sdk-client` to `1.10.0`
+- **[feature]** Voice v2 `calls.logs.list()`: list the log entries of a call (`CallLogListResponse`, `CallLogEntry` union selected by `code`)
+- **[feature]** Voice v2 `svaml.validateCall()` and `svaml.validateBatch()` (`POST /svaml/validate/calls` and `/svaml/validate/batches`)
+- **[deprecation notice]** Voice v2 `svaml.validate()`: use `svaml.validateCall()`. Since the API deprecated `POST /svaml/validate`, `validate()` now sends the request to `POST /svaml/validate/calls`
+- **[feature]** Voice v2 SVAML: new `sendDtmf` command (`SendDtmfCommand`), `bridgeCall.callName`, with the `Calls.sendDtmf()` / `CommandsSequenceCreator.sendDtmf()` helpers and the `callName` parameter of `bridgeCall()`
+- **[feature]** Voice v2 `amd` events: `onNoBeep` and `onFailure` handlers, also on the `Amd` / `AmdCreator` helpers
+- **[feature]** Voice v2 `WebhookEvent` adds `call.amd.no_beep` and `call.amd.failed`
+- **[feature]** Voice v2 recording destination object: `RecordingOptions.destination` and `TranscriptionOptions.destination` accept a `RecordingDestination` (exactly one of `aws`, `gcp`, `azure` or `https`, with the credentials inside the selected storage). `Recording.options()` accepts it as `destination`
+- **[deprecation notice]** Voice v2 `RecordingOptions`: the string `destination` (`RecordingDestinationType`: `AWS`/`GCP`/`AZURE`), `destinationUrl` and `credentials` are deprecated and now optional. The API no longer accepts them: pass a `RecordingDestination` object instead. `Recording.options({ destination, url, credentials })` with a string destination still builds the deprecated form
+- **[feature]** Voice v2 `CallResult` adds `NOT_ANSWERED` and `CANCELLED`, as returned by the API
+- **[deprecation notice]** Voice v2 `CallResult` `NO_ANSWER`/`CANCEL`: use `NOT_ANSWERED`/`CANCELLED`
+- **[feature]** Voice v2 `Call` exposes optional `callHeaders` (custom SIP headers of inbound SIP calls)
+- **[feature]** Voice v2 `BatchSummary` exposes `failed`, the count of sessions never queued (invalid commands)
+- **[feature]** Voice v2 `SessionState` documents the `FAILED` value
+- **[feature]** Voice v2 `calls.logs.list()`: new `RECORDING_STOPPED`, `RECORDING_NOT_FOUND` and `AMD_FAILED` entries (`CallLogEntryRecordingStopped`, `CallLogEntryRecordingNotFound`, `CallLogEntryAmdFailed`)
+
 ## Version 1.9.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.9.0`
 - **[doc]** Replace the community.sinch.com links in the code documentation with their support.sinch.com equivalents

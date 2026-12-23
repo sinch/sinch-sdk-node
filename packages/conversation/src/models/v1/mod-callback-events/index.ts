@@ -20,5 +20,7 @@ export * from './opt-out-event';
 export * from './record-notification';
 export * from './message-delivery-receipt-event';
 export * from './message-submit-event';
+export * from './message-observed-event';
+export * from './message-observed-event-item';
 export * from './smart-conversations-event';
 export * from './unsupported-callback-event';

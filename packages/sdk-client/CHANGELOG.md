@@ -16,6 +16,9 @@ All notable changes to the **Sinch Node SDK Client** are documented in this file
 
 ---
 
+## Version 1.10.0
+- **[releasing]** No changes, version bumped to align with the SDK 1.10.0 release
+
 ## Version 1.9.0
 - **[feature]** Add `SinchHttpClient`, a low-level HTTP client that sends raw requests to any Sinch endpoint while the SDK handles the authentication (OAuth2, SMS API token or application signing), the HTTP 429 retries, the timeout and the `User-Agent` header
 - **[feature]** Add `ApiHttpError`, thrown by `SinchHttpClient` when the response status is >= 400. It extends `RequestFailedError` and keeps the raw `response`

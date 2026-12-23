@@ -1,12 +1,13 @@
 import { CallDestination } from '../call-destination';
 import { CallOrigin } from '../call-origin';
 import { Money } from '../money';
+import { ReceivedCallHeadersInner } from '../received-call-headers-inner';
 
 /**
  * Indicates the direction of the call.
  *
- * - `INBOUND`: A call initiated towards the Sinch Calling Platform.
- * - `OUTBOUND`: A call initiated from the Sinch Calling Platform.
+ * - `INBOUND`: A call initiated towards Sinch.
+ * - `OUTBOUND`: A call initiated from Sinch.
  */
 export type CallDirection = 'INBOUND' | 'OUTBOUND' | string;
 
@@ -36,15 +37,19 @@ export type OriginationType = 'PHONE' | 'SIP' | 'SERVER' | string;
  * - `INITIATED`: The call is connecting but the recipient has not yet answered. This is a transitional state.
  * - `IN_PROGRESS`: The call has been answered and is in progress. This is a transitional state.
  * - `COMPLETED`: The call was answered and is ended. This is a final state.
- * - `REJECTED`: The call was rejected by the recipient.
- * - `NO_ANSWER`: The call was not answered by the recipient.
- * - `CANCEL`: The call was cancelled.
- * - `BUSY`: The call was not answered because the recipient was busy.
- * - `FAILED`: The call could not be completed.
+ * - `REJECTED`: The call was rejected by the recipient. This is a final state.
+ * - `NOT_ANSWERED`: The call was not answered by the recipient. This is a final state.
+ * - `CANCELLED`: The call was cancelled. This is a final state.
+ * - `BUSY`: The call was not answered because the recipient was busy. This is a final state.
+ * - `FAILED`: The call could not be completed. This is a final state.
+ * - `NO_ANSWER`: **Deprecated**, the API now returns `NOT_ANSWERED`. Kept for backward compatibility.
+ * - `CANCEL`: **Deprecated**, the API now returns `CANCELLED`. Kept for backward compatibility.
  */
 export type CallResult
   = 'QUEUED' | 'INITIATED' | 'IN_PROGRESS' | 'COMPLETED' | 'REJECTED'
-  | 'NO_ANSWER' | 'CANCEL' | 'BUSY' | 'FAILED' | string;
+  | 'NOT_ANSWERED' | 'CANCELLED' | 'BUSY' | 'FAILED'
+  // TODO v2.0 - Remove the deprecated 'NO_ANSWER' and 'CANCEL' values
+  | 'NO_ANSWER' | 'CANCEL' | string;
 
 /**
  * Reason explaining why the call ended in the given `callResult`.
@@ -90,6 +95,14 @@ export interface Call {
   startTime: Date;
   /** The rate charged for this call, expressed as a monetary amount per minute in the specified currency. */
   callRate: Money;
+  /**
+   * Custom SIP headers received with an inbound SIP call: the `X-` headers the caller put on the `INVITE`, in the order they were received. The same key can appear more than once.
+   *
+   * Only custom headers are included. Standard SIP headers, such as `From`, `To` or `Via`, and the `X-` headers added by the Sinch platform are left out. Of the custom headers, only the first 16 whose key and value are each at most 255 characters long are included.
+   *
+   * Present only in webhook events of inbound SIP calls that carried custom headers, not returned for other calls. If no header value was provided in the original request, `value` is an empty string.
+   */
+  callHeaders?: ReceivedCallHeadersInner[];
   /** Absolute URI to this call resource. Use this URL to retrieve the call details. */
   callResourceUrl: string;
   /** The name of the bridge the call belongs to. Omitted for calls not assigned to any bridge. */

@@ -11,6 +11,7 @@ let listResponse: PageResult<Voice.v2.Call>;
 let callsList: Voice.v2.Call[];
 let pagesIteration: number;
 let interactResponse: void;
+let callLogs: Voice.v2.CallLogListResponse;
 
 const interactRequestBody: Voice.v2.CallPatchRequest = {
   commands: [
@@ -138,7 +139,7 @@ Then('the response contains the call details', () => {
     },
   });
   assert.equal(call.direction, 'OUTBOUND');
-  assert.equal(call.callResult, 'NO_ANSWER');
+  assert.equal(call.callResult, 'NOT_ANSWERED');
   assert.equal(call.callType, 'PHONE');
   assert.equal(call.originationType, 'SERVER');
   assert.deepEqual(call.startTime, new Date('2026-09-14T10:24:34Z'));
@@ -221,4 +222,43 @@ When('I send a request to interact with an ongoing call by call name', async () 
 
 Then('the response confirms the interaction request was accepted', () => {
   assert.deepEqual(interactResponse, {});
+});
+
+When('I send a request to list the logs of a call', async () => {
+  callLogs = await callsApi.logs.list({
+    callId: '01HZXK8FQNPMR8VD3JW9YF2C5A',
+  });
+});
+
+Then('the response contains the call log entries', () => {
+  assert.equal(callLogs.logs.length, 4);
+  const calloutResponse = callLogs.logs[0];
+  assert.equal(calloutResponse.code, 'CALLOUT_API_RESPONSE');
+  assert.equal(calloutResponse.callId, '01HZXK8FQNPMR8VD3JW9YF2C5A');
+  assert.equal(calloutResponse.serviceId, 'f9e8d7c6-b5a4-4321-9876-c5d4e3f2a1b0');
+  assert.equal(calloutResponse.sessionId, '01HZXK7QNPMR8VD3JW9YF2C4TB');
+  assert.deepEqual(calloutResponse.eventTime, new Date('2026-09-14T10:24:34.012Z'));
+  assert.equal(calloutResponse.logLevel, 'INFO');
+  assert.equal(calloutResponse.message, 'Callout API response');
+  if (calloutResponse.code === 'CALLOUT_API_RESPONSE') {
+    assert.equal(calloutResponse.payload.responseCode, 200);
+    assert.equal(calloutResponse.payload.responseTimeMs, 42);
+  }
+  const callInitiated = callLogs.logs[1];
+  assert.equal(callInitiated.code, 'CALL_INITIATED');
+  if (callInitiated.code === 'CALL_INITIATED') {
+    assert.equal(callInitiated.payload.callType, 'PHONE');
+    assert.equal(callInitiated.payload.from, '+12015555555');
+    assert.equal(callInitiated.payload.to, '+12017777777');
+    assert.equal(callInitiated.payload.callName, 'audio-notification');
+  }
+  const callAnswered = callLogs.logs[2];
+  assert.equal(callAnswered.code, 'CALL_ANSWERED');
+  assert.deepEqual(callAnswered.payload, {});
+  const callEnded = callLogs.logs[3];
+  assert.equal(callEnded.code, 'CALL_ENDED');
+  if (callEnded.code === 'CALL_ENDED') {
+    assert.equal(callEnded.payload.result, 'COMPLETED');
+    assert.equal(callEnded.payload.reason, 'CALLEE_HANGUP');
+  }
 });

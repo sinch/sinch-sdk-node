@@ -13,6 +13,8 @@ export interface ConversationCallbackEvent {
   message_metadata?: string;
   /** The value provided in field correlation_id of a send message request. */
   correlation_id?: string;
+  /** Additional metadata that might be provided by a channel. See specific channel's documentation for details. */
+  channel_metadata?: object;
   /** Name of the trigger responsible for this event. */
   trigger: WebhookTrigger;
 }

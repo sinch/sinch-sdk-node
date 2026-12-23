@@ -45,7 +45,8 @@ export class VerificationStatusApi extends VerificationDomainApi {
 
   /**
    * Get verification by Identity
-   * Queries the verification result by sending the verification Identity (usually a phone number) and its method. With this query you can get the result of a verification.
+   * Queries the verification result by sending the verification Identity (the phone number, or the email address for Email verification) and its method. With this query you can get the result of a verification.
+   * `identityType` defaults to `email` for the `email` method and to `number` for all other methods.
    * @param { VerificationStatusByIdentityRequestData } data - The data to provide to the API call.
    */
   public async getByIdentity(data: VerificationStatusByIdentityRequestData): Promise<VerificationStatusResponse> {
@@ -61,7 +62,8 @@ export class VerificationStatusApi extends VerificationDomainApi {
     }
 
     const body: RequestBody = '';
-    const path = `/verification/v1/verifications/${verificationMethod}/number/${data['endpoint']}`;
+    const identityType = data['identityType'] ?? (verificationMethod === 'email' ? 'email' : 'number');
+    const path = `/verification/v1/verifications/${verificationMethod}/${identityType}/${data['endpoint']}`;
     const basePathUrl = this.client.apiClientOptions.hostname + path;
 
     const requestOptions

@@ -7,6 +7,7 @@ export * from './hangup-command';
 export * from './menu-command';
 export * from './messages-command';
 export * from './pause-command';
+export * from './send-dtmf-command';
 export * from './start-recording-command';
 export * from './stop-messages-command';
 export * from './stop-recording-command';

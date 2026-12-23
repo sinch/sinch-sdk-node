@@ -75,5 +75,5 @@ It shows the two ways to know what is happening with a call in the Voice API v2,
    ```
    A healthy outbound call walks the session through `QUEUED` → `IN_PROGRESS` → `COMPLETED`, then the script prints
    each call leg, e.g. `callResult=COMPLETED callReason=CALLEE_HANGUP`. If nobody answers, the leg shows
-   `callResult=NO_ANSWER` and the session still reaches `COMPLETED`.
+   `callResult=NOT_ANSWERED` and the session still reaches `COMPLETED`.
 

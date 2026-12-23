@@ -1,3 +1,4 @@
+export * from './block-rules';
 export * from './callbacks';
 export * from './cover-pages';
 export * from './fax-to-email';

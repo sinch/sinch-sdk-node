@@ -78,6 +78,10 @@ describe('VerificationsApi', () => {
         method: 'flashcall',
         flashCall: {
           cliFilter: '(.*)70123(.*)',
+          countryCode: '46',
+          cliPrefix: '70123',
+          cliStartRange: '000',
+          cliEndRange: '999',
           interceptionTimeout: 60,
           reportTimeout: 120,
           denyCallAfter: 120,

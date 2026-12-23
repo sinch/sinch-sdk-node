@@ -2,7 +2,7 @@ import { VoiceName } from '../voice-name';
 import { MenuPrompt } from '../menu-prompt';
 import { SvamlCommand } from '../svaml-commands';
 import { AmdCreator } from './amd';
-import { Calls, DialCreator, HangupParameters } from './calls';
+import { BridgeCallParameters, Calls, DialCreator, HangupParameters, SendDtmfParameters } from './calls';
 import { assertMenuReferences, trackSequence } from './command-input';
 import { Menu, MenuCreator, PromptCreator } from './menu';
 import { MessageCreator, Messages, MessagesShortcutOptions } from './messages';
@@ -17,7 +17,7 @@ import { WebhookCreator } from './webhook';
  *
  * Helper names on the sequence follow the SVAML sequence creator: `amd`, `answer`, `bridgeCall`,
  * `webhook`, `dial`, `hangup`, `menu`, `gotoMenu`, `messages`, `stopMessages`,
- * `play`, `pause`, `prompt`, `recording`, `stopRecording`, `text`, and `command`.
+ * `play`, `pause`, `prompt`, `recording`, `sendDtmf`, `stopRecording`, `text`, and `command`.
  *
  * Each command helper appends to the sequence and returns it.
  * `prompt` returns a {@link MenuPrompt} and does not append a command.
@@ -44,8 +44,8 @@ export class CommandsSequenceCreator {
   }
 
   /** Appends a `bridgeCall` command. `name` is written to `bridgeName`. */
-  bridgeCall(name: string): this {
-    this.commands.push(Calls.bridgeCall(name));
+  bridgeCall(name: string, parameters?: BridgeCallParameters): this {
+    this.commands.push(Calls.bridgeCall(name, parameters));
     return this;
   }
 
@@ -107,6 +107,12 @@ export class CommandsSequenceCreator {
   /** Appends a `pause` command. `durationMilliseconds` is required by the command. */
   pause(durationMilliseconds: number): this {
     this.commands.push(Calls.pause(durationMilliseconds));
+    return this;
+  }
+
+  /** Appends a `sendDtmf` command. */
+  sendDtmf(sequence: string, parameters?: SendDtmfParameters): this {
+    this.commands.push(Calls.sendDtmf(sequence, parameters));
     return this;
   }
 

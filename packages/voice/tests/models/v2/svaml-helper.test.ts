@@ -107,6 +107,188 @@ describe('Voice v2 SVAML helper', () => {
         },
       });
     });
+
+    it('should write the onFailure handler', () => {
+      expect(Voice.v2.Amd.activate({
+        onFailure: Voice.v2.Calls.hangup(),
+      })).toEqual({
+        command: 'amd',
+        events: {
+          onFailure: [{ command: 'hangup' }],
+        },
+      });
+      const sequence = new Voice.v2.CommandsSequenceCreator()
+        .amd((amd) => amd.onFailure(Voice.v2.Calls.hangup()))
+        .build();
+      expect(sequence).toEqual([{
+        command: 'amd',
+        events: {
+          onFailure: [{ command: 'hangup' }],
+        },
+      }]);
+    });
+  });
+
+  describe('Recording destination', () => {
+    const awsDestination: Voice.v2.RecordingDestination = {
+      aws: {
+        url: 's3://bucket/call.mp3',
+        region: 'eu-central-1',
+        credentials: {
+          type: 'ACCESS_KEY_PAIR',
+          accessKeyPair: {
+            accessKey: 'ACCESS_KEY',
+            secretKey: 'SECRET_KEY',
+          },
+        },
+      },
+    };
+
+    it('should only accept a destination with exactly one storage service', () => {
+      const httpsDestination: Voice.v2.RecordingDestination = { https: { url: 'https://example.com/call.mp3' } };
+      // @ts-expect-error two storage services are set
+      const twoServices: Voice.v2.RecordingDestination = { ...awsDestination, ...httpsDestination };
+      // @ts-expect-error no storage service is set
+      const noService: Voice.v2.RecordingDestination = {};
+
+      expect(Object.keys(twoServices)).toEqual(['aws', 'https']);
+      expect(noService).toEqual({});
+    });
+
+    it('should build recording options with a destination object', () => {
+      const options = Voice.v2.Recording.options({
+        destination: awsDestination,
+        format: 'MP3',
+        transcriptionOptions: {
+          isEnabled: true,
+          destination: { https: { url: 'https://example.com/transcript.json?signature=abc' } },
+        },
+      });
+
+      expect(options).toEqual({
+        destination: awsDestination,
+        format: 'MP3',
+        transcriptionOptions: {
+          isEnabled: true,
+          destination: { https: { url: 'https://example.com/transcript.json?signature=abc' } },
+        },
+      });
+      expect(options.destinationUrl).toBeUndefined();
+      expect(options.credentials).toBeUndefined();
+    });
+
+    it('should build the recording command with a destination object from the sequence', () => {
+      const sequence = new Voice.v2.CommandsSequenceCreator()
+        .recording((recording) => recording
+          .name('call')
+          .options({ destination: { https: { url: 'https://example.com/call.mp3?signature=abc' } } }))
+        .build();
+
+      expect(sequence).toEqual([{
+        command: 'startRecording',
+        recordingName: 'call',
+        recordingOptions: {
+          destination: { https: { url: 'https://example.com/call.mp3?signature=abc' } },
+        },
+      }]);
+    });
+
+    it('should reject url and credentials with a destination object', () => {
+      const parameters = {
+        destination: awsDestination,
+        url: 's3://bucket/call.mp3',
+        credentials: 'secret',
+      } as unknown as Voice.v2.RecordingOptionsParameters;
+
+      expect(() => Voice.v2.Recording.options(parameters)).toThrow(
+        '`url` and `credentials` can only be used when `destination` is a string');
+    });
+
+    it('should require url and credentials with the deprecated string destination', () => {
+      const parameters = {
+        destination: 'AWS',
+      } as unknown as Voice.v2.RecordingOptionsParameters;
+
+      expect(() => Voice.v2.Recording.options(parameters)).toThrow(
+        '`url` and `credentials` are required when `destination` is a string');
+    });
+  });
+
+  describe('SVAML call helpers', () => {
+    it('should build the sendDtmf command', () => {
+      expect(Voice.v2.Calls.sendDtmf('1w2w3#')).toEqual({
+        command: 'sendDtmf',
+        sequence: '1w2w3#',
+      });
+      expect(Voice.v2.Calls.sendDtmf('123', { callName: 'origin' })).toEqual({
+        command: 'sendDtmf',
+        sequence: '123',
+        callName: 'origin',
+      });
+      expect(new Voice.v2.CommandsSequenceCreator()
+        .sendDtmf('*123#', { callName: 'origin' })
+        .build()).toEqual([{
+        command: 'sendDtmf',
+        sequence: '*123#',
+        callName: 'origin',
+      }]);
+    });
+
+    it('should write callName on the bridgeCall command', () => {
+      expect(Voice.v2.Calls.bridgeCall('my_bridge')).toEqual({
+        command: 'bridgeCall',
+        bridgeName: 'my_bridge',
+      });
+      expect(new Voice.v2.CommandsSequenceCreator()
+        .bridgeCall('my_bridge', { callName: 'incoming' })
+        .build()).toEqual([{
+        command: 'bridgeCall',
+        bridgeName: 'my_bridge',
+        callName: 'incoming',
+      }]);
+    });
+
+    it('should write the onNoBeep handler', () => {
+      expect(Voice.v2.Amd.activate({
+        onNoBeep: Voice.v2.Calls.hangup(),
+      })).toEqual({
+        command: 'amd',
+        events: {
+          onNoBeep: [{ command: 'hangup' }],
+        },
+      });
+      expect(new Voice.v2.CommandsSequenceCreator()
+        .amd((amd) => amd.onMachine(Voice.v2.Calls.pause(500)).onNoBeep(Voice.v2.Calls.hangup()))
+        .build()).toEqual([{
+        command: 'amd',
+        events: {
+          onMachine: [{ command: 'pause', durationMilliseconds: 500 }],
+          onNoBeep: [{ command: 'hangup' }],
+        },
+      }]);
+    });
+  });
+
+  describe('SVAML models', () => {
+    it('should accept the sendDtmf command and the bridgeCall callName', () => {
+      const commands: Voice.v2.SvamlCommand[] = [
+        { command: 'sendDtmf', sequence: '1w2w3#', callName: 'origin' },
+        { command: 'bridgeCall', bridgeName: 'my_bridge', callName: 'incoming' },
+      ];
+      expect(commands).toHaveLength(2);
+    });
+
+    it('should accept a transcription destination', () => {
+      const transcriptionOptions: Voice.v2.TranscriptionOptions = {
+        isEnabled: true,
+        destination: {
+          https: {
+            url: 'https://example.com/transcript.json?X-Amz-Signature=abc123',
+          },
+        },
+      };
+      expect(transcriptionOptions.destination?.https?.url).toContain('https://');
+    });
   });
 
   describe('Webhook', () => {

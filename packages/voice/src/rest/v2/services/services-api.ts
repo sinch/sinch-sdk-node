@@ -84,6 +84,8 @@ export class ServicesApi extends VoiceV2DomainApi {
   /**
    * Create a new voice service
    * Creates a new voice service in the specified project.
+   * Service names are unique within a project. Creating a service with a name that's already used fails with a
+   * `409` Already Exists error.
    * @param { CreateServiceRequestData } data - The data to provide to the API call.
    */
   public async create(data: CreateServiceRequestData): Promise<ServiceResponse> {
@@ -142,12 +144,18 @@ export class ServicesApi extends VoiceV2DomainApi {
 
   /**
    * Update a voice service
-   * Updates an existing service resource with the provided properties. Only the fields included in
-   * the request body will be modified; omitted fields remain unchanged.
+   * Updates an existing service resource with the provided properties. Only properties that are set in the request
+   * body are updated. Properties that are omitted or set to `null` are not modified and keep their current values.
+   *
+   * When `callBehavior` is set, it replaces the current call behavior as a whole. Nested properties that are omitted
+   * or set to `null`, such as `webhook.fallbackUrl`, are not present in the updated call behavior.
    *
    * To set a service as the default for the project, include `"isDefault": true` in the request.
    * Each project can have only one default service. `"isDefault": false` is invalid and will not
    * be accepted by the API.
+   *
+   * Service names are unique within a project. Renaming a service to a name that's already used fails with a `409`
+   * Already Exists error.
    * @param { UpdateServiceRequestData } data - The data to provide to the API call.
    */
   public async update(data: UpdateServiceRequestData): Promise<ServiceResponse> {
@@ -181,7 +189,8 @@ export class ServicesApi extends VoiceV2DomainApi {
    * Deletes a service permanently.
    *
    * The default service cannot be deleted. To delete the current default service, a different
-   * service must first be designated as the default using the update endpoint.
+   * service must first be designated as the default using the update endpoint. Deleting the default service fails
+   * with a `409` Default Resource Not Deletable error.
    * @param { DeleteServiceRequestData } data - The data to provide to the API call.
    */
   public async delete(data: DeleteServiceRequestData): Promise<void> {
