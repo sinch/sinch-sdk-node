@@ -1,1 +1,1 @@
-export type { CarouselMessage, CarouselMessageItem } from './carousel-message';
+export type { CarouselMessage, CarouselMessageItem, CarouselMessageItemProperties } from './carousel-message';
