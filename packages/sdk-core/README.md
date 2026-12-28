@@ -77,7 +77,7 @@ import { SinchClient } from '@sinch/sdk-core';
   // https://dashboard.sinch.com/verification/apps or 
   // https://dashboard.sinch.com/voice/apps
   const sinch: Pick<SinchClient, 'verification' | 'voice'> = new SinchClient({
-    applicationId: 'my-application-key',
+    applicationKey: 'my-application-key',
     applicationSecret: 'my-application-secret',
   });
   const verificationService = sinch.verification;

@@ -65,7 +65,7 @@ const requestData: Verification.StartSmsVerificationRequestData = {
 
 // Use the 'verification' service registered on the Sinch client
 const startVerificationResponse: Verification.StartSmsVerificationResponse
-  = await verificationService.startVerifications.startSms(requestData);
+  = await verificationService.verifications.startSms(requestData);
 ```
 
 ### Standalone
@@ -105,7 +105,7 @@ const requestData: Verification.StartSmsVerificationRequestData = {
 
 // Use the standalone declaration of the 'verification' service
 const startVerificationResponse: Verification.StartSmsVerificationResponse 
-    = await verificationService.startVerifications.startSms(requestData);
+    = await verificationService.verifications.startSms(requestData);
 ```
 
 ## Promises
@@ -116,14 +116,14 @@ All the methods that interact with the Sinch APIs use Promises. You can use `awa
 // Method 1: Wait for the Promise to complete (you need to be in an 'async' method)
 let startVerificationResponse: Verification.StartSmsVerificationResponse;
 try {
-  startVerificationResponse = await verificationService.startVerifications.startSms(requestData);
+  startVerificationResponse = await verificationService.verifications.startSms(requestData);
   console.log(`Verification ID = ${startVerificationResponse.id}`);
 } catch (error: any) {
   console.error(`ERROR ${error.statusCode}: Impossible to start the verification for the number ${requestData.startVerificationWithSmsRequestBody.identity.endpoint}`);
 }
 
 // Method 2: Resolve the promise
-verificationService.startVerifications.startSms(requestData)
+verificationService.verifications.startSms(requestData)
   .then(response => console.log(`Verification ID = ${response.id}`))
   .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to start the verification for the number ${requestData.startVerificationWithSmsRequestBody.identity.endpoint}`));
 ```

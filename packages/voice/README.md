@@ -66,7 +66,7 @@ const requestData: Voice.TtsCalloutRequestData = {
 };
 
 // Use the 'voice' service registered on the Sinch client
-const calloutResponse: Voice.GetCalloutResponseObj
+const calloutResponse: Voice.CalloutResponse
   = await voiceService.callouts.tts(requestData);
 ```
 
@@ -108,7 +108,7 @@ const requestData: Voice.TtsCalloutRequestData = {
 };
 
 // Use the standalone declaration of the 'voice' service
-const calloutResponse: Voice.GetCalloutResponseObj
+const calloutResponse: Voice.CalloutResponse
   = await voiceService.callouts.tts(requestData);
 ```
 
@@ -118,7 +118,7 @@ All the methods that interact with the Sinch APIs use Promises. You can use `awa
 
 ```typescript
 // Method 1: Wait for the Promise to complete (you need to be in an 'async' method)
-let calloutResponse: Voice.GetCalloutResponseObj;
+let calloutResponse: Voice.CalloutResponse;
 try {
   calloutResponse = await voiceService.callouts.tts(requestData);
   console.log(`callId = ${calloutResponse.callId}`);
