@@ -10,6 +10,7 @@ import {
   cardMessageItem,
   carouselMessageItem,
   choiceMessageItem,
+  productCarouselMessageItem,
   contactInfoMessageItem,
   listMessageItem,
   locationMessageItem,
@@ -610,6 +611,31 @@ describe('MessagesApi', () => {
         expect(response).toEqual(expectedResponse);
         expect(fixture.sendCarouselMessage).toHaveBeenCalledWith(requestData);
       });
+
+    it('should make a POST request to send a WhatsApp product carousel message', async () => {
+      // Given
+      const requestData: Conversation.SendCarouselMessageRequestData<Conversation.IdentifiedBy> = {
+        sendMessageRequestBody: {
+          app_id: 'app_id',
+          message: {
+            ...Conversation.messageBuilder.carousel(productCarouselMessageItem),
+          },
+          ...recipientChannelIdentities,
+        },
+      };
+
+      // When
+      fixture.sendCarouselMessage.mockResolvedValue(expectedResponse);
+      messagesApi.sendCarouselMessage = fixture.sendCarouselMessage;
+      const response = await messagesApi.sendCarouselMessage(requestData);
+
+      // Then
+      expect(response).toEqual(expectedResponse);
+      expect(fixture.sendCarouselMessage).toHaveBeenCalledWith(requestData);
+      expect(requestData.sendMessageRequestBody.message.carousel_message.message_properties?.catalog_id)
+        .toBe('987654321');
+      expect(requestData.sendMessageRequestBody.message.carousel_message.cards[0].product?.id).toBe('blue-shirt');
+    });
   });
 
   describe ('sendChoiceMessage', () => {

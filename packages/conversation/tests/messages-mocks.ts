@@ -89,6 +89,27 @@ export const carouselMessage: Conversation.CarouselMessage = {
   carousel_message: carouselMessageItem,
 };
 
+export const productCarouselMessageItem: Conversation.CarouselMessageItem = {
+  message_properties: {
+    body_text: 'Browse our featured products.',
+    catalog_id: '987654321',
+  },
+  cards: [
+    {
+      product: {
+        id: 'blue-shirt',
+        marketplace: 'FACEBOOK',
+      },
+    },
+    {
+      product: {
+        id: 'green-shirt',
+        marketplace: 'FACEBOOK',
+      },
+    },
+  ],
+};
+
 export const choiceMessageItem: Conversation.ChoiceMessageItem = {
   text_message: {
     text: 'Choose your icecream flavor',
