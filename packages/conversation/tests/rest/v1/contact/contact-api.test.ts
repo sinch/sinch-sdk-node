@@ -94,6 +94,9 @@ describe('ContactApi', () => {
     };
     const expectedResponse: Conversation.GetChannelProfileResponse = {
       profile_name: 'Profile Name',
+      timezone: 'GMT+01:00',
+      gender: 'MALE',
+      locale: 'en_US',
     };
 
     test.each([

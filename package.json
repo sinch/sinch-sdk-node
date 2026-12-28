@@ -2,7 +2,7 @@
   "name": "sinch-sdk-node",
   "private": true,
   "version": "0.0.0",
-  "description": "Sinch server SDK for Node.js. Check the README to know which APIs are supported",
+  "description": "Official Node.js SDK for the Sinch REST APIs: Conversation API (SMS, RCS, WhatsApp and more), Numbers API, Number Lookup API, Verification API, Voice API, Fax API and Provisioning API.",
   "repository": "git://github.com/sinch/sinch-sdk-node-monorepo.git",
   "author": "Sinch",
   "license": "Apache 2.0",

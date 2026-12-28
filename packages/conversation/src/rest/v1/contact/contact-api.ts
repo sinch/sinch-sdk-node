@@ -87,8 +87,17 @@ export class ContactApi extends ConversationDomainApi {
 
   /**
    * Get Channel Profile
-   * Get user profile from a specific channel. Only supported on 'MESSENGER', 'INSTAGRAM', 'VIBER' and LINE' channels.
+   * Get user profile from a specific channel. Only supported on 'MESSENGER', 'INSTAGRAM', 'VIBER', and 'LINE' channels.
    * Note that, in order to retrieve a WhatsApp display name, you can use the Get a Contact or List Contacts operations, which will populate the 'display_name' field of each returned contact with the WhatsApp display name (if the name is already stored on the server and the 'display_name' field has not been overwritten by the user).
+   *
+   * Channel support for profile fields:
+   *
+   * | Channel   | `profile_name` | `timezone` | `gender` | `locale` |
+   * | --------- | -------------- | ---------- | -------- | -------- |
+   * | MESSENGER | ✓              | ✓          | ✓        | ✓        |
+   * | INSTAGRAM | ✓              | X          | X        | X        |
+   * | VIBER     | ✓              | X          | X        | X        |
+   * | LINE      | ✓              | X          | X        | X        |
    * @param { GetChannelProfileRequestData<Recipient> } data - The data to provide to the API call.
    */
   public async getChannelProfile(data: GetChannelProfileRequestData<Recipient>): Promise<GetChannelProfileResponse> {
@@ -97,7 +106,7 @@ export class ContactApi extends ConversationDomainApi {
 
   /**
    * Get Channel Profile by contact ID
-   * Get user profile from a specific channel for a recipient identified by its contact ID. Only supported on 'MESSENGER', 'INSTAGRAM', 'VIBER' and LINE' channels.
+   * Get user profile from a specific channel for a recipient identified by its contact ID. Only supported on 'MESSENGER', 'INSTAGRAM', 'VIBER', and 'LINE' channels. See `getChannelProfile()` for the profile fields supported by each channel.
    * @param { GetChannelProfileRequestData<ContactId> } data - The data to provide to the API call.
    */
   public async getChannelProfileByContactId(
@@ -108,7 +117,7 @@ export class ContactApi extends ConversationDomainApi {
 
   /**
    * Get Channel Profile by channel identity
-   * Get user profile from a specific channel for a recipient identified by its channel identities. Only supported on 'MESSENGER', 'INSTAGRAM', 'VIBER' and LINE' channels.
+   * Get user profile from a specific channel for a recipient identified by its channel identities. Only supported on 'MESSENGER', 'INSTAGRAM', 'VIBER', and 'LINE' channels. See `getChannelProfile()` for the profile fields supported by each channel.
    * @param { GetChannelProfileRequestData<IdentifiedBy> } data - The data to provide to the API call.
    */
   public async getChannelProfileByChannelIdentity(
