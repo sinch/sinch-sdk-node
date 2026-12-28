@@ -18,7 +18,8 @@ All notable changes to the **Sinch Node Conversation SDK** are documented in thi
 
 ## Version 1.11.0 - Unreleased
 - **[feature]** Messages: optional `product` (`ProductItem`) on `CardMessageItem`, for WhatsApp product carousels
-- **[feature]** Messages: optional `message_properties` (`body_text`, `catalog_id`) on `CarouselMessageItem`
+- **[feature]** Messages: optional `message_properties` on `CarouselMessageItem`, with `body_text` (already in the API spec, missing from the SDK until now)
+- **[feature]** Messages: optional `catalog_id` in `CarouselMessageItem.message_properties`, for WhatsApp product carousels
 
 ## Version 1.10.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.10.0`

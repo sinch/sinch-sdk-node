@@ -15,7 +15,7 @@ export interface CarouselMessage {
 export interface CarouselMessageItem {
   /** A list of cards. Supports up to 10 cards. WhatsApp media carousels require 2 to 10 cards; product carousels support 1 to 10. */
   cards: CardMessageItem[];
-  /** Optional. Outer choices on the carousel level. The number of outer choices is limited to 3. */
+  /** Outer choices on the carousel level. The number of outer choices is limited to 3. Not supported on WhatsApp interactive carousels. */
   choices?: Choice[];
   /** Additional properties. */
   message_properties?: CarouselMessageItemProperties;
