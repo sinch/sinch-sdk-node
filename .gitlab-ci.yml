@@ -10,6 +10,7 @@
 # Pipelines:
 #   push to any branch          build (Node 18, 20 and 22). audit as well on main and on branches with an open MR
 #   push to main or v*          also sync-to-public if the commit is an MR merge
+#   push by a project bot       build skips e2e (the bot cannot read the mock repo)
 #   SYNC_FROM_PUBLIC == "true"  sync-from-public only. Set by the nightly schedule and
 #                               by the trigger in the public repo (notify-private-repo.yml)
 
@@ -59,6 +60,16 @@ build:
     - yarn run build
     - yarn run test
     - (cd docs/api && npm run build)
+
+    # A pipeline started by a project bot (sync-from-public pushing main) gets a
+    # CI_JOB_TOKEN with the bot's rights, and GitLab does not let project bots join
+    # other projects, so the clone of the mock below would fail with 403. Those
+    # commits come from the public repo, where they already passed CI, so the e2e
+    # step is skipped for them; lint, build and unit tests above still run.
+    - |
+      case "$GITLAB_USER_LOGIN" in
+        project_*_bot*) echo "Skipping e2e: pipeline started by $GITLAB_USER_LOGIN, which cannot read sinch-sdk-mockserver"; exit 0 ;;
+      esac
 
     # The mock lives next to this project on GitLab. CI_JOB_TOKEN can read it because
     # this project is on the mock's job token allowlist (mock project > Settings >
@@ -126,8 +137,11 @@ sync-to-public:
     # No force push, so public history is never overwritten if the repos diverge.
     - git push "https://x-access-token:${TOKEN}@github.com/${PUBLIC_REPO}.git" "${CI_COMMIT_SHA}:refs/heads/${CI_COMMIT_BRANCH}"
 
-# Replaces .github/workflows/sync-from-public.yml. Copies every branch and tag
-# from the public repository into this one.
+# Replaces .github/workflows/sync-from-public.yml. Copies main and the tags from
+# the public repository into this one. Other branches are left out on purpose:
+# v* branches are developed here and pushed to the public repo by sync-to-public,
+# so the public copy can be behind, and dependabot branches get rebased on GitHub
+# and stop fast-forwarding here. Either made "git push --all" fail the job.
 sync-from-public:
   stage: sync
   image: alpine:3.20
@@ -144,5 +158,5 @@ sync-from-public:
     - rm -rf public_repo
     - git clone --bare "https://github.com/${PUBLIC_REPO}.git" public_repo
     - cd public_repo
-    - git push --all "https://oauth2:${GITLAB_SYNC_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - git push "https://oauth2:${GITLAB_SYNC_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" refs/heads/main:refs/heads/main
     - git push --tags "https://oauth2:${GITLAB_SYNC_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
