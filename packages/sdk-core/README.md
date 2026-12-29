@@ -260,9 +260,9 @@ On top of that, once you have instantiated an API service, it is possible to ove
  - `setHostname()`
  - `setRegion()`
 
-These methods can be used at service level (all the APIs will be updated) or at API domain level (for updating only one at a time):
+All the API domains of a service share a single API client, so these methods apply to the whole service. They are also exposed on each API domain (for example `numbersService.activeNumber.setHostname()`), but calling them there updates every API domain that shares the client, not only the one you called it on. In the Voice service, the `applications` API is the only one with its own client, as it is not regionalized: use `voiceService.setApplicationsManagementHostname()` to override its hostname.
 
-**Use case #1:** overriding the hostname per API domain
+**Use case #1:** overriding the hostname of a service
 
 ```typescript
 import { SinchClient } from '@sinch/sdk-core';
@@ -274,32 +274,29 @@ const sinch: SinchClient = new SinchClient({
 });
 const numbersService = sinch.numbers;
 numbersService.setHostname('https://my.new.server');
-numbersService.activeNumber.setHostname('https://my.other.server');
 // Result:
 // numbers.availableRegions -> https://my.new.server
 // numbers.availableNumber  -> https://my.new.server
-// numbers.activeNumber     -> https://my.other.server
+// numbers.activeNumber     -> https://my.new.server
 // numbers.callbacks        -> https://my.new.server
 ```
 
-**Use case #2:** overriding the production region per API domain
+**Use case #2:** overriding the production region of a service
 
 ```typescript
 import { SinchClient, VoiceRegion } from '@sinch/sdk-core';
 
 const sinch: SinchClient = new SinchClient({
-  projectId: 'my-project-id',
-  keyId: 'my-key-id',
-  keySecret: 'my-key-secret',
+  applicationKey: 'my-application-key',
+  applicationSecret: 'my-application-secret',
 });
 const voiceService = sinch.voice;
-voiceService.setRegion(VoiceRegion.SOUTH_AMERICA);
-voiceService.calls.setRegion(VoiceRegion.SOUTHEAST_ASIA_2);
+voiceService.setRegion(VoiceRegion.SOUTHEAST_ASIA_2);
 // Result:
-// voice.applications -> https://callingapi.sinch.com (This one is not regionalized !)
-// voice.conferences  -> https://calling-sae1.api.sinch.com
+// voice.applications -> https://callingapi.sinch.com (This one is not regionalized!)
+// voice.conferences  -> https://calling-apse2.api.sinch.com
 // voice.calls        -> https://calling-apse2.api.sinch.com
-// voice.callouts     -> https://calling-sae1.api.sinch.com
+// voice.callouts     -> https://calling-apse2.api.sinch.com
 ```
 
 ### Request and response plugins addition
