@@ -6,7 +6,7 @@ This package contains the Sinch Voice SDK for Node.js for use with [Sinch APIs](
 
 We recommend to use this SDK as part of the [`@sinch/sdk-core`](../../packages/sdk-core) package in order to make the most out of all the Sinch products.
 
-However, it's still possible to use this SDK standalone is you need to access the Voice API only.
+However, it's still possible to use this SDK standalone if you need to access the Voice API only.
 
 ### With NPM
 
@@ -41,7 +41,7 @@ import {
 } from '@sinch/sdk-core';
 
 const credentials: ApplicationCredentials = {
-  applicationKey: 'APPLICATION_ID',
+  applicationKey: 'APPLICATION_KEY',
   applicationSecret: 'APPLICATION_SECRET',
 };
 
@@ -84,7 +84,7 @@ import {
 } from '@sinch/voice';
 
 const credentials: ApplicationCredentials = {
-  applicationKey: 'APPLICATION_ID',
+  applicationKey: 'APPLICATION_KEY',
   applicationSecret: 'APPLICATION_SECRET',
 };
 
@@ -129,7 +129,7 @@ try {
 // Method 2: Resolve the promise
 voiceService.callouts.tts(requestData)
   .then(response => console.log(`callId = ${response.callId}`))
-  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to make a TTS call out to the number ${requestData.ttsCalloutRequestBody.ttsCallout.destination.endpoint}`));
+  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to make a TTS callout to the number ${requestData.ttsCalloutRequestBody.ttsCallout.destination.endpoint}`));
 ```
 
 ## Contact

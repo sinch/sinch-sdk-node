@@ -42,11 +42,11 @@ SINCH_APPLICATION_KEY=application-key found at https://dashboard.sinch.com/verif
 SINCH_APPLICATION_SECRET=application-secret found at https://dashboard.sinch.com/verification/apps
 # The phone number you will use for your tests
 PHONE_NUMBER=phone-number to fill with one of your numbers rented with the Numbers API
-NUMBER_CALLBACK_URL=URL to receive callbacks relative a number you own
-# Generally, you phone number to interact with the API
+NUMBER_CALLBACK_URL=URL to receive callbacks relative to a number you own
+# Generally, your phone number to interact with the API
 RECIPIENT_PHONE_NUMBER=phone-number to fill with the number to which you want to send a batch with the SMS API
 ## SMS API
-BATCH_ID=batch-id to fill with one the batches created with the SMS API
+BATCH_ID=batch-id to fill with one of the batches created with the SMS API
 GROUP_ID=group-id to fill with one of the groups created with the SMS API
 INBOUND_ID=inbound-id to fill with one of the ids found when listing inbound messages with the SMS API
 ## Verification API
@@ -60,7 +60,7 @@ CALL_ID=call_id to fill with one of the callouts created with the Voice API
 CONFERENCE_ID=unique identifier of the conference you want to interact with
 VOICE_CALLBACK_URL=URL found in the Voice dashboard to handle webhooks
 ## Conversation API
-CONVERSATION_APP_ID=app_id (Conversation App) to fill with one of the Conversation App created with the Conversation API or in the Dashboard
+CONVERSATION_APP_ID=app_id (Conversation App) to fill with one of the Conversation Apps created with the Conversation API or in the Dashboard
 CONVERSATION_CONTACT_ID=contact_id to fill with one of the contacts created by the Contact API or the Conversation API
 MESSENGER_USER_ID=identity on the MESSENGER channel (can be found on a desktop by selecting a user: the user id will be in the URL)
 MESSENGER_TOKEN=static_token to define credentials for a MESSENGER channel
@@ -71,7 +71,7 @@ TEMPLATE_ID=template_id to fill with one of the templates created with the Templ
 WEBHOOK_ID=webhook_id to fill with one of the webhooks created with the Conversation API or the Dashboard
 WEBHOOK_TARGET=target URL where the events should be sent to
 ## Fax API
-FAX_SERVICE_ID=serviceId to fill with one the fax services created with the Fax API
+FAX_SERVICE_ID=serviceId to fill with one of the fax services created with the Fax API
 FAX_ID=id from a sendFax response
 FAX_CALLBACK_URL=callback url to override the one defined in the default service or specified service
 FAX_EMAIL=email to associate with a phone number to use the fax-to-email functionality
@@ -159,8 +159,8 @@ yarn run numbers:regions:list
 |                     | [./src/verification/verifications/sms/report-with-identity_sms.ts](./src/verification/verifications/sms/report-with-identity_sms.ts)                         | `VERIFICATION_IDENTITY` + `VERIFICATION_CODE` |
 |                     | [./src/verification/verifications/flashcall/report-with-id_flashcall.ts](./src/verification/verifications/flashcall/report-with-id_flashcall.ts)             | `VERIFICATION_ID` + `VERIFICATION_CLI`        |
 |                     | [./src/verification/verifications/flashcall/report-with-identity_flashcall.ts](./src/verification/verifications/flashcall/report-with-identity_flashcall.ts) | `VERIFICATION_IDENTITY` + `VERIFICATION_CLI`  |
-|                     | [./src/verification/verifications/callout/report-with-id_callout.ts](./src/verification/verifications/phonecall/report-with-id_callout.ts)                   | `VERIFICATION_ID` + `VERIFICATION_CODE`       |
-|                     | [./src/verification/verifications/callout/report-with-identity_callout.ts](./src/verification/verifications/phonecall/report-with-identity_callout.ts)       | `VERIFICATION_IDENTITY` + `VERIFICATION_CODE` |
+|                     | [./src/verification/verifications/phonecall/report-with-id_callout.ts](./src/verification/verifications/phonecall/report-with-id_callout.ts)                   | `VERIFICATION_ID` + `VERIFICATION_CODE`       |
+|                     | [./src/verification/verifications/phonecall/report-with-identity_callout.ts](./src/verification/verifications/phonecall/report-with-identity_callout.ts)       | `VERIFICATION_IDENTITY` + `VERIFICATION_CODE` |
 | Verification-status | [./src/verification/verification-status/verification-by-id.ts](./src/verification/verification-status/verification-by-id.ts)                                 | `VERIFICATION_ID`                             |
 |                     | [./src/verification/verification-status/verification-by-identity.ts](./src/verification/verification-status/verification-by-identity.ts)                     | `VERIFICATION_IDENTITY`                       |
 |                     | [./src/verification/verification-status/verification-by-reference.ts](./src/verification/verification-status/verification-by-reference.ts)                   | `VERIFICATION_REFERENCE`                      |
@@ -226,7 +226,6 @@ yarn run numbers:regions:list
 |              | [./src/conversation/messages/get.ts](./src/conversation/messages/get.ts)                                       | `MESSAGE_ID`                                                                               |
 |              | [./src/conversation/messages/list.ts](./src/conversation/messages/list.ts)                                     | `CONVERSATION_APP_ID` + `CONVERSATION_CONTACT_ID` + `CONVERSATION_ID`                      |
 |              | [./src/conversation/messages/send.ts](./src/conversation/messages/send.ts)                                     | `CONVERSATION_APP_ID` + `CONVERSATION_CONTACT_ID`                                          |
-|              | [./src/conversation/messages/send.ts](./src/conversation/messages/send.ts)                                     | `CONVERSATION_APP_ID` + `CONVERSATION_CONTACT_ID`                                          |
 |              | [./src/conversation/messages/sendCardMessage.ts](./src/conversation/messages/sendCardMessage.ts)               | `CONVERSATION_APP_ID` + `CONVERSATION_CONTACT_ID`                                          |
 |              | [./src/conversation/messages/sendCarouselMessage.ts](./src/conversation/messages/sendCarouselMessage.ts)       | `CONVERSATION_APP_ID` + `CONVERSATION_CONTACT_ID`                                          |
 |              | [./src/conversation/messages/sendChoiceMessage.ts](./src/conversation/messages/sendChoiceMessage.ts)           | `CONVERSATION_APP_ID` + `CONVERSATION_CONTACT_ID`                                          |
@@ -291,9 +290,9 @@ yarn run numbers:regions:list
 |                     | [./src/elastic-sip-trunking/sip-trunks/list.ts](./src/elastic-sip-trunking/sip-trunks/list.ts)                                         |                               |
 |                     | [./src/elastic-sip-trunking/sip-trunks/update.ts](./src/elastic-sip-trunking/sip-trunks/update.ts)                                     | SIP_TRUNK_ID                  |
 |                     | [./src/elastic-sip-trunking/sip-trunks/delete.ts](./src/elastic-sip-trunking/sip-trunks/delete.ts)                                     | SIP_TRUNK_ID                  |
-|                     | [./src/elastic-sip-trunking/sip-trunks/addACL.ts](./src/elastic-sip-trunking/sip-trunks/addACL.ts)                                     | SIP_TRUNK_ID, ACL_ID          |
-|                     | [./src/elastic-sip-trunking/sip-trunks/listACLs.ts](./src/elastic-sip-trunking/sip-trunks/listACLs.ts)                                 | SIP_TRUNK_ID                  |
-|                     | [./src/elastic-sip-trunking/sip-trunks/deleteACL.ts](./src/elastic-sip-trunking/sip-trunks/deleteACL.ts)                               | SIP_TRUNK_ID, ACL_ID          |
+|                     | [./src/elastic-sip-trunking/sip-trunks/add-ACL.ts](./src/elastic-sip-trunking/sip-trunks/add-ACL.ts)                                     | SIP_TRUNK_ID, ACL_ID          |
+|                     | [./src/elastic-sip-trunking/sip-trunks/list-ACLs.ts](./src/elastic-sip-trunking/sip-trunks/list-ACLs.ts)                                 | SIP_TRUNK_ID                  |
+|                     | [./src/elastic-sip-trunking/sip-trunks/delete-ACL.ts](./src/elastic-sip-trunking/sip-trunks/delete-ACL.ts)                               | SIP_TRUNK_ID, ACL_ID          |
 | SIP Endpoints       | [./src/elastic-sip-trunking/sip-endpoints/create.ts](./src/elastic-sip-trunking/sip-endpoints/create.ts)                               |                               |
 |                     | [./src/elastic-sip-trunking/sip-endpoints/get.ts](./src/elastic-sip-trunking/sip-endpoints/get.ts)                                     | SIP_TRUNK_ID, SIP_ENDPOINT_ID |
 |                     | [./src/elastic-sip-trunking/sip-endpoints/list.ts](./src/elastic-sip-trunking/sip-endpoints/list.ts)                                   |                               |

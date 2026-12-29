@@ -6,7 +6,7 @@ This package contains the Sinch SMS SDK for Node.js for use with [Sinch APIs](ht
 
 We recommend to use this SDK as part of the [`@sinch/sdk-core`](../../packages/sdk-core) package in order to make the most out of all the Sinch products.
 
-However, it's still possible to use this SDK standalone is you need to access the SMS API only.
+However, it's still possible to use this SDK standalone if you need to access the SMS API only.
 
 ### With NPM
 
@@ -26,7 +26,7 @@ yarn add @sinch/sms
 
 The `SMS` API uses the Sinch unified authentication with OAuth2 **for the US and EU regions only**. You will need to provide the following credentials:
 - projectId: can be found in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
-- keyId:: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
+- keyId: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
 - keySecret: can be found **ONLY** when generating a new access key: keep it safe!
 
 If you want to use the other regions (BR, AU or CA) or if you prefer to use this type of credential for US or EU, you can use the API Token authentication. You will need to provide the following credentials:
@@ -88,12 +88,12 @@ const requestData: Sms.SendSMSRequestData = {
 
 // Use the 'sms' service registered on the Sinch client
 // The request will be authenticated with OAuth2 and sent to https://zt.us.sms.api.sinch.com
-const availabilityResult_1: Sms.SendSMSResponse 
+const sendResult_1: Sms.SendSMSResponse
     = await smsServiceWithProjectId.batches.send(requestData);
 
 // Use the 'sms' service registered on the Sinch client
 // The request will be authenticated with the API Token and sent to https://us.sms.api.sinch.com
-const availabilityResult_2: Sms.SendSMSResponse 
+const sendResult_2: Sms.SendSMSResponse
     = await smsServiceWithServicePlanId.batches.send(requestData);
 ```
 
@@ -150,7 +150,7 @@ const response_2: Sms.SendSMSResponse = await smsServiceWithServicePlanId.batche
  - For API Token authentication, the default hostname is `{region}.sms.api.sinch.com`
 
 ```typescript
-const credentials: UnifiedCredentials = {
+const credentials: SinchClientParameters = {
   projectId: 'PROJECT_ID',
   keyId: 'KEY_ID',
   keySecret: 'KEY_SECRET',

@@ -6,7 +6,7 @@ This package contains the Sinch Number Lookup SDK for Node.js for use with [Sinc
 
 We recommend to use this SDK as part of the [`@sinch/sdk-core`](../../packages/sdk-core) package in order to make the most out of all the Sinch products.
 
-However, it's still possible to use this SDK standalone is you need to access the Number Lookup API only.
+However, it's still possible to use this SDK standalone if you need to access the Number Lookup API only.
 
 ### With NPM
 
@@ -26,7 +26,7 @@ yarn add @sinch/number-lookup
 
 The `Number Lookup` API uses the Sinch unified authentication with OAuth2. You will need to provide the following credentials:
  - projectId: can be found in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
- - keyId:: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
+ - keyId: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
  - keySecret: can be found **ONLY** when generating a new access key: keep it safe!
 
 ### As part of the Sinch SDK

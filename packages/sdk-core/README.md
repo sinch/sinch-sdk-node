@@ -41,7 +41,7 @@ import { SinchClient } from '@sinch/sdk-core';
   });
 })();
 ```
-The initialization method above will work for the APIs that supports the authentication with OAuth2 (Numbers and SMS on US and EU regions).
+The initialization method above will work for the APIs that support the authentication with OAuth2 (Numbers and SMS on US and EU regions).
 
 ### API Token authentication
 
@@ -54,7 +54,7 @@ import { SinchClient } from '@sinch/sdk-core';
   // The credentials can be found on the Service APIs dashboard: https://dashboard.sinch.com/sms/api/services
   const sinch: Pick<SinchClient, 'sms'> = new SinchClient({
     servicePlanId: 'my-service-plan-id',
-    apiToken: 'my-key-id',
+    apiToken: 'my-api-token',
     smsRegion: 'my-region', // Optional, can be 'us', 'eu', 'br', 'au', 'ca'. Default is 'us'
   });
   const smsService = sinch.sms;
@@ -67,7 +67,7 @@ import { SinchClient } from '@sinch/sdk-core';
 
 ### Signed application authentication
 
-Both `Verification` and `Voice` APIs are using this authentication method: the request is encoded using the `Application Secret` and identified with the `Application Key`.
+Both the `Verification` API and the `Voice` API v1 use this authentication method: the request is encoded using the `Application Secret` and identified with the `Application Key`.
 
 ```typescript
 import { SinchClient } from '@sinch/sdk-core';
@@ -90,13 +90,14 @@ import { SinchClient } from '@sinch/sdk-core';
 
 ## Importing classes and interfaces from other API packages
 
-For convenience, importing `@sinch/sdk-core` is sufficient to be able to access to all the APIs' classes and interfaces. In case you need to use a single API, they are also packaged as single NPM packages:
+For convenience, importing `@sinch/sdk-core` is sufficient to access all the APIs' classes and interfaces. In case you need to use a single API, they are also packaged as single NPM packages:
  - SMS: [`@sinch/sms`](https://www.npmjs.com/package/@sinch/sms)
  - Conversation: [`@sinch/conversation`](https://www.npmjs.com/package/@sinch/conversation)
  - Elastic SIP Trunking (deprecated; removed in version 2): [`@sinch/elastic-sip-trunking`](https://www.npmjs.com/package/@sinch/elastic-sip-trunking)
  - Fax: [`@sinch/fax`](https://www.npmjs.com/package/@sinch/fax)
  - Numbers: [`@sinch/numbers`](https://www.npmjs.com/package/@sinch/numbers)
  - Number Lookup: [`@sinch/number-lookup`](https://www.npmjs.com/package/@sinch/number-lookup)
+ - Provisioning: [`@sinch/provisioning`](https://www.npmjs.com/package/@sinch/provisioning)
  - Verification: [`@sinch/verification`](https://www.npmjs.com/package/@sinch/verification)
  - Voice: [`@sinch/voice`](https://www.npmjs.com/package/@sinch/voice)
 
@@ -107,6 +108,7 @@ All the interfaces are exported with an alias, equal to the API name:
  - `Fax` for the Fax API
  - `Numbers` for the Numbers API
  - `NumberLookup` for the Number Lookup API
+ - `Provisioning` for the Provisioning API
  - `Verification` for the Verification API
  - `Voice` for the Voice API
 
@@ -190,7 +192,7 @@ Each API exposes dedicated parameters to override the default hostname and regio
 | Numbers               | numbersHostname                    | N/A                |
 | Verification          | verificationHostname               | N/A                |
 
-And here are the list of supported regions per regionalized API:
+And here is the list of supported regions per regionalized API:
 
 | Api Name     | Supported regions                                             |
 |--------------|---------------------------------------------------------------|
@@ -218,7 +220,7 @@ And here are the list of supported regions per regionalized API:
 **Use case #1:** overriding the region in production
 
 ```typescript
-import { SinchClientParameters } from '@sinch/sdk-core';
+import { SinchClientParameters, ConversationRegion } from '@sinch/sdk-core';
 
 const conversationClientParametersEurope: SinchClientParameters = {
   projectId: 'my-project-id',
@@ -281,7 +283,6 @@ numbersService.activeNumber.setHostname('https://my.other.server');
 ```
 
 **Use case #2:** overriding the production region per API domain
-import { SinchClient } from '@sinch/sdk-core';
 
 ```typescript
 import { SinchClient, VoiceRegion } from '@sinch/sdk-core';
@@ -303,18 +304,18 @@ voiceService.calls.setRegion(VoiceRegion.SOUTHEAST_ASIA_2);
 
 ### Request and response plugins addition
 
-When instantiating a service, it creates an ApiClient behind the scene (find more in the [@sinch/sdk-client](../sdk-client/README.md) package) which contains some default plugins:
+When instantiating a service, it creates an ApiClient behind the scenes (find more in the [@sinch/sdk-client](../sdk-client/README.md) package) which contains some default plugins:
  - request plugins: `VersionRequest` which will add a `user-agent` with the used version of the SDK and Node.js running the program
  - response plugins:
    - `TimezonePlugin` which will ensure that all the dates returned by the server contain a timezone
-   - `ExceptionPlugin` which will catch all invalid response from the server and format them in a common way to handle exceptions
+   - `ExceptionPlugin` which will catch all invalid responses from the server and format them in a common way to handle exceptions
 
 On top of that, the Service will add its own plugins:
  - for OAuth2 authentication: `Oauth2TokenRequest`
  - for API Token authentication: `ApiTokenRequest`
  - for Application Signed authentication: `XTimestampRequest` and `SigningRequest`
 
-And on top on these plugins, it is possible to add even more of them (existing ones or custom ones) with the following properties of the `SinchClientParameters`:
+And on top of these plugins, it is possible to add even more of them (existing ones or custom ones) with the following properties of the `SinchClientParameters`:
  - `requestPlugins`
  - `responsePlugins`
 
@@ -356,7 +357,7 @@ Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
 
 ## Supported APIs
 
-Here is the list of the Sinch API and there level of support by the Node.js SDK:
+Here is the list of the Sinch APIs and their level of support by the Node.js SDK:
 
 | API Category           | API Name                          | Status |
 |------------------------|-----------------------------------|:------:|

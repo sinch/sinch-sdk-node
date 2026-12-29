@@ -4,7 +4,7 @@ This code is related to [Receive a message with the Node.js SDK](https://develop
 
 ## Configuration
 
-Rename the [.env.example](.env.example) file into `.env` and edit it to set the credentials that will be used to configure the Express server and the controller.
+Rename the [.env.example](.env.example) file to `.env` and edit it to set the credentials that will be used to configure the Express server and the controller.
 
 ### Server port
 
@@ -15,7 +15,7 @@ Rename the [.env.example](.env.example) file into `.env` and edit it to set the 
   - `SINCH_PROJECT_ID`= Your Sinch Project ID
   - `SINCH_KEY_ID`= Your Sinch Access Key ID
   - `SINCH_KEY_SECRET`= Your Sinch Key Secret associated to your Sinch Access Key
-  - `SINCH_CONVERSATION_REGION`= The region where is configured your Conversation App ID (e.g. `us`, `eu`)
+  - `SINCH_CONVERSATION_REGION`= The region where your Conversation App is configured (e.g. `us`, `eu`)
 
 ## Usage — Starting the server
 

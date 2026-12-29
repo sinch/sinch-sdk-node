@@ -8,7 +8,7 @@ There are 5 folders in this package:
  - `api`: it defines the interface for an `Api`, an `ApiClient` and for `ApiClientOptions`.
  - `client`: it contains the `fetch` implementation for the `ApiClient`. This implementation handles the refresh of the JWT for the APIs which support this authentication method.
  - `domain`: it contains some Sinch-specific interfaces and enums used at domain level for authentication and region definition.
- - `plugins`: calling an API can be seen as a straighforward operation as it's "just" about sending an HTTP request to a server and reading the response. And this is was the `ApiClient` does. However, all APIs don't behave the same and this is why we have introduced the request and response plugins:
+ - `plugins`: calling an API can be seen as a straightforward operation as it's "just" about sending an HTTP request to a server and reading the response. And this is what the `ApiClient` does. However, all APIs don't behave the same and this is why we have introduced the request and response plugins:
    - request plugins will modify the request: for the moment, they are all about adding some headers (for authentication, for tracking the SDK usage).
    - response plugins will modify the response, e.g.: response content is checked and transformed into an exception if the content is empty.
  - `utils`: it contains some utility methods that are used by the API SDKs, such as the methods to validate headers are valid in a callback event request, or a method to convert text to hexadecimal for a UDH header 
@@ -114,7 +114,7 @@ export class MyExampleApi extends ExampleDomainApi {
 ### ApiFetchClient instantiation
 ```typescript
 const apiClientOptions: ApiClientOptions = {
-  basePath: 'https://my-example-api-server.com',
+  hostname: 'https://my-example-api-server.com',
   requestPlugins: [
     // Add here the plugins that will be executed before the request is sent
   ],
@@ -130,7 +130,12 @@ const apiClient = new ApiFetchClient(apiClientOptions);
 ### API class instantiation
 
 ```typescript
-// Once the API Client is intantiated, it can be given as a parameter to your API
+// The lazy client creates the ApiFetchClient on first use; give it as a parameter to your API
+const lazyApiClient = new LazyDomainApiClient({
+  projectId: 'PROJECT_ID',
+  keyId: 'KEY_ID',
+  keySecret: 'KEY_SECRET',
+});
 const myApi = new MyExampleApi(lazyApiClient);
 
 // The API operations can now be invoked
@@ -146,10 +151,10 @@ const myResponse = await myApi.myApiOperation();
 | additional-headers   | Adds multiple headers to a request.                                                                                                                                                                                                                                                                                     |
 | api-token            | Used for the SMS API with `servicePlanId`. It adds an `Authorization` header with the value of the API token as a `Bearer`.                                                                                                                                                                                             |
 | basic-authentication | Alternative to the `oauth2` plugin: less secure and to be used for prototyping only. It adds an `Authorization` header to the request to perform a `Basic` authentication.                                                                                                                                              |
-| oauth2               | Used by all the APIs that supports the `projectId` authentication scheme. If no token is available, it will make a query to the Sinch authentication server to get a new one, valid for 1 hour. Once a token is available, it will add a `Authorization` header to the request with the value fo the token as `Bearer`. |
+| oauth2               | Used by all the APIs that support the `projectId` authentication scheme. If no token is available, it will make a query to the Sinch authentication server to get a new one, valid for 1 hour. Once a token is available, it will add an `Authorization` header to the request with the value of the token as `Bearer`. |
 | signing              | Used by the `Verification` and `Voice` APIs: it adds an `Authorization` header containing the signature of the request.                                                                                                                                                                                                 |
 | version              | Add a `user-agent` header containing information such as the SDK version and the Node.js process version.<br>**Added by default to the ApiFetchClient**                                                                                                                                                                 |
-| x-timestamp          | Add the current date in ISO format in the `x-timesstamp` header (used by the `signing` plugin).                                                                                                                                                                                                                         |
+| x-timestamp          | Add the current date in ISO format in the `x-timestamp` header (used by the `signing` plugin).                                                                                                                                                                                                                         |
 
 ### Response plugins 
 

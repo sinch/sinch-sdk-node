@@ -137,13 +137,13 @@ const sinch = new SinchClient({
 });
 ```
 
-Get `project_id`, `key_id` and `key_secret` from the [Access keys](https://dashboard.sinch.com/settings/access-keys) page in your Sinch dashboard (`key_secret` is shown only once, at creation time). It's highly recommended to not hardcode these credentials: load them from environment variables for local development, and from a secret manager in production.
+Get `projectId`, `keyId` and `keySecret` from the [Access keys](https://dashboard.sinch.com/settings/access-keys) page in your Sinch dashboard (`keySecret` is shown only once, at creation time). It's highly recommended to not hardcode these credentials: load them from environment variables for local development, and from a secret manager in production.
 
 This snippet is the common starting point for every API. Some APIs have a different initialization or need extra parameters (for example, a region), see the section for each API.
 
 ### Conversation API
 
-The Conversation API is regionalized. To use this API, the `conversation_region` parameter is required:
+The Conversation API is regionalized. To use this API, the `conversationRegion` parameter is required:
 
 ```typescript
 import { SinchClient } from '@sinch/sdk-core';
@@ -181,9 +181,9 @@ You can find a complete example in the Conversation section of [examples/webhook
 
 > **Warning:** the SMS API is end-of-sale. For new integrations, prefer the [Conversation API](#conversation-api).
 
-The SMS API is regionalized: set `sms_region` to the region where your SMS account is hosted. The accepted values are `us`, `eu`, `au`, `br` and `ca`, and the region also determines which credentials you can use:
+The SMS API is regionalized: set `smsRegion` to the region where your SMS account is hosted. The accepted values are `us`, `eu`, `au`, `br` and `ca`, and the region also determines which credentials you can use:
 
-- **Project access keys** — available only in the `us` and `eu` regions. Use the same `project_id`, `key_id` and `key_secret` as the common client, plus `sms_region`:
+- **Project access keys** — available only in the `us` and `eu` regions. Use the same `projectId`, `keyId` and `keySecret` as the common client, plus `smsRegion`:
 
 ```typescript
 import { SinchClient } from '@sinch/sdk-core';
@@ -202,11 +202,11 @@ const sinch = new SinchClient({
 >
 > If you encounter this issue, consider the following options:
 >
-> 1. Use service plan credentials (`service_plan_id` + `sms_api_token`)
+> 1. Use service plan credentials (`servicePlanId` + `apiToken`)
 > 2. Use the Conversation API, which works with project access keys.
 > 3. Contact your account manager
 
-- **Service plan** — available in all regions (`us`, `eu`, `au`, `br`, `ca`). Use a `service_plan_id` and `sms_api_token`, both available on the [Service APIs dashboard](https://dashboard.sinch.com/sms/api/services):
+- **Service plan** — available in all regions (`us`, `eu`, `au`, `br`, `ca`). Use a `servicePlanId` and `apiToken`, both available on the [Service APIs dashboard](https://dashboard.sinch.com/sms/api/services):
 
 ```typescript
 import { SinchClient } from '@sinch/sdk-core';
@@ -218,7 +218,7 @@ const sinch = new SinchClient({
 });
 ```
 
-> **Note:** if you use both the SMS and the [Conversation API](#conversation-api) from the same client, set `sms_region` and `conversation_region` to the same region. Mismatched regions cause delivery failures.
+> **Note:** if you use both the SMS and the [Conversation API](#conversation-api) from the same client, set `smsRegion` and `conversationRegion` to the same region. Mismatched regions cause delivery failures.
 
 #### Callbacks
 
@@ -255,7 +255,7 @@ You can find a complete example in [examples/webhooks](https://github.com/sinch/
 
 Voice API v2 uses the [common client](#client-initialization); methods are on `sinch.voice.v2`. Requests go to the global endpoint `https://voice.api.sinch.com` by default. If you need a specific regional endpoint, you can override it with the `voiceV2Hostname` client option.
 
-Voice API v1 does not use project access keys. It authenticates with an `application_key` and `application_secret`, which you create per application in the [Voice dashboard](https://dashboard.sinch.com/voice/apps). Optionally set `voiceRegion` to select the regional endpoint:
+Voice API v1 does not use project access keys. It authenticates with an `applicationKey` and `applicationSecret`, which you create per application in the [Voice dashboard](https://dashboard.sinch.com/voice/apps). Optionally set `voiceRegion` to select the regional endpoint:
 
 ```typescript
 import { SinchClient } from '@sinch/sdk-core';
@@ -421,7 +421,7 @@ Once your client is configured, you can send your first message. The example bel
 ```typescript
 const response = await sinch.conversation.messages.send({
   sendMessageRequestBody: {
-    app_id: CONVERSATION_APP_ID,
+    app_id: 'CONVERSATION_APP_ID',
     message: {
       text_message: {
         text: '[Node.js SDK: Conversation Message] Sample text message',
@@ -582,14 +582,16 @@ Failed API calls throw typed errors from `@sinch/sdk-core`. The SDK validates ev
 | `GenericError` | Other SDK-level errors |
 
 ```typescript
+import { RequestFailedError } from '@sinch/sdk-core';
+
 try {
-  await sinchClient.sms.batches.send({
-  sendSMSRequestBody: {
-    body: 'Hello from the Sinch Node.js SDK!',
-    to: ['+12065550100'],
-    from: 'YOUR_sender_number',
-  },
-});
+  await sinch.sms.batches.send({
+    sendSMSRequestBody: {
+      body: 'Hello from the Sinch Node.js SDK!',
+      to: ['+12065550100'],
+      from: 'YOUR_sender_number',
+    },
+  });
 } catch (error) {
   if (error instanceof RequestFailedError) {
     console.error(`Request failed (${error.statusCode}):`, error.data);

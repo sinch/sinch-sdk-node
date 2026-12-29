@@ -4,7 +4,7 @@ This code is related to [Rent the first available number using the Node.js SDK](
 
 ## Configuration
 
-Rename the [.env.example](.env.example) file into `.env` and edit it to set the credentials that will be used to configure the Sinch Client.
+Rename the [.env.example](.env.example) file to `.env` and edit it to set the credentials that will be used to configure the Sinch Client.
 - You need to fill the following variables with the values from your Sinch account:
     - `SINCH_PROJECT_ID`= Your Sinch Project ID
     - `SINCH_KEY_ID`= Your Sinch Access Key ID

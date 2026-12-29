@@ -1,10 +1,10 @@
-# Sinch Getting started
+# Sinch Getting started: Send a Fax (Node.js)
 
 This code is related to [Send a fax with Node.js](https://developers.sinch.com/docs/fax/getting-started/node/send-fax).
 
 ## Configuration
 
-Rename the [.env.example](.env.example) file into `.env` and edit it to set the credentials that will be used to configure the Sinch Client.
+Rename the [.env.example](.env.example) file to `.env` and edit it to set the credentials that will be used to configure the Sinch Client.
 - You need to fill the following variables with the values from your Sinch account:
     - `SINCH_PROJECT_ID`= Your Sinch Project ID
     - `SINCH_KEY_ID`= Your Sinch Access Key ID

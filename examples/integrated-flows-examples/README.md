@@ -45,13 +45,13 @@ SINCH_APPLICATION_SECRET=application-secret found at https://dashboard.sinch.com
 
 ### Numbers
 
-This app will try to rent a number or type `LOCAL` and manage it. the following requests will be chained:
+This app will try to rent a number of type `LOCAL` and manage it. the following requests will be chained:
  - the first request will return all the regions where we can rent a number of type `LOCAL`. We will store one of the values from the response.
  - Now that we have a region, we list all the numbers of type `LOCAL` available for rental in this region.
  - From the list of available numbers in the response, we select one, and we send another request to rent it
  - *Alternative*: renting a number can be done in only one step with the `rentAny` method. The application will rent a second number with this method.
  - Once a number is rented, it becomes an "active" number. 
-   - A possibility to check is a number belongs to us, is to request it in the "active" domain
+   - A possibility to check if a number belongs to us, is to request it in the "active" domain
    - Another possibility is to list our active numbers and check if the numbers we have rented are part of the list. This example illustrates the pagination.
  - The next request will update some properties of our numbers
  - Finally, we will release our numbers to not be charged for more than 1 month.
@@ -67,12 +67,12 @@ yarn run numbers:app
 ### Verification
 
 This app will perform a phone number verification in an interactive flow:
- - the user chooses which verification method to use: SMS, Callout, Flash call or Seamless
+ - the user chooses which verification method to use: SMS, Phone call, Flash call or Data
  - the user inputs the phone number to verify
  - an API call is made to start the verification flow according to the chosen method
- - except for a seamless verification, the user is asked to input:
+ - except for a data verification, the user is asked to input:
    - the OTP received by SMS for an SMS verification
-   - the OTP received by dictation for a Callout verification
+   - the OTP received by dictation for a Phone call verification
    - the Caller ID displayed on the phone for a Flash Call verification
  - once the code is submitted, another API call is made to report the verification and the returned status is displayed
 

@@ -6,7 +6,7 @@ This package contains the Sinch Numbers SDK for Node.js for use with [Sinch APIs
 
 We recommend to use this SDK as part of the [`@sinch/sdk-core`](../../packages/sdk-core) package in order to make the most out of all the Sinch products.
 
-However, it's still possible to use this SDK standalone is you need to access the Numbers API only.
+However, it's still possible to use this SDK standalone if you need to access the Numbers API only.
 
 ### With NPM
 
@@ -26,7 +26,7 @@ yarn add @sinch/numbers
 
 The `Numbers` API uses the Sinch unified authentication with OAuth2. You will need to provide the following credentials:
  - projectId: can be found in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
- - keyId:: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
+ - keyId: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
  - keySecret: can be found **ONLY** when generating a new access key: keep it safe!
 
 ### As part of the Sinch SDK
@@ -58,7 +58,7 @@ const requestData: Numbers.GetAvailableNumberRequestData = {
 
 // Use the 'numbers' service registered on the Sinch client
 const availabilityResult: Numbers.AvailableNumber 
-    = await numbersService.availableNumber.checkAvailability(requestData);
+    = await numbersService.checkAvailability(requestData);
 ```
 
 ### Standalone
@@ -90,7 +90,7 @@ const requestData: Numbers.GetAvailableNumberRequestData = {
 
 // Use the standalone declaration of the 'numbers' service
 const availabilityResult: Numbers.AvailableNumber 
-    = await numbersService.availableNumber.checkAvailability(requestData);
+    = await numbersService.checkAvailability(requestData);
 ```
 
 ## Promises
@@ -101,14 +101,14 @@ All the methods that interact with the Sinch APIs use Promises. You can use `awa
 // Method 1: Wait for the Promise to complete (you need to be in an 'async' method)
 let availabilityResult: Numbers.AvailableNumber;
 try {
-  availabilityResult = await numbersService.availableNumber.checkAvailability(requestData);
+  availabilityResult = await numbersService.checkAvailability(requestData);
   console.log(`Phone number: ${availabilityResult.phoneNumber} - Type: ${availabilityResult.type}`);
 } catch (error: any) {
   console.error(`ERROR ${error.statusCode}: the phone number ${requestData.phoneNumber} is not available`);
 }
 
 // Method 2: Resolve the promise
-numbersService.availableNumber.checkAvailability(requestData)
+numbersService.checkAvailability(requestData)
   .then(response => console.log(`Phone number: ${response.phoneNumber} - Type: ${response.type}`))
   .catch(error => console.error(`ERROR ${error.statusCode}: the phone number ${requestData.phoneNumber} is not available`));
 ```
