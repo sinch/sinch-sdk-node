@@ -52,7 +52,7 @@ const sinch = new SinchClient(credentials);
 const conversationService: ConversationService = sinch.conversation;
 
 // Build the request data
-const requestData: Conversation.SendMessageRequestData = {
+const requestData: Conversation.SendMessageRequestData<Conversation.ContactId> = {
   sendMessageRequestBody: {
     app_id: 'CONVERSATION_APP_ID',
     message: {
@@ -64,7 +64,7 @@ const requestData: Conversation.SendMessageRequestData = {
       contact_id: 'CONTACT_ID',
     },
     channel_priority_order: [
-      'WHASAPP',
+      'WHATSAPP',
     ],
   },
 };
@@ -94,10 +94,10 @@ const credentials: UnifiedCredentials = {
 };
 
 // Declare the 'conversation' service in a standalone way
-const conversationService = new ConversationService(options);
+const conversationService = new ConversationService(credentials);
 
 // Build the request data
-const requestData: Conversation.SendMessageRequestData = {
+const requestData: Conversation.SendMessageRequestData<Conversation.ContactId> = {
   sendMessageRequestBody: {
     app_id: 'CONVERSATION_APP_ID',
     message: {
@@ -109,7 +109,7 @@ const requestData: Conversation.SendMessageRequestData = {
       contact_id: 'CONTACT_ID',
     },
     channel_priority_order: [
-      'WHASAPP',
+      'WHATSAPP',
     ],
   },
 };
