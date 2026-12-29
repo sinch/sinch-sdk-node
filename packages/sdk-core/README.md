@@ -136,7 +136,7 @@ import {
     },
   };
   
-  const response: Fax.Fax = await faxService.faxes.send(requestData);
+  const response: Fax.Fax[] = await faxService.faxes.send(requestData);
 })();
 ```
 
