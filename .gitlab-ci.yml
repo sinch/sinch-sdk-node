@@ -5,7 +5,9 @@
 # CI/CD variables (set on the sdks group unless noted):
 #   GITHUB_SYNC_APP_CLIENT_ID    Client ID of the sinch-internal-repo-sync-bot GitHub App (protected)
 #   GITHUB_SYNC_APP_PRIVATE_KEY  Private key of that App                                 (File, protected)
-#   GITLAB_SYNC_TOKEN            Project variable. Project access token, Maintainer, write_repository (masked, hidden, protected)
+#   GITLAB_SYNC_TOKEN            Group access token on sdks, Maintainer, write_repository (masked, hidden, protected).
+#                                Its bot is a group member, so pipelines it starts by pushing main can read
+#                                sinch-sdk-mockserver. A project variable of the same name would override it.
 #
 # Pipelines:
 #   push to any branch          build (Node 18, 20 and 22). audit as well on main and on branches with an open MR
@@ -113,7 +115,7 @@ sync-to-public:
       when: never
     - if: $CI_COMMIT_REF_PROTECTED != "true"
       when: never
-    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH && $CI_COMMIT_MESSAGE =~ /See merge request / && $GITLAB_USER_LOGIN !~ /^project_\d+_bot/
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH && $CI_COMMIT_MESSAGE =~ /See merge request / && $GITLAB_USER_LOGIN !~ /^(project|group)_\d+_bot/
     # Manual recovery: Run pipeline on main or v* with SYNC_TO_PUBLIC=true.
     - if: $CI_PIPELINE_SOURCE == "web" && $SYNC_TO_PUBLIC == "true"
   variables:
@@ -126,8 +128,12 @@ sync-to-public:
     # No force push, so public history is never overwritten if the repos diverge.
     - git push "https://x-access-token:${TOKEN}@github.com/${PUBLIC_REPO}.git" "${CI_COMMIT_SHA}:refs/heads/${CI_COMMIT_BRANCH}"
 
-# Replaces .github/workflows/sync-from-public.yml. Copies every branch and tag
-# from the public repository into this one.
+# Replaces .github/workflows/sync-from-public.yml. Copies main and the tags from
+# the public repository into this one. Other branches are left out on purpose:
+# integration branches are developed here and pushed to the public repo by
+# sync-to-public, so the public copy can be behind, and dependabot branches get
+# rebased on GitHub and stop fast-forwarding here. Either made "git push --all"
+# fail the job, which also skipped the tag push.
 sync-from-public:
   stage: sync
   image: alpine:3.20
@@ -144,5 +150,5 @@ sync-from-public:
     - rm -rf public_repo
     - git clone --bare "https://github.com/${PUBLIC_REPO}.git" public_repo
     - cd public_repo
-    - git push --all "https://oauth2:${GITLAB_SYNC_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - git push "https://oauth2:${GITLAB_SYNC_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" refs/heads/main:refs/heads/main
     - git push --tags "https://oauth2:${GITLAB_SYNC_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
