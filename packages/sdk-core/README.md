@@ -28,7 +28,7 @@ As there are different authentication schemes, the initialization method will de
 import { SinchClient } from '@sinch/sdk-core';
 
 (async () => {
-  // The credentials can be found on the Account dashboard: https://dashboard.sinch.com/account/access-keys
+  // The credentials can be found on the Account dashboard: https://dashboard.sinch.com/settings/access-keys
   const sinch: Pick<SinchClient, 'conversation' | 'elasticSipTrunking' | 'fax' | 'numbers' | 'sms'> = new SinchClient({
     projectId: 'my-project-id',
     keyId: 'my-key-id',
@@ -349,7 +349,7 @@ URL, query string and body are sent untouched. See the [main README](../../READM
 You can find an example of each request in the [../../examples/simple-examples](../../examples/simple-examples) folder.
 
 ## Contact
-Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
+Developer Experience team: [team-developer-experience@sinch.com](mailto:team-developer-experience@sinch.com)
 
 ## Supported APIs
 

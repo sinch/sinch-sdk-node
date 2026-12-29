@@ -168,4 +168,4 @@ const myResponse = await myApi.myApiOperation();
 No plugin is needed for dates: the `ApiFetchClient` converts the dates of every response into `Date` objects, adding a UTC timezone when the server omits it.
 
 ## Contact
-Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
+Developer Experience team: [team-developer-experience@sinch.com](mailto:team-developer-experience@sinch.com)

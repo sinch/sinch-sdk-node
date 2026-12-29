@@ -120,4 +120,4 @@ provisioningService.webhooks.create(requestData)
 ```
 
 ## Contact
-Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
+Developer Experience team: [team-developer-experience@sinch.com](mailto:team-developer-experience@sinch.com)

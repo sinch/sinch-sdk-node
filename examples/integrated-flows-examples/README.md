@@ -30,8 +30,8 @@ With the credentials found on the Sinch dashboards, you will have to fill the fi
 
 ```properties
 # Credentials for APIs using OAuth2 authentication
-SINCH_PROJECT_ID=project-id found at https://dashboard.sinch.com/account/access-keys
-SINCH_KEY_ID=access-key-id found at https://dashboard.sinch.com/account/access-keys
+SINCH_PROJECT_ID=project-id found at https://dashboard.sinch.com/settings/access-keys
+SINCH_KEY_ID=access-key-id found at https://dashboard.sinch.com/settings/access-keys
 SINCH_KEY_SECRET=access-key-secret found at access-key creation time
 
 # Application credentials for Verification and Voice APIs
