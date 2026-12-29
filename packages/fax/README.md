@@ -110,13 +110,13 @@ try {
   sendFaxResult = await faxService.faxes.send(requestData);
   console.log(`Fax successfully created at '${sendFaxResult[0].createTime}'. Status = '${sendFaxResult[0].status}'`);
 } catch (error: any) {
-  console.error(`ERROR ${error.statusCode}: Impossible to crete the fax sent to ${requestData.sendFaxRequestBody.to}.`);
+  console.error(`ERROR ${error.statusCode}: Impossible to create the fax sent to ${requestData.sendFaxRequestBody.to}.`);
 }
 
 // Method 2: Resolve the promise
 faxService.faxes.send(requestData)
   .then(response => console.log(`Fax successfully created at '${response[0].createTime}'. Status = '${response[0].status}'`))
-  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to crete the fax sent to ${requestData.sendFaxRequestBody.to}.`));
+  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to create the fax sent to ${requestData.sendFaxRequestBody.to}.`));
 ```
 
 ## Contact
