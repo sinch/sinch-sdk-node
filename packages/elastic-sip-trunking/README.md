@@ -85,7 +85,7 @@ const credentials: UnifiedCredentials = {
 };
 
 // Declare the 'elasticSipTrunking' service in a standalone way
-const elasticSipTrunkingService = new ElasticSipTrunkingService(options);
+const elasticSipTrunkingService = new ElasticSipTrunkingService(credentials);
 
 // Build the request data
 const requestData: ElasticSipTrunking.CreateSipTrunkRequestData = {
@@ -108,15 +108,15 @@ All the methods that interact with the Sinch APIs use Promises. You can use `awa
 let result: ElasticSipTrunking.SipTrunk;
 try {
   result = await elasticSipTrunkingService.sipTrunks.create(requestData);
-  console.log(`SIP trunk successfully created at '${response.createTime.toISOString()}' with the id '${response.id}'`);
+  console.log(`SIP trunk successfully created at '${result.createTime?.toISOString()}' with the id '${result.id}'`);
 } catch (error: any) {
-  console.error(`ERROR ${error.statusCode}: Impossible to create a SIP Trunk with the hostname '${requestData.hostName}'`);
+  console.error(`ERROR ${error.statusCode}: Impossible to create a SIP Trunk with the hostname '${requestData.createSipTrunkRequestBody.hostName}'`);
 }
 
 // Method 2: Resolve the promise
 elasticSipTrunkingService.sipTrunks.create(requestData)
-  .then(response => console.log(`SIP trunk successfully created at '${response.createTime.toISOString()}' with the id '${response.id}'`))
-  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to create a SIP Trunk with the hostname '${requestData.hostName}'`));
+  .then(response => console.log(`SIP trunk successfully created at '${response.createTime?.toISOString()}' with the id '${response.id}'`))
+  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to create a SIP Trunk with the hostname '${requestData.createSipTrunkRequestBody.hostName}'`));
 ```
 
 ## Contact
