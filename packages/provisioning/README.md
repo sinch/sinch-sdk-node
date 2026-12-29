@@ -34,7 +34,34 @@ The `Provisioning` API uses the Sinch unified authentication with OAuth2. You wi
 If you are using this SDK as part of the Sinch SDK (`@sinch/sdk-core`) you can access it as the `provisioning` property of the client that you would have instantiated.
 
 ```typescript
-// TODO: add snippet
+import {
+  ProvisioningService,
+  Provisioning,
+  SinchClient,
+  UnifiedCredentials,
+} from '@sinch/sdk-core';
+
+const credentials: UnifiedCredentials = {
+  projectId: 'PROJECT_ID',
+  keyId: 'KEY_ID',
+  keySecret: 'KEY_SECRET',
+};
+
+// Access the 'provisioning' service registered on the Sinch Client
+const sinch = new SinchClient(credentials);
+const provisioningService: ProvisioningService = sinch.provisioning;
+
+// Build the request data
+const requestData: Provisioning.CreateWebhookRequestData = {
+  webhookCreateRequestBody: {
+    target: 'https://yourserver/provisioningEvents',
+    secret: 'WEBHOOK_SECRET',
+    triggers: ['ALL'],
+  },
+};
+
+// Use the 'provisioning' service registered on the Sinch client
+const response = await provisioningService.webhooks.create(requestData);
 ```
 
 ### Standalone
@@ -42,7 +69,34 @@ If you are using this SDK as part of the Sinch SDK (`@sinch/sdk-core`) you can a
 The SDK can be used standalone if you need to use only the Provisioning APIs.
 
 ```typescript
-// TODO: add snippet
+import {
+  UnifiedCredentials,
+} from '@sinch/sdk-client';
+import {
+  ProvisioningService,
+  Provisioning,
+} from '@sinch/provisioning';
+
+const credentials: UnifiedCredentials = {
+  projectId: 'PROJECT_ID',
+  keyId: 'KEY_ID',
+  keySecret: 'KEY_SECRET',
+};
+
+// Declare the 'provisioning' service in a standalone way
+const provisioningService = new ProvisioningService(credentials);
+
+// Build the request data
+const requestData: Provisioning.CreateWebhookRequestData = {
+  webhookCreateRequestBody: {
+    target: 'https://yourserver/provisioningEvents',
+    secret: 'WEBHOOK_SECRET',
+    triggers: ['ALL'],
+  },
+};
+
+// Use the standalone declaration of the 'provisioning' service
+const response = await provisioningService.webhooks.create(requestData);
 ```
 
 ## Promises
@@ -50,7 +104,19 @@ The SDK can be used standalone if you need to use only the Provisioning APIs.
 All the methods that interact with the Sinch APIs use Promises. You can use `await` in an `async` method to wait for the response, or you can resolve them yourself with `then()` / `catch()`.
 
 ```typescript
-// TODO: add snippet
+// Method 1: Wait for the Promise to complete (you need to be in an 'async' method)
+let webhook: Provisioning.Webhook;
+try {
+  webhook = await provisioningService.webhooks.create(requestData);
+  console.log(`Webhook successfully created with the id '${webhook.id}'`);
+} catch (error: any) {
+  console.error(`ERROR ${error.statusCode}: Impossible to create the webhook for the target ${requestData.webhookCreateRequestBody.target}`);
+}
+
+// Method 2: Resolve the promise
+provisioningService.webhooks.create(requestData)
+  .then(response => console.log(`Webhook successfully created with the id '${response.id}'`))
+  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to create the webhook for the target ${requestData.webhookCreateRequestBody.target}`));
 ```
 
 ## Contact

@@ -20,6 +20,19 @@ yarn
 yarn run start
 ```
 
+## Configuring your credentials
+
+The application validates the events it receives with your Sinch secrets, and uses your access keys to reply to Conversation messages. Copy the [.env.example](.env.example) file to `.env` and fill in the values for the APIs you want to test:
+
+```bash
+cp .env.example .env
+```
+
+- `SINCH_PROJECT_ID`, `SINCH_KEY_ID`, `SINCH_KEY_SECRET`: your project access keys, used to reply to Conversation messages
+- `SINCH_CONVERSATION_APP_SECRET`: the secret of your Conversation App webhook
+- `SINCH_NUMBERS_CALLBACK_SECRET`: the HMAC secret of your Numbers callbacks
+- `SINCH_APPLICATION_KEY`, `SINCH_APPLICATION_SECRET`: your application key and secret, for Voice and Verification events
+
 ## Configuring a network tunnel with ngrok
 
 You can use any method you want to make your server accessible over the internet, but we like ngrok, and it's what we'll use in this sample. You can install it via their [download page](https://ngrok.com/download) and follow all the steps to get it configured.
@@ -117,9 +130,9 @@ Numbers callback will be triggered when one of the following events happen on a 
  - `DEPROVISIONING_FROM_CAMPAIGN`
 
 Configuring a callback URL is not handled by the dashboard at the moment, but you can associate a callback to a number using the property `callbackUrl` present in the following actions:
- - `availableNumber.rent()`: example [here](../simple-examples/src/numbers/available/rent.ts)
- - `availableNumber.rentAny()`: example [here](../simple-examples/src/numbers/available/rentAny.ts)
- - `activeNumber.update()`: example [here](../simple-examples/src/numbers/active/update.ts)
+ - `numbers.rent()`: example [here](../simple-examples/src/numbers/available/rent.ts)
+ - `numbers.rentAny()`: example [here](../simple-examples/src/numbers/available/rentAny.ts)
+ - `numbers.update()`: example [here](../simple-examples/src/numbers/active/update.ts)
 
 Note that in order to not mix events, the Nest.js controller is listening on the path `/numbers`, meaning you need to set the callback URL to:
 
@@ -142,6 +155,8 @@ SMS callbacks will be triggered when one of the following events happen on a num
  - incoming MMS: event type `mo_media`
  - delivery report for an SMS batch: `delivery_report_sms`
  - delivery report for an MMS batch: `delivery_report_mms`
+ - delivery report for a single recipient of an SMS batch: `recipient_delivery_report_sms`
+ - delivery report for a single recipient of an MMS batch: `recipient_delivery_report_mms`
 
 Configuring a callback URL must be done in the [Dashboard](https://dashboard.sinch.com/sms/api/services): select your Application and scroll to the section called "Callback URLs".
 
@@ -159,6 +174,7 @@ You can then safely handle the event. An example is proposed in the [sms-event.s
 Verification callbacks will be triggered along the verification flow:
  - `VerificationRequestEvent` when someone starts a verification flow
  - `VerificationResultEvent` when the verification flow is over
+ - `VerificationSmsDeliveredEvent` with the delivery result (`Successful` or `Failed`) of the SMS sent for an SMS verification
 
 To receive such events, you must configure a callback URL for your Application in the [Dashboard](https://dashboard.sinch.com/verification/apps)
 

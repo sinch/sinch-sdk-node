@@ -12,6 +12,8 @@ export class VerificationEventService {
         return this.handleVerificationRequestEvent(event as Verification.VerificationRequestEvent, res);
       case 'VerificationResultEvent':
         return this.handleVerificationResultEvent(event as Verification.VerificationResultEvent, res);
+      case 'VerificationSmsDeliveredEvent':
+        return this.handleVerificationSmsDeliveredEvent(event as Verification.VerificationSmsDeliveredEvent, res);
       default:
         throw new Error(`Unexpected event: ${JSON.stringify(event)}`);
     }
@@ -65,6 +67,11 @@ export class VerificationEventService {
 
   private handleVerificationResultEvent(event: Verification.VerificationResultEvent, res: Response) {
     console.log(`Result of the verification:\n - method: ${event.method}\n - identity: ${event.identity.endpoint}\n - status: ${event.status}\n - reason: ${event.reason}`)
+    res.status(200).send();
+  }
+
+  private handleVerificationSmsDeliveredEvent(event: Verification.VerificationSmsDeliveredEvent, res: Response) {
+    console.log(`SMS delivery for the verification ${event.id}:\n - identity: ${event.identity.endpoint}\n - result: ${event.smsResult}`);
     res.status(200).send();
   }
 }

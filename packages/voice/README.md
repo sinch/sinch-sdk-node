@@ -28,6 +28,13 @@ The `Voice` API uses the Application Signed Request to authenticate against the 
 - applicationKey: one of the application keys that can be found in [Apps section](https://dashboard.sinch.com/voice/apps) of the Voice dashboard
 - applicationSecret: the corresponding secret that can be found at the same place
 
+The `Voice` API v2, available as the `v2` property of the `voice` service, uses the Sinch unified authentication with OAuth2 instead. You will need to provide the following credentials:
+- projectId: can be found in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
+- keyId: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
+- keySecret: can be found **ONLY** when generating a new access key: keep it safe!
+
+Both sets of credentials can be given to the same client if you use both versions of the API.
+
 ### As part of the Sinch SDK
 
 If you are using this SDK as part of the Sinch SDK (`@sinch/sdk-core`) you can access it as the `voice` property of the client that you would have instantiated.
@@ -110,6 +117,33 @@ const requestData: Voice.TtsCalloutRequestData = {
 // Use the standalone declaration of the 'voice' service
 const calloutResponse: Voice.CalloutResponse
   = await voiceService.callouts.tts(requestData);
+```
+
+### Voice API v2
+
+The Voice API v2 is exposed by the `v2` property of the `voice` service and is authenticated with your project access keys.
+
+```typescript
+import {
+  SinchClient,
+  UnifiedCredentials,
+  VoiceService,
+} from '@sinch/sdk-core';
+
+const credentials: UnifiedCredentials = {
+  projectId: 'PROJECT_ID',
+  keyId: 'KEY_ID',
+  keySecret: 'KEY_SECRET',
+};
+
+// Access the 'voice' service registered on the Sinch Client
+const sinch = new SinchClient(credentials);
+const voiceService: VoiceService = sinch.voice;
+
+// Use the Voice API v2 to retrieve a call
+const call = await voiceService.v2.calls.get({
+  callId: 'CALL_ID',
+});
 ```
 
 ## Promises
