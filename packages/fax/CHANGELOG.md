@@ -16,6 +16,9 @@ All notable changes to the **Sinch Node Fax SDK** are documented in this file.
 
 ---
 
+## Version 1.11.0 - Unreleased
+- **[doc]** README: fix typos and outdated documentation examples
+
 ## Version 1.10.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.10.0`
 - **[feature]** Number blocking: `fax.blockRules.list`, `create`, `get`, `patch`, and `delete`

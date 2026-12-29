@@ -16,6 +16,9 @@ All notable changes to the **Sinch Node Number Lookup SDK** are documented in th
 
 ---
 
+## Version 1.11.0 - Unreleased
+- **[doc]** README: fix typos and outdated documentation examples
+
 ## Version 1.10.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.10.0`
 
