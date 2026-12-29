@@ -41,7 +41,7 @@ import { SinchClient } from '@sinch/sdk-core';
   });
 })();
 ```
-The initialization method above will work for the APIs that support the authentication with OAuth2 (Numbers and SMS on US and EU regions).
+The initialization method above will work for the APIs that support the authentication with OAuth2: Conversation, Fax, Numbers, Number Lookup, Provisioning, Elastic SIP Trunking (deprecated), Voice API v2 and SMS (US and EU regions only).
 
 ### API Token authentication
 
@@ -55,7 +55,7 @@ import { SinchClient } from '@sinch/sdk-core';
   const sinch: Pick<SinchClient, 'sms'> = new SinchClient({
     servicePlanId: 'my-service-plan-id',
     apiToken: 'my-api-token',
-    smsRegion: 'my-region', // Optional, can be 'us', 'eu', 'br', 'au', 'ca'. Default is 'us'
+    smsRegion: 'my-region', // Can be 'us', 'eu', 'br', 'au', 'ca'. Defaults to 'us' with a deprecation warning: it will be mandatory in version 2
   });
   const smsService = sinch.sms;
   
@@ -185,12 +185,16 @@ Each API exposes dedicated parameters to override the default hostname and regio
 | Conversation          | conversationHostname               | conversationRegion |
 |                       | conversationTemplatesHostname      | conversationRegion |
 | Elastic SIP Trunking (deprecated) | elasticSipTrunkingHostname | N/A                |
-| Fax                   | faxHostname                        | faxRegion          |
+| Fax                   | faxHostname                        | N/A                |
 | Voice                 | voiceHostname                      | voiceRegion        |
 |                       | voiceApplicationManagementHostname | N/A                |
 |                       | voiceV2Hostname                    | N/A                |
 | Numbers               | numbersHostname                    | N/A                |
+| Number Lookup         | numberLookupHostname               | N/A                |
+| Provisioning          | provisioningHostname               | N/A                |
 | Verification          | verificationHostname               | N/A                |
+
+> Note: the Fax API is global. The `faxRegion` parameter and the `FaxRegion` enum are deprecated and no longer used.
 
 And here is the list of supported regions per regionalized API:
 
@@ -204,12 +208,6 @@ And here is the list of supported regions per regionalized API:
 | Conversation | ConversationRegion.UNITED_STATES                              |
 |              | ConversationRegion.EUROPE                                     |
 |              | ConversationRegion.BRAZIL                                     |
-| Fax          | FaxRegion.DEFAULT                                             |
-|              | FaxRegion.UNITED_STATES                                       |
-|              | FaxRegion.EUROPE                                              |
-|              | FaxRegion.SOUTH_AMERICA                                       |
-|              | FaxRegion.SOUTHEAST_ASIA_1                                    |
-|              | FaxRegion.SOUTHEAST_ASIA_2                                    |
 | Voice        | VoiceRegion.DEFAULT                                           |
 |              | VoiceRegion.UNITED_STATES                                     |
 |              | VoiceRegion.EUROPE                                            |
@@ -304,8 +302,9 @@ voiceService.setRegion(VoiceRegion.SOUTHEAST_ASIA_2);
 When instantiating a service, it creates an ApiClient behind the scenes (find more in the [@sinch/sdk-client](../sdk-client/README.md) package) which contains some default plugins:
  - request plugins: `VersionRequest` which will add a `user-agent` with the used version of the SDK and Node.js running the program
  - response plugins:
-   - `TimezonePlugin` which will ensure that all the dates returned by the server contain a timezone
-   - `ExceptionPlugin` which will catch all invalid responses from the server and format them in a common way to handle exceptions
+   - `ExceptionResponse` which will catch all invalid responses from the server and format them in a common way to handle exceptions
+
+The dates returned by the server are converted into `Date` objects when the response is parsed, adding a UTC timezone when the server omits it.
 
 On top of that, the Service will add its own plugins:
  - for OAuth2 authentication: `Oauth2TokenRequest`
@@ -356,14 +355,17 @@ Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
 
 Here is the list of the Sinch APIs and their level of support by the Node.js SDK:
 
-| API Category           | API Name                          | Status |
-|------------------------|-----------------------------------|:------:|
-| Messaging              | SMS API                           |   ✅    |
-|                        | Conversation API                  |   ✅    |
-|                        | Fax API                           |   ✅    |
-| Voice and Video        | Voice API                         |   ✅    |
+| API Category           | API Name                                | Status |
+|------------------------|-----------------------------------------|:------:|
+| Messaging              | Conversation API                        |   ✅    |
+|                        | SMS API                                 |   ✅    |
+|                        | Provisioning API                        |   ✅    |
+| Voice and Video        | Voice API v2                            |   ✅    |
+|                        | Voice API v1                            |   ✅    |
 |                        | Elastic SIP Trunking API `(deprecated)` |   ✅    |
-| Numbers & Connectivity | Numbers API                       |   ✅    |
-| Verification           | Verification API                  |   ✅    |
+| Numbers & Connectivity | Numbers API                             |   ✅    |
+| Verification           | Verification API                        |   ✅    |
+|                        | Number Lookup API                       |   ✅    |
+| Fax                    | Fax API                                 |   ✅    |
 
 > Note: `(deprecated)` means the API will be removed in version 2 of the SDK. Elastic SIP Trunking remains available on 1.x.
