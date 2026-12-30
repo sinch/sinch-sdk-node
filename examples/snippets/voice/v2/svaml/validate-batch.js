@@ -12,7 +12,7 @@ async function main() {
   const keySecret = process.env.SINCH_KEY_SECRET ?? 'MY_KEY_SECRET';
 
   // The number the calls of the batch are placed from
-  const sinchNumber = process.env.SINCH_NUMBER ?? 'MY_SINCH_NUMBER';
+  const sinchNumber = process.env.SINCH_PHONE_NUMBER ?? 'MY_SINCH_PHONE_NUMBER';
 
   const sinch = new SinchClient({ projectId, keyId, keySecret });
 

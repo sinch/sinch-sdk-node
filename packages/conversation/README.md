@@ -4,9 +4,9 @@ This package contains the Sinch Conversation SDK for Node.js for use with [Sinch
 
 ## Installation
 
-We recommend to use this SDK as part of the `@sinch/sdk-core` package as it will take care about the authentication plugins to use.
+We recommend to use this SDK as part of the `@sinch/sdk-core` package as it will take care of the authentication plugins to use.
 
-However, it's still possible to use this SDK standalone is you need to access the Conversation API only.
+However, it's still possible to use this SDK standalone if you need to access the Conversation API only.
 
 ### With NPM
 
@@ -26,7 +26,7 @@ yarn add @sinch/conversation
 
 The `Conversation` API uses the Sinch unified authentication with OAuth2. You will need to provide the following credentials:
 - projectId: can be found in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
-- keyId:: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
+- keyId: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
 - keySecret: can be found **ONLY** when generating a new access key: keep it safe!
 
 ### As part of the Sinch SDK
@@ -128,16 +128,16 @@ All the methods that interact with the Sinch APIs use Promises. You can use `awa
 let result: Conversation.SendMessageResponse;
 try {
   result = await conversationService.messages.send(requestData);
-  console.log(`Message sent successfully. Message Id: ${result.id}`);
+  console.log(`Message sent successfully. Message Id: ${result.message_id}`);
 } catch (error: any) {
   console.error(`ERROR ${error.statusCode}: `);
 }
 
 // Method 2: Resolve the promise
 conversationService.messages.send(requestData)
-  .then(response => console.log(`Message sent successfully. Message Id: ${result.id}`))
+  .then(response => console.log(`Message sent successfully. Message Id: ${response.message_id}`))
   .catch(error => console.error(`ERROR ${error.statusCode}: `));
 ```
 
 ## Contact
-Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
+Developer Experience team: [team-developer-experience@sinch.com](mailto:team-developer-experience@sinch.com)

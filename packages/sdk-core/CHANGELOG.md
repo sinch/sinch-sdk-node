@@ -16,6 +16,9 @@ All notable changes to the **Sinch Node SDK** are documented in this file.
 
 ---
 
+## Version 1.11.0 - Unreleased
+- **[doc]** README: fix typos and outdated documentation examples
+
 ## Version 1.10.0
 - **[dependency]** Update dependency `@sinch/conversation` to version `1.10.0`
 - **[dependency]** Update dependency `@sinch/elastic-sip-trunking` to version `1.10.0`

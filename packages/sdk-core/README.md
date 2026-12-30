@@ -28,7 +28,7 @@ As there are different authentication schemes, the initialization method will de
 import { SinchClient } from '@sinch/sdk-core';
 
 (async () => {
-  // The credentials can be found on the Account dashboard: https://dashboard.sinch.com/account/access-keys
+  // The credentials can be found on the Account dashboard: https://dashboard.sinch.com/settings/access-keys
   const sinch: Pick<SinchClient, 'conversation' | 'elasticSipTrunking' | 'fax' | 'numbers' | 'sms'> = new SinchClient({
     projectId: 'my-project-id',
     keyId: 'my-key-id',
@@ -41,7 +41,7 @@ import { SinchClient } from '@sinch/sdk-core';
   });
 })();
 ```
-The initialization method above will work for the APIs that supports the authentication with OAuth2 (Numbers and SMS on US and EU regions).
+The initialization method above will work for the APIs that support the authentication with OAuth2: Conversation, Fax, Numbers, Number Lookup, Provisioning, Elastic SIP Trunking (deprecated), Voice API v2 and SMS (US and EU regions only).
 
 ### API Token authentication
 
@@ -54,8 +54,8 @@ import { SinchClient } from '@sinch/sdk-core';
   // The credentials can be found on the Service APIs dashboard: https://dashboard.sinch.com/sms/api/services
   const sinch: Pick<SinchClient, 'sms'> = new SinchClient({
     servicePlanId: 'my-service-plan-id',
-    apiToken: 'my-key-id',
-    smsRegion: 'my-region', // Optional, can be 'us', 'eu', 'br', 'au', 'ca'. Default is 'us'
+    apiToken: 'my-api-token',
+    smsRegion: 'my-region', // Can be 'us', 'eu', 'br', 'au', 'ca'. Defaults to 'us' with a deprecation warning: it will be mandatory in version 2
   });
   const smsService = sinch.sms;
   
@@ -67,7 +67,7 @@ import { SinchClient } from '@sinch/sdk-core';
 
 ### Signed application authentication
 
-Both `Verification` and `Voice` APIs are using this authentication method: the request is encoded using the `Application Secret` and identified with the `Application Key`.
+Both the `Verification` API and the `Voice` API v1 use this authentication method: the request is encoded using the `Application Secret` and identified with the `Application Key`.
 
 ```typescript
 import { SinchClient } from '@sinch/sdk-core';
@@ -90,13 +90,14 @@ import { SinchClient } from '@sinch/sdk-core';
 
 ## Importing classes and interfaces from other API packages
 
-For convenience, importing `@sinch/sdk-core` is sufficient to be able to access to all the APIs' classes and interfaces. In case you need to use a single API, they are also packaged as single NPM packages:
+For convenience, importing `@sinch/sdk-core` is sufficient to access all the APIs' classes and interfaces. In case you need to use a single API, they are also packaged as single NPM packages:
  - SMS: [`@sinch/sms`](https://www.npmjs.com/package/@sinch/sms)
  - Conversation: [`@sinch/conversation`](https://www.npmjs.com/package/@sinch/conversation)
  - Elastic SIP Trunking (deprecated; removed in version 2): [`@sinch/elastic-sip-trunking`](https://www.npmjs.com/package/@sinch/elastic-sip-trunking)
  - Fax: [`@sinch/fax`](https://www.npmjs.com/package/@sinch/fax)
  - Numbers: [`@sinch/numbers`](https://www.npmjs.com/package/@sinch/numbers)
  - Number Lookup: [`@sinch/number-lookup`](https://www.npmjs.com/package/@sinch/number-lookup)
+ - Provisioning: [`@sinch/provisioning`](https://www.npmjs.com/package/@sinch/provisioning)
  - Verification: [`@sinch/verification`](https://www.npmjs.com/package/@sinch/verification)
  - Voice: [`@sinch/voice`](https://www.npmjs.com/package/@sinch/voice)
 
@@ -107,6 +108,7 @@ All the interfaces are exported with an alias, equal to the API name:
  - `Fax` for the Fax API
  - `Numbers` for the Numbers API
  - `NumberLookup` for the Number Lookup API
+ - `Provisioning` for the Provisioning API
  - `Verification` for the Verification API
  - `Voice` for the Voice API
 
@@ -183,14 +185,18 @@ Each API exposes dedicated parameters to override the default hostname and regio
 | Conversation          | conversationHostname               | conversationRegion |
 |                       | conversationTemplatesHostname      | conversationRegion |
 | Elastic SIP Trunking (deprecated) | elasticSipTrunkingHostname | N/A                |
-| Fax                   | faxHostname                        | faxRegion          |
+| Fax                   | faxHostname                        | N/A                |
 | Voice                 | voiceHostname                      | voiceRegion        |
 |                       | voiceApplicationManagementHostname | N/A                |
 |                       | voiceV2Hostname                    | N/A                |
 | Numbers               | numbersHostname                    | N/A                |
+| Number Lookup         | numberLookupHostname               | N/A                |
+| Provisioning          | provisioningHostname               | N/A                |
 | Verification          | verificationHostname               | N/A                |
 
-And here are the list of supported regions per regionalized API:
+> Note: the Fax API is global. The `faxRegion` parameter and the `FaxRegion` enum are deprecated and no longer used.
+
+And here is the list of supported regions per regionalized API:
 
 | Api Name     | Supported regions                                             |
 |--------------|---------------------------------------------------------------|
@@ -202,12 +208,6 @@ And here are the list of supported regions per regionalized API:
 | Conversation | ConversationRegion.UNITED_STATES                              |
 |              | ConversationRegion.EUROPE                                     |
 |              | ConversationRegion.BRAZIL                                     |
-| Fax          | FaxRegion.DEFAULT                                             |
-|              | FaxRegion.UNITED_STATES                                       |
-|              | FaxRegion.EUROPE                                              |
-|              | FaxRegion.SOUTH_AMERICA                                       |
-|              | FaxRegion.SOUTHEAST_ASIA_1                                    |
-|              | FaxRegion.SOUTHEAST_ASIA_2                                    |
 | Voice        | VoiceRegion.DEFAULT                                           |
 |              | VoiceRegion.UNITED_STATES                                     |
 |              | VoiceRegion.EUROPE                                            |
@@ -218,7 +218,7 @@ And here are the list of supported regions per regionalized API:
 **Use case #1:** overriding the region in production
 
 ```typescript
-import { SinchClientParameters } from '@sinch/sdk-core';
+import { SinchClientParameters, ConversationRegion } from '@sinch/sdk-core';
 
 const conversationClientParametersEurope: SinchClientParameters = {
   projectId: 'my-project-id',
@@ -258,9 +258,9 @@ On top of that, once you have instantiated an API service, it is possible to ove
  - `setHostname()`
  - `setRegion()`
 
-These methods can be used at service level (all the APIs will be updated) or at API domain level (for updating only one at a time):
+All the API domains of a service share a single API client, so these methods apply to the whole service. They are also exposed on each API domain (for example `numbersService.activeNumber.setHostname()`), but calling them there updates every API domain that shares the client, not only the one you called it on. In the Voice service, the `applications` API is the only one with its own client, as it is not regionalized: use `voiceService.setApplicationsManagementHostname()` to override its hostname.
 
-**Use case #1:** overriding the hostname per API domain
+**Use case #1:** overriding the hostname of a service
 
 ```typescript
 import { SinchClient } from '@sinch/sdk-core';
@@ -272,49 +272,46 @@ const sinch: SinchClient = new SinchClient({
 });
 const numbersService = sinch.numbers;
 numbersService.setHostname('https://my.new.server');
-numbersService.activeNumber.setHostname('https://my.other.server');
 // Result:
 // numbers.availableRegions -> https://my.new.server
 // numbers.availableNumber  -> https://my.new.server
-// numbers.activeNumber     -> https://my.other.server
+// numbers.activeNumber     -> https://my.new.server
 // numbers.callbacks        -> https://my.new.server
 ```
 
-**Use case #2:** overriding the production region per API domain
-import { SinchClient } from '@sinch/sdk-core';
+**Use case #2:** overriding the production region of a service
 
 ```typescript
 import { SinchClient, VoiceRegion } from '@sinch/sdk-core';
 
 const sinch: SinchClient = new SinchClient({
-  projectId: 'my-project-id',
-  keyId: 'my-key-id',
-  keySecret: 'my-key-secret',
+  applicationKey: 'my-application-key',
+  applicationSecret: 'my-application-secret',
 });
 const voiceService = sinch.voice;
-voiceService.setRegion(VoiceRegion.SOUTH_AMERICA);
-voiceService.calls.setRegion(VoiceRegion.SOUTHEAST_ASIA_2);
+voiceService.setRegion(VoiceRegion.SOUTHEAST_ASIA_2);
 // Result:
-// voice.applications -> https://callingapi.sinch.com (This one is not regionalized !)
-// voice.conferences  -> https://calling-sae1.api.sinch.com
+// voice.applications -> https://callingapi.sinch.com (This one is not regionalized!)
+// voice.conferences  -> https://calling-apse2.api.sinch.com
 // voice.calls        -> https://calling-apse2.api.sinch.com
-// voice.callouts     -> https://calling-sae1.api.sinch.com
+// voice.callouts     -> https://calling-apse2.api.sinch.com
 ```
 
 ### Request and response plugins addition
 
-When instantiating a service, it creates an ApiClient behind the scene (find more in the [@sinch/sdk-client](../sdk-client/README.md) package) which contains some default plugins:
+When instantiating a service, it creates an ApiClient behind the scenes (find more in the [@sinch/sdk-client](../sdk-client/README.md) package) which contains some default plugins:
  - request plugins: `VersionRequest` which will add a `user-agent` with the used version of the SDK and Node.js running the program
  - response plugins:
-   - `TimezonePlugin` which will ensure that all the dates returned by the server contain a timezone
-   - `ExceptionPlugin` which will catch all invalid response from the server and format them in a common way to handle exceptions
+   - `ExceptionResponse` which will catch all invalid responses from the server and format them in a common way to handle exceptions
+
+The dates returned by the server are converted into `Date` objects when the response is parsed, adding a UTC timezone when the server omits it.
 
 On top of that, the Service will add its own plugins:
  - for OAuth2 authentication: `Oauth2TokenRequest`
  - for API Token authentication: `ApiTokenRequest`
  - for Application Signed authentication: `XTimestampRequest` and `SigningRequest`
 
-And on top on these plugins, it is possible to add even more of them (existing ones or custom ones) with the following properties of the `SinchClientParameters`:
+And on top of these plugins, it is possible to add even more of them (existing ones or custom ones) with the following properties of the `SinchClientParameters`:
  - `requestPlugins`
  - `responsePlugins`
 
@@ -352,20 +349,23 @@ URL, query string and body are sent untouched. See the [main README](../../READM
 You can find an example of each request in the [../../examples/simple-examples](../../examples/simple-examples) folder.
 
 ## Contact
-Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
+Developer Experience team: [team-developer-experience@sinch.com](mailto:team-developer-experience@sinch.com)
 
 ## Supported APIs
 
-Here is the list of the Sinch API and there level of support by the Node.js SDK:
+Here is the list of the Sinch APIs and their level of support by the Node.js SDK:
 
-| API Category           | API Name                          | Status |
-|------------------------|-----------------------------------|:------:|
-| Messaging              | SMS API                           |   ✅    |
-|                        | Conversation API                  |   ✅    |
-|                        | Fax API                           |   ✅    |
-| Voice and Video        | Voice API                         |   ✅    |
+| API Category           | API Name                                | Status |
+|------------------------|-----------------------------------------|:------:|
+| Messaging              | Conversation API                        |   ✅    |
+|                        | SMS API                                 |   ✅    |
+|                        | Provisioning API                        |   ✅    |
+| Voice and Video        | Voice API v2                            |   ✅    |
+|                        | Voice API v1                            |   ✅    |
 |                        | Elastic SIP Trunking API `(deprecated)` |   ✅    |
-| Numbers & Connectivity | Numbers API                       |   ✅    |
-| Verification           | Verification API                  |   ✅    |
+| Numbers & Connectivity | Numbers API                             |   ✅    |
+| Verification           | Verification API                        |   ✅    |
+|                        | Number Lookup API                       |   ✅    |
+| Fax                    | Fax API                                 |   ✅    |
 
 > Note: `(deprecated)` means the API will be removed in version 2 of the SDK. Elastic SIP Trunking remains available on 1.x.

@@ -7,6 +7,7 @@
   "type": "module",
   "dependencies": {
     "@sinch/sdk-core": "^1.4.3",
+    "dotenv": "^17.2.3",
     "winston": "^3.17.0"
   },
   "scripts": {
@@ -188,16 +189,18 @@
     "sms:inbounds:list": "node sms/inbounds/list.js",
     "verification:start:sms": "node verification/start/start-sms.js",
     "verification:start:flashcall": "node verification/start/start-flashcall.js",
+    "verification:start:whatsapp": "node verification/start/start-whatsapp.js",
     "verification:report:sms:by-id": "node verification/report/report-sms-by-id.js",
     "verification:report:sms:by-identity": "node verification/report/report-sms-by-identity.js",
     "verification:report:flashcall:by-id": "node verification/report/report-flashcall-by-id.js",
     "verification:report:flashcall:by-identity": "node verification/report/report-flashcall-by-identity.js",
+    "verification:report:whatsapp:by-id": "node verification/report/report-whatsapp-by-id.js",
+    "verification:report:whatsapp:by-identity": "node verification/report/report-whatsapp-by-identity.js",
     "verification:status:get-by-id": "node verification/status/get-by-id.js",
     "verification:status:get-by-identity": "node verification/status/get-by-identity.js",
-    "verification:status:getby-reference": "node verification/status/get-by-reference.js",
+    "verification:status:get-by-reference": "node verification/status/get-by-reference.js",
     "voice:callouts:tts": "node voice/callouts/tts.js",
     "voice:callouts:conference": "node voice/conferences/conference.js",
-    "voice:conference:call": "node voice/conferences/conference.js",
     "voice:conference:get": "node voice/conferences/get.js",
     "voice:conference:manage-participant": "node voice/conferences/manage-participant.js",
     "voice:conference:kick-participant": "node voice/conferences/kick-participant.js",

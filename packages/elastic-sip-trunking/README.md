@@ -6,9 +6,9 @@ This package contains the Sinch Elastic SIP Trunking SDK for Node.js for use wit
 
 ## Installation
 
-We recommend to use this SDK as part of the `@sinch/sdk-core` package as it will take care about the authentication plugins to use.
+We recommend to use this SDK as part of the `@sinch/sdk-core` package as it will take care of the authentication plugins to use.
 
-However, it's still possible to use this SDK standalone is you need to access the Elastic SIP Trunking API only.
+However, it's still possible to use this SDK standalone if you need to access the Elastic SIP Trunking API only.
 
 ### With NPM
 
@@ -28,7 +28,7 @@ yarn add @sinch/elastic-sip-trunking
 
 The `Elastic SIP Trunking` API uses the Sinch unified authentication with OAuth2. You will need to provide the following credentials:
 - projectId: can be found in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
-- keyId:: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
+- keyId: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
 - keySecret: can be found **ONLY** when generating a new access key: keep it safe!
 
 ### As part of the Sinch SDK
@@ -62,7 +62,7 @@ const requestData: ElasticSipTrunking.CreateSipTrunkRequestData = {
 };
 
 // Use the 'elasticSipTrunking' service registered on the Sinch Client
-const result = await sinch.elasticSipTrunking.sipTrunks.create(requestData);
+const result = await elasticSipTrunkingService.sipTrunks.create(requestData);
 ```
 
 ### Standalone
@@ -85,7 +85,7 @@ const credentials: UnifiedCredentials = {
 };
 
 // Declare the 'elasticSipTrunking' service in a standalone way
-const elasticSipTrunkingService = new ElasticSipTrunkingService(options);
+const elasticSipTrunkingService = new ElasticSipTrunkingService(credentials);
 
 // Build the request data
 const requestData: ElasticSipTrunking.CreateSipTrunkRequestData = {
@@ -108,16 +108,16 @@ All the methods that interact with the Sinch APIs use Promises. You can use `awa
 let result: ElasticSipTrunking.SipTrunk;
 try {
   result = await elasticSipTrunkingService.sipTrunks.create(requestData);
-  console.log(`SIP trunk successfully created at '${response.createTime.toISOString()}' with the id '${response.id}'`);
+  console.log(`SIP trunk successfully created at '${result.createTime?.toISOString()}' with the id '${result.id}'`);
 } catch (error: any) {
-  console.error(`ERROR ${error.statusCode}: Impossible to create a SIP Trunk with the hostname '${requestData.hostName}'`);
+  console.error(`ERROR ${error.statusCode}: Impossible to create a SIP Trunk with the hostname '${requestData.createSipTrunkRequestBody.hostName}'`);
 }
 
 // Method 2: Resolve the promise
 elasticSipTrunkingService.sipTrunks.create(requestData)
-  .then(response => console.log(`SIP trunk successfully created at '${response.createTime.toISOString()}' with the id '${response.id}'`))
-  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to create a SIP Trunk with the hostname '${requestData.hostName}'`));
+  .then(response => console.log(`SIP trunk successfully created at '${response.createTime?.toISOString()}' with the id '${response.id}'`))
+  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to create a SIP Trunk with the hostname '${requestData.createSipTrunkRequestBody.hostName}'`));
 ```
 
 ## Contact
-Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
+Developer Experience team: [team-developer-experience@sinch.com](mailto:team-developer-experience@sinch.com)

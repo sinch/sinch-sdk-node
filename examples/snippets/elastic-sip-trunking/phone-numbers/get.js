@@ -12,7 +12,7 @@ async function main() {
   const keySecret = process.env.SINCH_KEY_SECRET ?? 'MY_KEY_SECRET';
 
   // The phone number you want to search for.
-  const phoneNumber = process.env.PHONE_NUMBER ?? '+15552229999';
+  const phoneNumber = process.env.SINCH_PHONE_NUMBER ?? 'MY_SINCH_PHONE_NUMBER';
 
   const sinch = new SinchClient({ projectId, keyId, keySecret });
 

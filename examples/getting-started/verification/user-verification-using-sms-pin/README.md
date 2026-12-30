@@ -4,9 +4,9 @@ Code is related to [Verify a user using SMS PIN with the Node.js SDK](https://de
 
 ## Configuration
 
-Rename the [.env.example](.env.example) file into `.env` and edit it to set the credentials that will be used to configure the Sinch Client.
+Rename the [.env.example](.env.example) file to `.env` and edit it to set the credentials that will be used to configure the Sinch Client.
 - You need to fill the following variables with the values from your [Sinch account](https://dashboard.sinch.com/verification/apps):
-    - `SINCH_APPLICATION_KEY`= Your Sinch Voice Application Key
+    - `SINCH_APPLICATION_KEY`= Your Sinch Verification Application Key
     - `SINCH_APPLICATION_SECRET`= Your Sinch Application Secret
 
 ## Usage

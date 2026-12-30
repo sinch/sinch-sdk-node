@@ -56,7 +56,7 @@ dotenv.config();
   const startSmsVerificationFlow = async (phoneNumber: string) => {
     const requestData = Verification.startVerificationHelper.buildSmsRequest(phoneNumber);
     const response = await sinch.verification.verifications.startSms(requestData);
-    console.log('Verification request sent! Please check the SMS on your you phone to get the OTP.');
+    console.log('Verification request sent! Please check the SMS on your phone to get the OTP.');
     const answers = await inquirer.prompt([
       {
         type: 'input',

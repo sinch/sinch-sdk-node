@@ -16,6 +16,9 @@ All notable changes to the **Sinch Node Verification SDK** are documented in thi
 
 ---
 
+## Version 1.11.0 - Unreleased
+- **[doc]** README: fix typos and outdated documentation examples
+
 ## Version 1.10.0
 - **[dependency]** Update dependency `@sinch/sdk-client` to `1.10.0`
 - **[feature]** `verificationStatus.getByIdentity` accepts the `email` method and an `identityType`

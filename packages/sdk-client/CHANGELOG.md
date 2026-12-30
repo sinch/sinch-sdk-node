@@ -16,6 +16,9 @@ All notable changes to the **Sinch Node SDK Client** are documented in this file
 
 ---
 
+## Version 1.11.0 - Unreleased
+- **[doc]** README: fix typos and outdated documentation examples
+
 ## Version 1.10.0
 - **[releasing]** No changes, version bumped to align with the SDK 1.10.0 release
 

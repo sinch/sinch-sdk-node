@@ -6,7 +6,7 @@ This package contains the Sinch Fax SDK for Node.js for use with [Sinch APIs](ht
 
 We recommend to use this SDK as part of the [`@sinch/sdk-core`](../../packages/sdk-core) package in order to make the most out of all the Sinch products.
 
-However, it's still possible to use this SDK standalone is you need to access the Fax API only.
+However, it's still possible to use this SDK standalone if you need to access the Fax API only.
 
 ### With NPM
 
@@ -26,7 +26,7 @@ yarn add @sinch/fax
 
 The `Fax` API uses the Sinch unified authentication with OAuth2. You will need to provide the following credentials:
  - projectId: can be found in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
- - keyId:: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
+ - keyId: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
  - keySecret: can be found **ONLY** when generating a new access key: keep it safe!
 
 ### As part of the Sinch SDK
@@ -110,14 +110,14 @@ try {
   sendFaxResult = await faxService.faxes.send(requestData);
   console.log(`Fax successfully created at '${sendFaxResult[0].createTime}'. Status = '${sendFaxResult[0].status}'`);
 } catch (error: any) {
-  console.error(`ERROR ${error.statusCode}: Impossible to crete the fax sent to ${requestData.sendFaxRequestBody.to}.`);
+  console.error(`ERROR ${error.statusCode}: Impossible to create the fax sent to ${requestData.sendFaxRequestBody.to}.`);
 }
 
 // Method 2: Resolve the promise
 faxService.faxes.send(requestData)
   .then(response => console.log(`Fax successfully created at '${response[0].createTime}'. Status = '${response[0].status}'`))
-  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to crete the fax sent to ${requestData.sendFaxRequestBody.to}.`));
+  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to create the fax sent to ${requestData.sendFaxRequestBody.to}.`));
 ```
 
 ## Contact
-Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
+Developer Experience team: [team-developer-experience@sinch.com](mailto:team-developer-experience@sinch.com)

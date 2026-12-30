@@ -6,7 +6,7 @@ This package contains the Sinch Verification SDK for Node.js for use with [Sinch
 
 We recommend to use this SDK as part of the [`@sinch/sdk-core`](../../packages/sdk-core) package in order to make the most out of all the Sinch products.
 
-However, it's still possible to use this SDK standalone is you need to access the Verification API only.
+However, it's still possible to use this SDK standalone if you need to access the Verification API only.
 
 ### With NPM
 
@@ -41,7 +41,7 @@ import {
 } from '@sinch/sdk-core';
 
 const credentials: ApplicationCredentials = {
-  applicationKey: 'APPLICATION_ID',
+  applicationKey: 'APPLICATION_KEY',
   applicationSecret: 'APPLICATION_SECRET',
 };
 
@@ -82,7 +82,7 @@ import {
 } from '@sinch/verification';
 
 const credentials: ApplicationCredentials = {
-  applicationKey: 'APPLICATION_ID',
+  applicationKey: 'APPLICATION_KEY',
   applicationSecret: 'APPLICATION_SECRET',
 };
 
@@ -129,4 +129,4 @@ verificationService.verifications.startSms(requestData)
 ```
 
 ## Contact
-Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
+Developer Experience team: [team-developer-experience@sinch.com](mailto:team-developer-experience@sinch.com)

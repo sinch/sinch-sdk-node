@@ -4,7 +4,7 @@ Code is related to [Handle an incoming call with the Node.js SDK](https://develo
 
 ## Configuration
 
-Rename the [.env.example](.env.example) file into `.env` and edit it to set the credentials that will be used to configure the Express server and the controller.
+Rename the [.env.example](.env.example) file to `.env` and edit it to set the parameters that will be used to configure the Express server and the controller.
 
 ### Server port
 

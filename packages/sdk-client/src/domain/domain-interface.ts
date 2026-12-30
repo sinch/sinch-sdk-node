@@ -24,9 +24,9 @@ export type SinchClientParameters = Partial<
   & TransportSettings>;
 
 export interface UnifiedCredentials {
-  /** The project ID associated with the API Client. You can find this on your [Dashboard](https://dashboard.sinch.com/account/access-keys). */
+  /** The project ID associated with the API Client. You can find this on your [Dashboard](https://dashboard.sinch.com/settings/access-keys). */
   projectId: string;
-  /** The client ID used for authentication. You can find this on your [Dashboard](https://dashboard.sinch.com/account/access-keys). */
+  /** The client ID used for authentication. You can find this on your [Dashboard](https://dashboard.sinch.com/settings/access-keys). */
   keyId: string;
   /** The client secret used for authentication. You can find this ONLY when creating a new key. */
   keySecret: string;
@@ -49,9 +49,9 @@ export interface MailgunCredentials {
 }
 
 export interface ServicePlanIdCredentials {
-  /** Your service plan ID. You can find this on your [Dashboard](https://dashboard.sinch.com/sms/api/rest). */
+  /** Your service plan ID. You can find this on your [Dashboard](https://dashboard.sinch.com/sms/api/services). */
   servicePlanId: string;
-  /** Your API token. You can find this on your [Dashboard](https://dashboard.sinch.com/sms/api/rest). */
+  /** Your API token. You can find this on your [Dashboard](https://dashboard.sinch.com/sms/api/services). */
   apiToken: string;
   /** @deprecated boolean to force the usage of the service plan Id + API token as credentials for the SMS API */
   forceServicePlanIdUsageForSmsApi?: boolean;

@@ -6,7 +6,7 @@ This package contains the Sinch Voice SDK for Node.js for use with [Sinch APIs](
 
 We recommend to use this SDK as part of the [`@sinch/sdk-core`](../../packages/sdk-core) package in order to make the most out of all the Sinch products.
 
-However, it's still possible to use this SDK standalone is you need to access the Voice API only.
+However, it's still possible to use this SDK standalone if you need to access the Voice API only.
 
 ### With NPM
 
@@ -28,6 +28,13 @@ The `Voice` API uses the Application Signed Request to authenticate against the 
 - applicationKey: one of the application keys that can be found in [Apps section](https://dashboard.sinch.com/voice/apps) of the Voice dashboard
 - applicationSecret: the corresponding secret that can be found at the same place
 
+The `Voice` API v2, available as the `v2` property of the `voice` service, uses the Sinch unified authentication with OAuth2 instead. You will need to provide the following credentials:
+- projectId: can be found in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
+- keyId: can be found in your Access key list in the [Account Dashboard](https://dashboard.sinch.com/settings/access-keys)
+- keySecret: can be found **ONLY** when generating a new access key: keep it safe!
+
+Both sets of credentials can be given to the same client if you use both versions of the API.
+
 ### As part of the Sinch SDK
 
 If you are using this SDK as part of the Sinch SDK (`@sinch/sdk-core`) you can access it as the `voice` property of the client that you would have instantiated.
@@ -41,7 +48,7 @@ import {
 } from '@sinch/sdk-core';
 
 const credentials: ApplicationCredentials = {
-  applicationKey: 'APPLICATION_ID',
+  applicationKey: 'APPLICATION_KEY',
   applicationSecret: 'APPLICATION_SECRET',
 };
 
@@ -84,7 +91,7 @@ import {
 } from '@sinch/voice';
 
 const credentials: ApplicationCredentials = {
-  applicationKey: 'APPLICATION_ID',
+  applicationKey: 'APPLICATION_KEY',
   applicationSecret: 'APPLICATION_SECRET',
 };
 
@@ -112,6 +119,33 @@ const calloutResponse: Voice.CalloutResponse
   = await voiceService.callouts.tts(requestData);
 ```
 
+### Voice API v2
+
+The Voice API v2 is exposed by the `v2` property of the `voice` service and is authenticated with your project access keys.
+
+```typescript
+import {
+  SinchClient,
+  UnifiedCredentials,
+  VoiceService,
+} from '@sinch/sdk-core';
+
+const credentials: UnifiedCredentials = {
+  projectId: 'PROJECT_ID',
+  keyId: 'KEY_ID',
+  keySecret: 'KEY_SECRET',
+};
+
+// Access the 'voice' service registered on the Sinch Client
+const sinch = new SinchClient(credentials);
+const voiceService: VoiceService = sinch.voice;
+
+// Use the Voice API v2 to retrieve a call
+const call = await voiceService.v2.calls.get({
+  callId: 'CALL_ID',
+});
+```
+
 ## Promises
 
 All the methods that interact with the Sinch APIs use Promises. You can use `await` in an `async` method to wait for the response, or you can resolve them yourself with `then()` / `catch()`.
@@ -129,8 +163,8 @@ try {
 // Method 2: Resolve the promise
 voiceService.callouts.tts(requestData)
   .then(response => console.log(`callId = ${response.callId}`))
-  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to make a TTS call out to the number ${requestData.ttsCalloutRequestBody.ttsCallout.destination.endpoint}`));
+  .catch(error => console.error(`ERROR ${error.statusCode}: Impossible to make a TTS callout to the number ${requestData.ttsCalloutRequestBody.ttsCallout.destination.endpoint}`));
 ```
 
 ## Contact
-Developer Experience team: [devexp@sinch.com](mailto:devexp@sinch.com)
+Developer Experience team: [team-developer-experience@sinch.com](mailto:team-developer-experience@sinch.com)
